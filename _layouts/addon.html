@@ -33,7 +33,9 @@ layout: default
     <div class="col-lg-6 col-md-10 mx-auto mainpanel" id="sp-row-size">
       {{ content }}
       <div class="text-center">
+        {% if page.download and page.download != "" %}
         <a type="button" href="{{page.download}}" class="btn btn-success">Get Add-On</a>
+        {% endif %}
         {% if page.wiki %}
         <a type="button" href="{{site.baseurl}}/wiki/{{page.title | downcase}}" class="btn btn-primary">Wiki</a>
         {% endif %}
