@@ -4,7 +4,7 @@ layout: default
 
 <!-- Page Header -->
 <header class="masthead"
-  style="background-color: gray;  background-image: url('{{site.baseurl}}/media{{page.url}}/background.jpg')">
+  style="background-color: gray;  background-image: url('{{site.baseurl}}/media{{page.url}}/background.jpg');{% if page.header-position %} background-position: {{ page.header-position }};{% endif %}">
   <div class="overlay"></div>
   <div class="container">
     <div class="row">
