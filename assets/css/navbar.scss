@@ -125,7 +125,10 @@
 
   /* Define styles for larger screens */
   @media only screen and (min-width: 992px) {
-    background: transparent;
+    /* Subtle dark fade so the white nav text stays readable on bright header
+       areas (e.g. the sky on the right of the Maps header on ultrawide screens) */
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0));
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 
     .navbar-brand {
       padding: 10px 20px;
