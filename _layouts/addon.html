@@ -67,13 +67,14 @@ layout: default
       <a href="{{site.baseurl}}/media{{page.url}}/thumbnail.jpg" data-fancybox="media"
         class="col-sm-6 col-lg-4 mappic">
         {% endif %}
-        <img src="{{site.baseurl}}/media{{page.url}}/thumbnail.jpg" class="img-fluid">
+        <img src="{{site.baseurl}}/media{{page.url}}/thumbnail.jpg" class="img-fluid" alt="{{ page.title | escape }}">
       </a>
       {% assign pic_count = page.pics | default: 5 %}
       {% assign last_pic = pic_count | minus: 1 %}
       {% for i in (0..last_pic) %}
       <a href="{{site.baseurl}}/media{{page.url}}/pic_{{i}}.jpg" data-fancybox="media" class="col-sm-6 col-lg-4 mappic">
-        <img src="{{site.baseurl}}/media{{page.url}}/pic_{{i}}.jpg" class="img-fluid" loading="lazy">
+        <img src="{{site.baseurl}}/media{{page.url}}/pic_{{i}}.jpg" class="img-fluid" loading="lazy"
+          alt="{{ page.pic-alts[i] | default: page.title | escape }}">
       </a>
       {% endfor %}
 
