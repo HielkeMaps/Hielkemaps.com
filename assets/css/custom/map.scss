@@ -178,28 +178,71 @@
 	margin-top:10px;
 }
 
-.fancybox__toolbar {
-	padding: 16px !important;
-}
-
-.fancybox__toolbar,
-.fancybox__nav {
+/* Fancybox v6 lightbox: button/arrow styling, classic-style thumbnail row, YouTube trailer fills the slide at 16:9 */
+.fancybox__container {
+	--f-toolbar-padding: 16px !important;
 	--f-button-border-radius: 50% !important;
 	--f-button-bg: rgb(91 78 76 / 64%) !important;
 	--f-button-hover-bg: rgb(91 78 76 / 74%) !important;
 	--f-button-active-bg: rgb(91 78 76 / 84%) !important;
+	--f-arrow-border-radius: 50% !important;
+	--f-arrow-bg: rgb(91 78 76 / 64%) !important;
+	--f-arrow-hover-bg: rgb(91 78 76 / 74%) !important;
+	--f-arrow-active-bg: rgb(91 78 76 / 84%) !important;
+	--f-arrow-svg-width: 22px !important;
+	--f-arrow-svg-height: 22px !important;
 }
-
-.fancybox__nav {
-	--f-button-svg-width: 22px !important;
-	--f-button-svg-height: 22px !important;
-}
-
-.fancybox__thumbs.is-classic {
+.fancybox__thumbs {
 	--f-thumb-width: 160px !important;
+	--f-thumb-clip-width: 160px !important;
 	--f-thumb-height: 90px !important;
-	--f-thumb-gap: 10px !important;
-
+	--f-thumbs-gap: 10px !important;
 	--f-thumb-border-radius: 6px !important;
-	--f-thumb-outline: 0 !important;
+}
+.fancybox__slide.has-youtube {
+	container-type: size;
+}
+.has-youtube .f-html {
+	width: min(100cqw, 100cqh * 16 / 9) !important;
+	height: auto !important;
+	max-width: none !important;
+	max-height: none !important;
+	aspect-ratio: 16 / 9 !important;
+}
+.fancybox__thumbs .f-thumbs__slide {
+	left: 0 !important;
+}
+/* Placeholder animation so Fancybox waits while main.js zooms the trailer in/out */
+@keyframes f-yt-zoom {
+	from { opacity: 1; }
+	to { opacity: 1; }
+}
+.f-yt-zoom {
+	animation: f-yt-zoom 0.35s;
+}
+.yt-zoom-cover {
+	position: absolute;
+	inset: 0;
+	background: center / cover no-repeat;
+	pointer-events: none;
+}
+/* Darken the thumbnail a bit once zoomed in, so the loading spinner stands out */
+.yt-zoom-cover::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgb(0 0 0 / 55%);
+	animation: f-fadeIn 0.2s ease 0.3s both;
+}
+.yt-zoom-cover .f-spinner {
+	--f-spinner-width: 64px;
+	--f-spinner-height: 64px;
+	--f-spinner-border-width: 5px;
+	--f-spinner-color-1: rgb(255 255 255 / 30%);
+	--f-spinner-color-2: #fff;
+	animation-delay: 0s, 0.3s;
+}
+.yt-zoom-cover.is-closing::before,
+.yt-zoom-cover.is-closing .f-spinner {
+	display: none;
 }
