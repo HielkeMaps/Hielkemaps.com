@@ -1,0 +1,93 @@
+<!-- Java: one pop-up for singleplayer download and multiplayer options -->
+{% assign has_single = false %}{% if page.java %}{% assign has_single = true %}{% endif %}
+{% assign has_multi = false %}{% if page.inserver %}{% assign has_multi = true %}{% endif %}
+<div class="modal fade hm-modal" id="javaModal" tabindex="-1" aria-labelledby="javaModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="hm-modal-head" style="background-image: url('{{ site.baseurl }}/media{{ page.url }}/background.jpg')">
+        <button type="button" class="hm-modal-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        <span class="hm-kicker hm-kicker-light">Java Edition &middot; Minecraft {{ page.java-version }}</span>
+        <h2 id="javaModalTitle">Play {{ page.title }}</h2>
+        {% if has_single and has_multi %}
+        <div class="hm-seg" role="tablist">
+          <button type="button" class="active" data-hm-tab="single" role="tab"><i class="fa-solid fa-user"></i> Singleplayer</button>
+          <button type="button" data-hm-tab="multi" role="tab"><i class="fa-solid fa-users"></i> Multiplayer</button>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="hm-modal-body">
+        {% if has_single %}
+        <div class="hm-pane" data-hm-pane="single">
+          <ol class="hm-steps">
+            <li><span>1</span><div><strong>Download</strong> the map below</div></li>
+            <li><span>2</span><div><strong>Unzip</strong> it into your <code>.minecraft/saves</code> folder</div></li>
+            <li><span>3</span><div><strong>Launch</strong> Minecraft {{ page.java-version }} and pick the world</div></li>
+          </ol>
+          <div class="hm-file">
+            <span class="hm-file-icon"><i class="fa-solid fa-file-zipper"></i></span>
+            <div class="hm-file-info">
+              <strong>{{ page.title }}</strong>
+              <small>Map v{{ page.version }}<span class="hm-filesize"></span> &middot; .zip</small>
+            </div>
+            <a class="hm-btn hm-btn-primary hm-download-btn" href="{{ page.java }}" download><i class="fa-solid fa-download hm-bouncy"></i>&nbsp; Download</a>
+          </div>
+          {% if page.java-rp %}
+          <a class="hm-btn hm-btn-outline hm-btn-block" href="{{ page.java-rp }}" download><i class="fa-solid fa-palette"></i>&nbsp; Resource pack</a>
+          {% endif %}
+          <p class="hm-fineprint">By downloading you accept the <a href="{{ site.baseurl }}/terms-of-service">Terms of Service</a></p>
+        </div>
+
+        <div class="hm-pane hm-thanks" data-hm-pane="thanks" hidden>
+          <img src="{{ site.baseurl }}/media/home/yay.gif" alt="" class="hm-thanks-gif">
+          <h3>Your download has started!</h3>
+          <p>Want to know when I release a new map? Join the newsletter. I promise I won't spam <span class="text-danger">&#10084;&#65039;</span></p>
+          <form id="newsletter-form" class="hm-newsletter-form">
+            <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+            <input type="hidden" name="hp" value="">
+            <input type="hidden" name="list" value="maps">
+            <input type="hidden" name="subform" value="yes">
+            <input type="submit" class="hm-btn hm-btn-primary" value="Subscribe">
+          </form>
+          <p class="hm-fineprint">Download didn't start? <a href="{{ page.java }}" download>Click here</a></p>
+        </div>
+        {% endif %}
+
+        {% if has_multi %}
+        <div class="hm-pane" data-hm-pane="multi"{% if has_single %} hidden{% endif %}>
+          <div class="hm-server">
+            <div class="hm-server-info">
+              <span class="hm-server-label">Hielke Maps Network</span>
+              <strong class="hm-server-ip">play.hielkemaps.com</strong>
+              <span class="hm-server-status" data-status>Checking server&hellip;</span>
+            </div>
+            <button type="button" class="hm-btn hm-btn-primary hm-copy-ip" data-copy="play.hielkemaps.com"><i class="fa-regular fa-copy"></i>&nbsp; <span>Copy<span class="hm-wide-only"> address</span></span></button>
+          </div>
+          <p class="hm-server-text">All my maps on one server. Add the address in Minecraft {{ page.java-version }} under <em>Multiplayer &gt; Add Server</em> and play together with others.</p>
+
+          {% if page.trial or page.server %}
+          <div class="hm-options">
+            {% if page.trial %}
+            <a class="hm-option" href="{{ page.trial }}" target="_blank" rel="noopener">
+              <span class="hm-option-icon"><i class="fa-solid fa-user-group"></i></span>
+              <strong>Just you and your friends</strong>
+              <span>Host this map on a free StickyPiston trial server.</span>
+              <em>Host trial server &gt;</em>
+            </a>
+            {% endif %}
+            {% if page.server %}
+            <a class="hm-option" href="{{ page.server }}" target="_blank" rel="noopener">
+              <span class="hm-option-icon"><i class="fa-solid fa-server"></i></span>
+              <strong>Your own server</strong>
+              <span>Use code <b>HIELKEMAPS</b> for 25% off.</span>
+              <em>Get a server &gt;</em>
+            </a>
+            {% endif %}
+          </div>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>

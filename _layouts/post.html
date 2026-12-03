@@ -3,45 +3,31 @@ layout: default
 ---
 
 <!-- Page Header -->
-<header class="masthead">
-  <div class="absolute w-100 h-100 -left-0 top-0 -z-10 {% if page.blur %}blur{% endif %}"
-    style="filter:brightness(0.6); background-size:cover; background-color: gray; background-image: url('{{site.baseurl}}/media{{page.url}}/background.jpg')
-    ">
-  </div>
-  <div class="overlay"></div>
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-8 col-md-10 mx-auto">
-        <div class="page-heading">
-          <h1>{{ page.title }}</h1>
-          {% if page.description %}
-          <span class="subheading">{{ page.description }}</span>
-          {% endif %}
-        </div>
-      </div>
+<header class="hm-page-hero hm-post-hero">
+  <div class="hm-post-hero-bg{% if page.blur %} hm-post-hero-blur{% endif %}" style="background-image: url('{{ site.baseurl }}/media{{ page.url }}/background.jpg')"></div>
+  <div class="hm-wrap hm-narrow hm-page-hero-content animate__animated animate__fadeInUp">
+    <a class="hm-kicker hm-kicker-light hm-back" href="{{ site.baseurl }}/news">&lt; News</a>
+    <h1>{{ page.title }}</h1>
+    {% if page.description and page.description != "" %}<p class="hm-page-hero-sub">{{ page.description }}</p>{% endif %}
+    <div class="hm-author">
+      <img src="{{ 'media/logo.png' | relative_url }}" alt="">
+      <span><strong>Hielke</strong><br><time>{{ page.date | date: "%B %-d, %Y" }}</time></span>
     </div>
   </div>
 </header>
 
-<div class="news">
-  <div class="left-div side-div">
-    <div class="author-box">
-      <img src="{{ 'media/logo.png' | relative_url }}" />
-      <span class="">By Hielke</span>
-      <span class="date">{{ page.date | date: "%B %-d, %Y" }}</span>
-    </div>
+<section class="hm-section hm-section-flush">
+  <div class="hm-wrap hm-narrow">
+    <article class="hm-prose hm-post">
+      {{ content }}
+    </article>
   </div>
-  <div class="text-div">
-    <div class="content-div">
-    {{ content }}
+</section>
+
+<section class="hm-section hm-section-tint" id="comments">
+  <div class="hm-wrap hm-narrow">
+    <script async src="https://talk.hyvor.com/embed/embed.js" type="module"></script>
+    <hyvor-talk-comments website-id="10730" page-url="{{ site.domain }}{{ page.url }}" page-id="{{ page.url }}" loading="default" colors="os">
+    </hyvor-talk-comments>
   </div>
-    <div class="comments">
-      <script async src="https://talk.hyvor.com/embed/embed.js" type="module"></script>
-      <hyvor-talk-comments website-id="10730" page-url="{{site.domain}}{{ page.url }}" page-id="{{page.url}}"
-        loading="default">
-      </hyvor-talk-comments>
-    </div>
-  </div>
-  <div class="right-div side-div">
-  </div>
-</div>
+</section>

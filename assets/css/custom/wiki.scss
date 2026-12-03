@@ -1,6 +1,9 @@
 ---
 --- 
 
+// The wiki keeps its own light look, also when the device is in dark mode
+:root { color-scheme: light; }
+
 .navbar {
   background-color: white !important;
 

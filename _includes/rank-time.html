@@ -1,0 +1,10 @@
+{%- comment -%} Short rank time, built into the page so the tiles never change size after load.
+  include.t = seconds. Gives "1h 30m", "2 hours", "11m 40s", "25 min" or "40 sec". {%- endcomment -%}
+{%- assign t = include.t | plus: 0 -%}
+{%- assign h = t | divided_by: 3600 -%}
+{%- assign m = t | modulo: 3600 | divided_by: 60 -%}
+{%- assign s = t | modulo: 60 -%}
+{%- if h > 0 -%}{%- if m > 0 -%}{{ h }}h {{ m }}m{%- elsif h == 1 -%}1 hour{%- else -%}{{ h }} hours{%- endif -%}
+{%- elsif m > 0 and s > 0 -%}{{ m }}m {{ s }}s
+{%- elsif m > 0 -%}{{ m }} min
+{%- else -%}{{ s }} sec{%- endif -%}

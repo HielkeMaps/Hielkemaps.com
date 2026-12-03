@@ -5,186 +5,211 @@ custom-css: homepage
 newsletter-form: true
 ---
 
-<header class="masthead vh-100">
-  <video autoplay muted loop playsinline id="myVideo">
-    <source src="{{"media/video/clip.mp4" | relative_url }}" type="video/mp4" />
+<header class="hm-hero">
+  <video autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" class="hm-hero-video" poster="{{ "media/video/hero-poster.webp" | relative_url }}">
+    <source src="{{ "media/video/hero-mobile-av1.mp4" | relative_url }}" type='video/mp4; codecs="av01.0.04M.08"' media="(orientation: portrait) and (max-width: 900px)" />
+    <source src="{{ "media/video/hero-mobile-h264.mp4" | relative_url }}" type="video/mp4" media="(orientation: portrait) and (max-width: 900px)" />
+    <source src="{{ "media/video/hero-1080-av1.mp4" | relative_url }}" type='video/mp4; codecs="av01.0.08M.08"' media="(min-width: 1600px), (min-width: 1000px) and (min-resolution: 1.5dppx)" />
+    <source src="{{ "media/video/hero-av1.mp4" | relative_url }}" type='video/mp4; codecs="av01.0.05M.08"' />
+    <source src="{{ "media/video/hero-h264.mp4" | relative_url }}" type="video/mp4" />
   </video>
+  <script>
+    // <source media> is only checked when the video loads: when a resize or rotation
+    // changes which file fits, load that one and carry on at the same moment
+    // (all versions share the same timing).
+    (function () {
+      var v = document.currentScript.previousElementSibling;
+      var sources = [].slice.call(v.querySelectorAll('source'));
+      function pick() {
+        for (var i = 0; i < sources.length; i++) {
+          var s = sources[i];
+          if ((!s.media || matchMedia(s.media).matches) && v.canPlayType(s.type)) return s.src;
+        }
+      }
+      var queued = false;
+      function update() {
+        // Several queries can change at once (e.g. desktop to phone): handle them together.
+        if (queued) return;
+        queued = true;
+        setTimeout(function () { queued = false; swap(); }, 50);
+      }
+      function swap() {
+        if (!v.currentSrc || pick() === v.currentSrc) return;
+        var t = v.currentTime;
+        v.load();
+        v.addEventListener('loadedmetadata', function () {
+          v.currentTime = t % (v.duration || Infinity);
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        }, { once: true });
+      }
+      sources.forEach(function (s) {
+        if (!s.media) return;
+        var mq = matchMedia(s.media);
+        if (mq.addEventListener) mq.addEventListener('change', update); else mq.addListener(update);
+      });
+    })();
+  </script>
+  <div class="hm-hero-shade"></div>
 
-  <div class="overlay home-overlay flex justify-center items-center relative">
-    <div class="flex justify-center items-center text-center flex-col">
-      <h1 class="text-4xl lg:text-6xl text-white">Leap into adventure</h1>
-      <p class="text-white text-lg">Discover the Ultimate Minecraft Parkour Maps</p>
-      <a class="btn btn-primary m-2 shadow-xl" href="{{site.baseurl}}/maps">Browse maps</a>
+  <div class="hm-wrap hm-hero-content">
+    <h1>Leap into<br>adventure.</h1>
+    <p class="hm-lead">Minecraft parkour maps for Java and Bedrock. Climb, race your friends, and beat your best time.</p>
+    <div class="hm-cta">
+      <a class="hm-btn hm-btn-primary" href="{{ site.baseurl }}/maps">Browse Maps</a>
+      <a class="hm-btn hm-btn-ghost" href="{{ site.baseurl }}/addons">Explore Add-Ons</a>
     </div>
-
-    <a href="#features" class="absolute bottom-5 animate__animated animate__fadeIn animate__delay-2s view-more">
-      <div class="animate__animated animate-bounce p-3 w-16 h-16 rounded-full border-white border-2">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="white" stroke-linecap="round"
-          stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
-          <path d="m19 14-7 7m0 0-7-7m7 7V3"></path>
-        </svg>
-      </div>
-    </a>
+    {% assign visible_maps = site.maps | where_exp: "m", "m.hide != true" %}
   </div>
+
+  <a href="#maps" class="hm-scroll" aria-label="Scroll down">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+  </a>
 </header>
 
-<div class="container" id="features">
-  <h2 class="text-center header">Features</h2>
-  <div class="row gx-4 gy-4 pt-2 pb-28 row-cols-1 row-cols-lg-3 text-center">
-    <div class="col hover:scale-105 duration-100">
-      <div class="feature shadow-xl">
-        <div class="feature-icon d-inline-flex align-items-center justify-content-center fs-2 mb-3">
-          <i class="fa-solid fa-rotate"></i>
+<!-- Featured maps -->
+<section class="hm-section" id="maps">
+  <div class="hm-wrap">
+    <div class="hm-section-head">
+      <div>
+        <span class="hm-kicker">Play now</span>
+        <h2>Featured maps</h2>
+      </div>
+      <a class="hm-link" href="{{ site.baseurl }}/maps">All maps <span aria-hidden="true">&gt;</span></a>
+    </div>
+
+    {% assign released = visible_maps | where_exp: "m", "m.soon != true" | sort: 'date' %}
+    {% assign newest = released | last %}
+    {% assign popular = site.maps | where: "title", "Parkour Spiral" | first %}
+    {% assign third = site.maps | where: "title", "Parkour Pyramid" | first %}
+    {% assign fourth = site.maps | where: "title", "Parkour Town" | first %}
+    <div class="hm-card-grid hm-featured-grid">
+      {% include map-card.html map=newest tag="New" %}
+      {% if popular and popular.url != newest.url %}{% include map-card.html map=popular tag="Most popular" %}{% endif %}
+      {% if third and third.url != newest.url %}{% include map-card.html map=third %}{% endif %}
+      {% comment %} 4th card only shows on the 2-column layout, so there is no empty spot {% endcomment %}
+      {% if fourth and fourth.url != newest.url %}{% include map-card.html map=fourth %}{% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- Add-on spotlight -->
+{% assign visible_addons = site.addons | where_exp: "a", "a.hide != true" | sort: 'order' %}
+{% assign addon = visible_addons.first %}
+{% if addon %}
+<section class="hm-spotlight" style="background-image: url('{{ site.baseurl }}/media{{ addon.url }}/background.jpg')">
+  <div class="hm-wrap hm-spotlight-inner">
+    <span class="hm-kicker hm-kicker-light">Bedrock Add-On</span>
+    <h2>{{ addon.title }}</h2>
+    <p>{{ addon.short-description }}</p>
+    <div class="hm-cta">
+      <a class="hm-btn hm-btn-primary" href="{{ addon.url | prepend: site.baseurl | replace: '//', '/' }}">Learn more</a>
+      {% if visible_addons.size > 1 %}<a class="hm-btn hm-btn-ghost" href="{{ site.baseurl }}/addons">All Add-Ons</a>{% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- News -->
+<section class="hm-section" id="news">
+  <div class="hm-wrap">
+    <div class="hm-section-head">
+      <div>
+        <span class="hm-kicker">Updates</span>
+        <h2>Latest news</h2>
+      </div>
+      <a class="hm-link" href="{{ site.baseurl }}/news">All news <span aria-hidden="true">&gt;</span></a>
+    </div>
+
+    <div class="hm-news-grid">
+      {% for post in site.posts limit:3 %}
+      <a class="hm-news-card" href="{{ post.url | relative_url }}">
+        <div class="hm-news-img"><img src="{{ site.baseurl }}/media{{ post.url }}/{% if post.card-image %}card{% else %}background{% endif %}.jpg" alt="" loading="lazy"></div>
+        <div class="hm-news-body">
+          <time>{{ post.date | date: "%B %-d, %Y" }}</time>
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.excerpt | strip_html | truncate: 140 }}</p>
         </div>
-        <h5>Replayable</h5>
-        <p>
-          All maps keep track of your fastest time, replay them to improve your
-          time and get the highest rank!
-        </p>
-      </div>
+      </a>
+      {% endfor %}
     </div>
-    <div class="col hover:scale-105 duration-100">
-      <div class="feature shadow-xl">
-        <div class="feature-icon d-inline-flex align-items-center justify-content-center fs-2 mb-3">
-          <i class="fa-solid fa-face-laugh-beam"></i>
-        </div>
-        <h5>Fun for everyone</h5>
-        <p>
-          Whether you’re a beginner at parkour or a seasoned pro, my maps are
-          designed for everyone!
-        </p>
-      </div>
-    </div>
-    <div class="col hover:scale-105 duration-100">
-      <div class="feature shadow-xl">
-        <div class="feature-icon d-inline-flex align-items-center justify-content-center fs-2 mb-3">
-          <i class="fa-solid fa-medal"></i>
-        </div>
-        <h5>Competitive</h5>
-        <p>
-          Do you believe you're the fastest around? Validate your speed by
-          submitting to the <a class="font-bold no-underline hover:underline text-black"  target="_blank" href="https://www.speedrun.com/mcm_hielke_maps">leaderboard!</a>
-        </p>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="hm-newsletter" id="newsletter">
+  <div class="hm-wrap">
+    <div class="hm-newsletter-panel" style="background-image: url('{{ site.baseurl }}/media/home/newsletter-bg.jpg')">
+      <div class="hm-newsletter-card">
+        <h2>Never miss a new map</h2>
+        <p>Get an email when a new map or <span class="text-nowrap">Add-On</span> drops. No spam, unsubscribe anytime.</p>
+        <form id="newsletter-form" accept-charset="utf-8" class="hm-newsletter-form hm-newsletter-pill">
+          <input type="email" name="email" id="email" placeholder="you@example.com" required aria-required="true" aria-label="Email address">
+          <div style="display:none;">
+            <label for="hp">HP</label>
+            <input type="text" name="hp" id="hp"/>
+          </div>
+          <input type="hidden" name="list" value="clQkzQPr8KUO57UsvwG9Ng"/>
+          <input type="hidden" name="subform" value="yes"/>
+          <input type="submit" class="hm-btn hm-btn-primary" value="Subscribe">
+        </form>
       </div>
     </div>
   </div>
-</div>
+</section>
 
-<div class="fluid-container news-section" id="news">
-  <h2 class="text-center header">Latest news</h2>
+<!-- Discord -->
+{% if site.discord %}
+<section class="hm-section hm-section-discord">
+  <div class="hm-wrap">
+    <a class="hm-discord-banner" href="https://discord.gg/{{ site.discord }}" target="_blank" rel="noopener">
+      <i class="fab fa-discord"></i>
+      <span><strong>Join the community</strong><br>Chat with other players, share your best times and hear about new maps first.</span>
+      <span class="hm-btn hm-btn-light">Join Discord</span>
+    </a>
+  </div>
+</section>
+{% endif %}
 
-  <div class="container flex flex-row-reverse flex-wrap shadow-xl">
-    {% for post in site.posts limit:1 %}
-    <div class="row gx-5">
-      <div class="col">
-
-        <h5>{{ post.title }}</h5>
-        <span class="date"> {{ post.date | date: "%B %-d, %Y" }}</span>
-        <p>
-          {{ post.excerpt }}
-        </p>
-
-        <a class="btn btn-outline-primary" href="{{ post.url }}">Read more</a>
-
-        <a class="comment-bubble" href="{{ post.url }}?comments">
-          <svg viewBox="0 0 18.00 18.00" xmlns="http://www.w3.org/2000/svg" fill="#000000" stroke="#000000" stroke-width="0.00018">
-            <path fill="#000000" d="M15.3,2.02A2.845,2.845,0,0,0,15,2H3A3.009,3.009,0,0,0,0,5v5a3.009,3.009,0,0,0,3,3v2a1,1,0,0,0,.58.91A1.059,1.059,0,0,0,4,16a.969.969,0,0,0,.65-.24L7.84,13H15a2.829,2.829,0,0,0,.3-.02A3,3,0,0,0,18,10V5A3,3,0,0,0,15.3,2.02Z"></path>
-          </svg>
-         <span class="fa-stack-1x count">
-            <hyvor-talk-comment-count page-id="{{ post.url }}" mode="number">~</hyvor-talk-comment-count> 
-          </span>
-        </a>
-
-      </div>
-      <div class="col hidden md:block">
-        <div class="image-holder">
-          <img src="{{site.baseurl}}/media{{ post.url }}/background.jpg" alt="News thumbnail">
-        </div>
+<!-- FAQ -->
+<section class="hm-section" id="faq">
+  <div class="hm-wrap hm-faq-wrap">
+    <div class="hm-section-head hm-section-head-center">
+      <div>
+        <span class="hm-kicker">Questions</span>
+        <h2>FAQ</h2>
       </div>
     </div>
-    {% endfor %}
-  </div>
-  <div class="w-100 text-center items-center mt-4">
-  <a class="no-underline hover:underline text-purple-400 hover:text-purple-500" href="{{site.baseurl}}/news">More news</a>
-  </div>
-</div>
 
-<div class="container-fluid newsletter-section" id="newsletter">
-  <h2 class="text-center text-white header drop-shadow-xl">Subscribe to my newsletter!</h2>
-  <div class="container max-w-2xl mt-14">
-    <form id="newsletter-form" accept-charset="utf-8">
-      <div style="margin-top: 0px; margin-bottom: 8px; padding: 0px;">
-        <input type="email" name="email" id="email" placeholder="Enter email address" required aria-required="true" class="form-control" aria-label="Enter email address">
-      </div>
-      <div style="display:none;">
-        <label for="hp">HP</label>
-        <input type="text" name="hp" id="hp"/>
-      </div>
-      <input type="hidden" name="list" value="clQkzQPr8KUO57UsvwG9Ng"/>
-      <input type="hidden" name="subform" value="yes"/>
-      <input type="submit" class="btn w-100 btn-primary mb-2" value="Sign up">
-    </form>
-  </div>
-</div>
-
-<div class="fluid-container faq-section" id="faq">
-  <h2 class="text-center header">FAQ</h2>
-
-  <div class="container">
-    <div class="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-4 gap-4">
-      <div class="faq shadow-xl">
-        <h5>Are your maps multiplayer compatible?</h5>
-        <p>
-          Yes, all my maps are multiplayer compatible.
-          Invite your friends to join you in the map and see who can complete it the fastest!
-        </p>
-      </div>
-      <div class="faq shadow-xl">
-        <h5>How can I provide feedback or report issues?</h5>
-        <p>
-          If you encounter any issues or have feedback regarding a specific parkour map, you can reach out to me through the provided contact information on the website or social media handles.
-        </p>
-      </div>
-      <div class="faq shadow-xl">
-        <h5>Can I use your parkour maps for videos?</h5>
-        <p>
-          Yes! You are welcome to use my parkour maps for creating videos or streaming content.
-          I would appreciate it if you credited me as the map creator and provided a link to this website.
-        </p>
-      </div>
-      <div class="faq shadow-xl">
-        <h5>I downloaded the map, but commands don't work?</h5>
-        <p>
-          Big chances you're playing on a server and you have command blocks disabled.
-          Be sure to enable command blocks in your server.properties file.
-        </p>
-      </div>
-      <div class="faq shadow-xl">
-        <h5>Are there any age restrictions for playing your maps?</h5>
-        <p>
-          My maps are suitable for all ages, but some sections may be challenging and require precision and timing. 
-          Younger players may need adult assistance or guidance.
-        </p>
-      </div>
-      <div class="faq shadow-xl">
-        <h5>Can I play your maps on different Minecraft versions?</h5>
-        <p>
-          My maps are designed to be compatible with the latest version of Minecraft.
-          I do not officially support older versions, but a good way to find them is visiting this website using <a href="https://wayback-api.archive.org/web/hielkemaps.com">the Wayback Machine</a>, and then simply going back in time.
-      </div>
-      <div class="faq shadow-xl">
-        <h5>Do you have plans to release more maps in the future?</h5>
-        <p>
-          Absolutely! I'm constantly working on new parkour projects. Keep an eye on the website and social media channels for announcements. Also be sure to join the newsletter!
-        </p>
-      </div>
+    <div class="hm-faq">
+      <details>
+        <summary>Are your maps multiplayer compatible?</summary>
+        <p>Yes, all my maps are multiplayer compatible. Invite your friends and see who can finish the fastest!</p>
+      </details>
+      <details>
+        <summary>I downloaded the map, but commands don't work?</summary>
+        <p>You're most likely playing on a server with command blocks disabled. Enable command blocks in your server.properties file.</p>
+      </details>
+      <details>
+        <summary>Can I use your parkour maps for videos?</summary>
+        <p>Yes! You're welcome to use my maps for videos and streams. I'd appreciate it if you credit me as the map creator and link to this website.</p>
+      </details>
+      <details>
+        <summary>Can I play your maps on older Minecraft versions?</summary>
+        <p>The maps are made for the latest version of Minecraft. Older versions aren't officially supported, but you can find them by visiting this site on <a href="https://wayback-api.archive.org/web/hielkemaps.com">the Wayback Machine</a> and going back in time.</p>
+      </details>
+      <details>
+        <summary>How can I give feedback or report issues?</summary>
+        <p>Reach out through the <a href="{{ site.baseurl }}/contact">contact page</a> or in my <a href="https://discord.gg/{{ site.discord }}" target="_blank" rel="noopener">Discord</a>.</p>
+      </details>
+      <details>
+        <summary>Are there any age restrictions?</summary>
+        <p>The maps are suitable for all ages, though some sections need precision and timing. Younger players may want a hand from an adult.</p>
+      </details>
+      <details>
+        <summary>Will you release more maps?</summary>
+        <p>Absolutely! New maps are announced first on <a href="https://discord.gg/{{ site.discord }}" target="_blank" rel="noopener">Discord</a> and in the <a href="/news">News</a> section here. Join the newsletter and you'll get an email when one drops.</p>
+      </details>
     </div>
   </div>
-</div>
-
-<script src="https://talk.hyvor.com/embed/comment-counts.js"></script>
-<script>
-    hyvorTalkCommentCounts.load({
-      "website-id": 10730
-    })
-</script>
+</section>

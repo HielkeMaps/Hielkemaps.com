@@ -4,6 +4,7 @@ title: "Parkour Pyramid"
 date: 2020-08-25
 order: 50
 short-description: "Parkour Pyramid is one GIANT pyramid full of parkour!"
+hook: "One giant pyramid, packed with parkour."
 java: "/downloads/Parkour Pyramid.zip"
 java-version: "26.3"
 trailer: "https://www.youtube.com/watch?v=g-1QduiUrgs"

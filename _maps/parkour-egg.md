@@ -4,6 +4,7 @@ title: "Parkour Egg"
 date: 2023-04-18
 order: 1
 short-description: "Climb the colorful Parkour Egg to the top!"
+hook: "Climb a giant, colorful egg all the way to the top."
 java: "/downloads/Parkour Egg.zip"
 java-version: "26.3"
 bedrock: "https://www.minecraft.net/en-us/marketplace/pdp?id=a7ab0f7d-1a45-4262-9a3f-e627efc779c1"

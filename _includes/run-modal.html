@@ -1,0 +1,30 @@
+<!-- Speedrun pop-up: video of the fastest run, top 3 and links (filled by leaderboard.js) -->
+<div class="modal fade hm-modal hm-run-modal" id="runModal" tabindex="-1" aria-labelledby="runModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <!-- above the pop-up, top right: inside the video it would sit on YouTube's own buttons -->
+      <button type="button" class="hm-modal-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="hm-run-video" id="run_video">
+        <div class="hm-run-novideo" id="run_novideo" hidden>
+          <i class="fa-solid fa-video-slash"></i>
+          <span>This video can't be played here.</span>
+          <a class="hm-btn hm-btn-light hm-btn-sm" id="run_video_link" target="_blank" rel="noopener">Watch it on the original site</a>
+        </div>
+      </div>
+      <div class="hm-modal-body">
+        <span class="hm-kicker">Speedrun &middot; {{ page.title }}</span>
+        <h2 id="runModalTitle" class="hm-run-title"><span id="run_time"></span> <small>by <span id="run_player"></span></small></h2>
+        <p class="hm-run-meta" id="run_meta"></p>
+
+        <h3 class="hm-run-subhead">Top runs</h3>
+        <ol class="hm-run-list" id="run_list"></ol>
+
+        <div class="hm-run-actions">
+          <a class="hm-btn hm-btn-primary hm-btn-sm" id="run_submit" target="_blank" rel="noopener"><i class="fa-solid fa-stopwatch"></i>&nbsp; Submit a run</a>
+          {% if site.discord %}<a class="hm-btn hm-btn-sm hm-btn-discord" href="https://discord.gg/{{ site.discord }}" target="_blank" rel="noopener"><i class="fab fa-discord"></i> Discord</a>{% endif %}
+          <a class="hm-run-src" id="run_board" target="_blank" rel="noopener">Full leaderboard on speedrun.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -3,93 +3,63 @@ layout: default
 ---
 
 <!-- Page Header -->
-<header class="masthead"
-  style="background-color: gray;  background-image: url('{{site.baseurl}}/media{{page.url}}/background.jpg');{% if page.header-position %} background-position: {{ page.header-position }};{% endif %}">
-  <div class="overlay"></div>
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-8 col-md-10 mx-auto">
-        <div class="post-heading">
-          <h1>{{ page.title }}</h1>
-          <span class="meta">{% if page.soon %} {{page.release-date | date: '%B %d, %Y'}} {%else%} {{page.date| date:
-            '%B %d, %Y'}} {% endif %}&nbsp;
-          </span>
-          {% unless page.soon %}<span class="meta">v{{ page.version}}
-          </span>{% endunless %}
-        </div>
-      </div>
+<header class="hm-detail-hero" style="background-image: url('{{ site.baseurl }}/media{{ page.url }}/background.jpg');{% if page.header-position %} background-position: {{ page.header-position }};{% endif %}">
+  <div class="hm-wrap hm-detail-hero-content animate__animated animate__fadeInUp">
+    <span class="hm-kicker hm-kicker-light">Bedrock Add-On</span>
+    <h1>{{ page.title }}</h1>
+    <div class="hm-badges hm-badges-light">
+      <span class="hm-badge-bedrock">Bedrock</span>
+      {% if page.soon %}<span class="hm-badge-soon">{% if page.release-date %}{{ page.release-date | date: '%B %-d, %Y' }}{% else %}Coming soon{% endif %}</span>
+      {% else %}<span>v{{ page.version }}</span>{% endif %}
     </div>
+
+    {% assign has_download = false %}
+    {% if page.download and page.download != "" %}{% assign has_download = true %}{% endif %}
+    {% if has_download or page.wiki %}
+    <div class="hm-cta">
+      {% if has_download %}
+      <a href="{{ page.download }}" class="hm-btn hm-btn-primary">Get Add-On</a>
+      {% endif %}
+      {% if page.wiki %}
+      <a href="{{ site.baseurl }}/wiki/{{ page.title | downcase }}" class="hm-btn hm-btn-ghost"><i class="fa-solid fa-book"></i>&nbsp; Wiki</a>
+      {% endif %}
+    </div>
+    {% endif %}
   </div>
 </header>
 
-<div class="container-fluid">
-  <div class="row">
-    <div class="col-lg-3 mx-auto side-img-panel">
-      <div class="animate__animated animate__fadeInLeft">
-        <img class="side-img" src="{{site.baseurl}}/media{{page.url}}/side/left.png" alt="Left Side Image">
-      </div>
+<section class="hm-section">
+  <div class="hm-wrap hm-detail hm-detail-addon">
+    <div class="hm-side-left">
+      <img class="hm-side-art animate__animated animate__fadeInLeft" src="{{ site.baseurl }}/media{{ page.url }}/side/left.png" alt="" onerror="this.parentNode.remove()">
     </div>
-
-    <div class="col-lg-6 col-md-10 mx-auto mainpanel" id="sp-row-size">
+    <div class="hm-detail-main hm-prose">
       {{ content }}
-      <div class="text-center">
-        {% if page.download and page.download != "" %}
-        <a type="button" href="{{page.download}}" class="btn btn-success">Get Add-On</a>
-        {% endif %}
-        {% if page.wiki %}
-        <a type="button" href="{{site.baseurl}}/wiki/{{page.title | downcase}}" class="btn btn-primary">Wiki</a>
-        {% endif %}
-      </div>
-      <hr>
     </div>
 
-    <div class="col-lg-3 mx-auto side-img-panel">
-      <div class="animate__animated animate__fadeInRight">
-        <img class="side-img" src="{{site.baseurl}}/media{{page.url}}/side/right.png" alt="Right Side Image">
-      </div>
-    </div>
-  </div>
-</div>
-
-<br>
-<!-- Media -->
-<div style="text-align: center;">
-  <h2>Media</h2>
-</div>
-<div class="container">
-  <div class="row justify-content-center">
-
-    {% if page.trailer %}
-    <a href="{{page.trailer}}&amp;rel=0" data-fancybox="media"
-      data-thumb="{{site.baseurl}}/media{{page.url}}/thumbnail.jpg" class="col-sm-6 col-lg-4 mappic">
-      <img class="playBtn" src="{{site.baseurl}}/media/playbtn.svg" />
-      {% else %}
-      <a href="{{site.baseurl}}/media{{page.url}}/thumbnail.jpg" data-fancybox="media"
-        class="col-sm-6 col-lg-4 mappic">
+    <aside class="hm-detail-side">
+      <div class="hm-panel hm-panel-info">
+        <h3>Add-On info</h3>
+        <dl class="hm-facts">
+          {% if page.soon %}
+          <dt>Release</dt><dd>{% if page.release-date %}{{ page.release-date | date: '%B %-d, %Y' }}{% else %}Coming soon{% endif %}</dd>
+          {% else %}
+          <dt>Released</dt><dd>{{ page.date | date: '%B %-d, %Y' }}</dd>
+          <dt>Version</dt><dd>v{{ page.version }}</dd>
+          {% endif %}
+          <dt>Platform</dt><dd>Minecraft Bedrock</dd>
+          {% if page.wiki %}<dt>Docs</dt><dd><a href="{{ site.baseurl }}/wiki/{{ page.title | downcase }}">Wiki</a></dd>{% endif %}
+          {% if page.trailer %}<dt>Trailer</dt><dd><a href="{{ page.trailer }}" target="_blank" rel="noopener">YouTube</a></dd>{% endif %}
+        </dl>
+        {% if has_download %}
+        <a href="{{ page.download }}" class="hm-btn hm-btn-primary hm-btn-block">Get Add-On</a>
         {% endif %}
-        <img src="{{site.baseurl}}/media{{page.url}}/thumbnail.jpg" class="img-fluid" alt="{{ page.title | escape }}">
-      </a>
-      {% assign pic_count = page.pics | default: 5 %}
-      {% assign last_pic = pic_count | minus: 1 %}
-      {% for i in (0..last_pic) %}
-      <a href="{{site.baseurl}}/media{{page.url}}/pic_{{i}}.jpg" data-fancybox="media" class="col-sm-6 col-lg-4 mappic">
-        <img src="{{site.baseurl}}/media{{page.url}}/pic_{{i}}.jpg" class="img-fluid" loading="lazy"
-          alt="{{ page.pic-alts[i] | default: page.title | escape }}">
-      </a>
-      {% endfor %}
-
+      </div>
+      <img class="hm-side-art animate__animated animate__fadeInRight" src="{{ site.baseurl }}/media{{ page.url }}/side/right.png" alt="" onerror="this.remove()">
+    </aside>
   </div>
-</div>
-<br>
+</section>
 
-<!-- Comments -->
-<div class="container">
-  <script async src="https://talk.hyvor.com/embed/embed.js" type="module"></script>
-  <hyvor-talk-comments website-id="10730" page-url="{{site.domain}}{{ page.url }}" page-id="{{page.url}}"
-    loading="lazy">
-  </hyvor-talk-comments>
-</div>
+{% include hm-gallery.html %}
 
-<!-- Lightbox -->
-<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.umd.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.css" />
+{% include hm-comments.html %}

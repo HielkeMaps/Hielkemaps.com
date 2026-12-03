@@ -6,31 +6,27 @@
 <script src="https://cdn.jsdelivr.net/gh/dixonandmoe/rellax@master/rellax.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/js-confetti@latest/dist/js-confetti.browser.js"></script>
 
-<script src="{{'/assets/js/main.js' | relative_url }}"></script>
-<script src="{{'/assets/js/navbar.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: "%s" }}"></script>
+<script src="{{ '/assets/js/navbar.js' | relative_url }}?v={{ site.time | date: "%s" }}"></script>
+{% unless page.layout == 'wiki' or page.hide-footer %}
+<script src="{{ '/assets/js/server-popup.js' | relative_url }}?v={{ site.time | date: "%s" }}"></script>
+{% endunless %}
 
 {% if page.newsletter-form or page.layout == 'map' %}
-  <script type="text/javascript" src="{{ site.baseurl }}/assets/js/newsletter.js"></script>
+  <script type="text/javascript" src="{{ site.baseurl }}/assets/js/newsletter.js?v={{ site.time | date: "%s" }}"></script>
 {% endif %}
 
 {% if page.custom-js %}
   {% for js_file in page.custom-js %}
-  <script type="text/javascript" src="{{ site.baseurl }}/assets/js/custom/{{ js_file }}.js"></script>
+  <script type="text/javascript" src="{{ site.baseurl }}/assets/js/custom/{{ js_file }}.js?v={{ site.time | date: "%s" }}"></script>
   {% endfor %}
 {% endif %}
 
 {% if page.layout == 'map' %}
-  <script src="{{ site.baseurl }}/assets/js/map.js"></script>
+  <script src="{{ site.baseurl }}/assets/js/map.js?v={{ site.time | date: "%s" }}"></script>
 
-  {% if page.java %}
-  <script id="javaScript" src="{{ site.baseurl }}/assets/js/java.js" | relative_url}}" data-url="{{page.java}}"></script>
-  {% endif %}
 
   {% if page.speedrunnable %}
-  <script id="speedrunScript" src="{{ site.baseurl }}/assets/js/leaderboard.js" data-title="{{page.title}}"></script>
-  {% endif %}
-
-  {% if page.isranked %}
-  <script src="{{ site.baseurl }}/assets/js/rank.js" | relative_url}}"></script>
+  <script id="speedrunScript" src="{{ site.baseurl }}/assets/js/leaderboard.js?v={{ site.time | date: "%s" }}" data-title="{{page.title}}"></script>
   {% endif %}
 {% endif %}

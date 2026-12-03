@@ -5,13 +5,15 @@ permalink: /upcoming
 custom-css: upcoming
 custom-js: upcoming
 youtube-id: 
+# Reveal time WITH your time zone, e.g. 2026-12-10 18:00:00 +0100 (winter, NL) or +0200 (summer).
+# Without the +0100 part, your PC and GitHub would each read it in their own time zone.
 date: 
 countdown: false
 is-reveal: false
 hype-counter: false
 ---
 
-<span id="JSdata" data-countdown-date="{{page.date}}" data-is-reveal="{{page.is-reveal}}"></span>
+<span id="JSdata" data-countdown-ms="{% if page.date %}{{ page.date | date: '%s' }}000{% endif %}" data-is-reveal="{{ page.is-reveal }}"></span>
 <div class="fluid-container upcoming">
     <div class="row">
         <div class="col-xl-8">
@@ -50,7 +52,7 @@ hype-counter: false
         <div id="comments-container" class="shadow-xl">
             <script async src="https://talk.hyvor.com/embed/embed.js" type="module"></script>
             <hyvor-talk-comments class="hyvor-comments" website-id="10730" page-url="{{site.domain}}{{ page.url }}"
-                page-id="{{page.url}}" loading="manual">
+                page-id="{{page.url}}" loading="manual" colors="os">
             </hyvor-talk-comments>
             {% if page.youtube-id and page.is-reveal %}
             <iframe class="youtube-comments" style="display: none;"

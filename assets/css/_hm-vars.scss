@@ -1,0 +1,13 @@
+// Shared design tokens for the site-wide design (site.scss, custom/*.scss)
+// Colors are CSS variables so the site can switch to dark mode
+// (values for light and dark live at the top of site.scss)
+$ink: var(--hm-ink);
+$muted: var(--hm-muted);
+$blue: var(--hm-blue);
+$blue-dark: var(--hm-blue-dark);
+$tint: var(--hm-tint);
+$surface: var(--hm-surface);
+$border: var(--hm-border);
+$radius: 18px;
+$display: 'Outfit', 'Open Sans', sans-serif;
+$bounce: cubic-bezier(0.34, 1.56, 0.64, 1);

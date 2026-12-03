@@ -13,11 +13,35 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
   <meta name="msapplication-TileColor" content="#da532c">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c131a" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
 
   <meta name="description"
     content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
 
+
+  {%- comment -%} Link previews (Discord, X, WhatsApp...): maps and Add-Ons show their key art, news posts their header picture. {%- endcomment -%}
+  {%- assign og_desc = page.short-description | default: page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 200 -%}
+  {%- assign og_img = nil -%}
+  {%- if page.layout == 'map' or page.layout == 'addon' -%}{%- capture og_img -%}{{ site.domain }}/media{{ page.url }}/thumbnail.jpg{%- endcapture -%}
+  {%- elsif page.layout == 'post' -%}{%- capture og_img -%}{{ site.domain }}/media{{ page.url }}/background.jpg{%- endcapture -%}{%- endif %}
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+  <meta property="og:description" content="{{ og_desc | escape }}">
+  <meta property="og:url" content="{{ site.domain }}{% if page.url == '/index' %}/{% else %}{{ page.url | replace:'index.html','' }}{% endif %}">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  {%- if og_img %}
+  <meta property="og:image" content="{{ og_img | replace: ' ', '%20' }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- else %}
+  <meta property="og:image" content="{{ site.domain }}/media/logo.png">
+  <meta name="twitter:card" content="summary">
+  {%- endif %}
+
+  <link rel="preload" href="{{ site.baseurl }}/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href='https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic' rel='stylesheet'
     type='text/css'>
   <link
@@ -27,29 +51,30 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/main.css" | relative_url }}">
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/tailwind-output.css" | relative_url }}">
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/main.css?v={{ site.time | date: "%s" }}">
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/tailwind-output.css?v={{ site.time | date: "%s" }}">
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/site.css?v={{ site.time | date: "%s" }}">
 
   {% if page.custom-css %}
   {% for stylesheet in page.custom-css %}
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/custom/{{ stylesheet }}.css">
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/custom/{{ stylesheet }}.css?v={{ site.time | date: "%s" }}">
   {% endfor %}
   {% endif %}
 
   {% if page.layout == 'addon' %}
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/custom/addon.css">
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/custom/addon.css?v={{ site.time | date: "%s" }}">
   {% endif %}
 
   {% if page.layout == 'map' %}
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/custom/map.css">
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/custom/map.css?v={{ site.time | date: "%s" }}">
   {% endif %}
 
   {% if page.layout == 'post' %}
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/custom/post.css">
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/custom/post.css?v={{ site.time | date: "%s" }}">
   {% endif %}
 
   {% if page.layout == 'wiki' %}
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/custom/wiki.css">
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/custom/wiki.css?v={{ site.time | date: "%s" }}">
   {% endif %}
 
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">

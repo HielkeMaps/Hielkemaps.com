@@ -2,7 +2,6 @@
 layout: post
 title: "Parkour Spiral is now on Roblox!"
 description: ""
-blur: true
 excerpt_separator: <!--more-->
 ---
 

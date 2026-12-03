@@ -140,3 +140,53 @@ if (comments) {
     }
   });
 }
+// Phones: pop-ups are sheets from the bottom; drag one down to close it.
+// You can grab it anywhere: on the sheet itself, or on the dimmed space above it.
+(function () {
+  const phone = window.matchMedia("(max-width: 575.98px)");
+  const tablet = window.matchMedia("(max-width: 991.98px)"); // the speedrun pop-up is a sheet up to tablet size
+  document.querySelectorAll(".hm-modal").forEach(function (modal) {
+    const sheetMq = modal.classList.contains("hm-run-modal") ? tablet : phone;
+    const dialog = modal.querySelector(".modal-dialog");
+    const sheet = modal.querySelector(".modal-content");
+    if (!dialog || !sheet) return;
+    let startY = null, dy = 0;
+    modal.addEventListener("touchstart", function (e) {
+      if (!sheetMq.matches) return;
+      if (sheet.contains(e.target)) {
+        // on the sheet only when it is scrolled to the top, so normal scrolling still works
+        const body = e.target.closest(".hm-modal-body");
+        if (sheet.scrollTop > 0 || (body && body.scrollTop > 0) || e.target.closest("iframe, input, .hm-seg")) return;
+      }
+      startY = e.touches[0].clientY; dy = 0;
+      dialog.style.transition = "none";
+    }, { passive: true });
+    modal.addEventListener("touchmove", function (e) {
+      if (startY === null) return;
+      dy = Math.max(0, e.touches[0].clientY - startY);
+      dialog.style.transform = "translateY(" + dy + "px)";
+      if (dy > 0 && e.cancelable) e.preventDefault(); // drag the sheet, not the page behind it
+    }, { passive: false });
+    modal.addEventListener("touchend", function () {
+      if (startY === null) return;
+      startY = null;
+      dialog.style.transition = "";
+      dialog.style.transform = "";
+      if (dy > 110) bootstrap.Modal.getOrCreateInstance(modal).hide();
+    });
+  });
+})();
+
+// Map hero ⋯ menu: open to the right of the button when there is room, otherwise upward
+// (never down: the header crops anything below it)
+document.querySelectorAll(".hm-cta-more").forEach(function (wrap) {
+  wrap.addEventListener("show.bs.dropdown", function () {
+    const btn = wrap.querySelector("button").getBoundingClientRect();
+    const menu = wrap.querySelector(".dropdown-menu");
+    const menuWidth = menu.offsetWidth || 200;
+    const roomRight = window.innerWidth - btn.right - 16;
+    const right = roomRight >= menuWidth + 8;
+    wrap.classList.toggle("dropend", right);
+    wrap.classList.toggle("dropup", !right);
+  });
+});

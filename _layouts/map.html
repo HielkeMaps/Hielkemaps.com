@@ -3,307 +3,116 @@ layout: default
 ---
 
 <!-- Page Header -->
-<header class="masthead"
-  style="background-color: gray;  background-image: url('{{site.baseurl}}/media{{page.url}}/background.jpg')">
-  <div class="overlay"></div>
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-8 col-md-10 mx-auto">
-        <div class="post-heading">
-          <h1>{{ page.title }}</h1>
-          <span class="meta">{% if page.soon %} {{page.release-date | date: '%B %d, %Y'}} {%else%} {{page.date| date:
-            '%B %d, %Y'}} {% endif %}&nbsp;
-            {% if page.bedrock %}<span class="badge text-bg-light">Bedrock</span>{% endif %}
-            {% if page.java or page.inserver %}<span class="badge text-bg-light">Java {{page.java-version}}</span>{%
-            endif
-            %}
-          </span>
-          {% unless page.soon %}<span class="meta">v{{ page.version}}
-          </span>{% endunless %}
-        </div>
-      </div>
+<header class="hm-detail-hero" style="background-image: url('{{ site.baseurl }}/media{{ page.url }}/background.jpg');{% if page.header-position %} background-position: {{ page.header-position }};{% endif %}">
+  <div class="hm-wrap hm-detail-hero-content animate__animated animate__fadeInUp">
+    <span class="hm-kicker hm-kicker-light">{% if page.series %}{{ page.series }} series{% else %}Parkour map{% endif %}</span>
+    <h1>{{ page.title }}</h1>
+    <div class="hm-badges hm-badges-light">
+      {% if page.java or page.inserver %}<span class="hm-badge-java">Java {{ page.java-version }}</span>{% endif %}
+      {% if page.bedrock %}<span class="hm-badge-bedrock">Bedrock</span>{% endif %}
+      {% if page.soon %}<span class="hm-badge-soon">{% if page.release-date %}{{ page.release-date | date: '%B %-d, %Y' }}{% else %}Coming soon{% endif %}</span>{% endif %}
     </div>
+
+    {% if page.java or page.bedrock or page.inserver %}
+    {% assign has_java = false %}{% if page.java or page.inserver %}{% assign has_java = true %}{% endif %}
+    {%- comment -%} On phones and tablets Bedrock comes first, and Java moves into the ⋯ menu (see .hm-cta-split) {%- endcomment -%}
+    <div class="hm-cta{% if has_java and page.bedrock %} hm-cta-split{% endif %}">
+      {% if has_java %}
+      <button type="button" class="hm-btn hm-btn-primary hm-cta-java" data-bs-toggle="modal" data-bs-target="#javaModal"><i class="fa-solid fa-download"></i>&nbsp; Get it for Java</button>
+      {% endif %}
+      {% if page.bedrock %}
+      <a href="{{ page.bedrock }}" class="hm-btn {% if has_java %}hm-btn-ghost{% else %}hm-btn-primary{% endif %} hm-cta-bedrock"><span class="hm-touch-only"><i class="fa-solid fa-download"></i>&nbsp; </span>Get it for Bedrock</a>
+      {% endif %}
+      {% if has_java and page.bedrock %}
+      <div class="dropup hm-cta-more">
+        <button type="button" class="hm-btn hm-btn-ghost" data-bs-toggle="dropdown" data-bs-offset="0,8" aria-expanded="false" aria-label="More download options"><i class="fa-solid fa-ellipsis"></i></button>
+        <ul class="dropdown-menu dropdown-menu-end hm-menu">
+          <li><button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#javaModal"><i class="fa-solid fa-download"></i> Get it for Java</button></li>
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
   </div>
 </header>
 
-<div class="container">
-  <div class="row">
-
-    <div class="col-lg-8 col-md-10 mx-auto mainpanel" id="sp-row-size">
+<section class="hm-section">
+  <div class="hm-wrap hm-detail">
+    <div class="hm-detail-main hm-prose">
       {{ content }}
 
       <!-- Rank times -->
       {% if page.isranked %}
-      <br>
-      <h4>Rank times</h4>
-      <table class="table table-striped">
-        <thead class="thead-dark">
-          <tr>
-            <th scope="col">Seconds</th>
-            <th scope="col">Rank</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row"><span id="srank" value="{{ page.srank }}"></span></th>
-            <td class="rank_letter" id="S">S</td>
-          </tr>
-          <tr>
-            <th scope="row"><span id="arank" value="{{ page.arank }}"></span></th>
-            <td class="rank_letter" id="A">A</td>
-          </tr>
-          <tr>
-            <th scope="row"><span id="brank" value="{{ page.brank }}"></span></th>
-            <td class="rank_letter" id="B">B</td>
-          </tr>
-          <tr>
-            <th scope="row"><span id="crank" value="{{ page.crank }}"></span></th>
-            <td class="rank_letter" id="C">C</td>
-          </tr>
-          <tr>
-            <th scope="row"><span id="drank"></span></th>
-            <td class="rank_letter" id="D">D</td>
-          </tr>
-        </tbody>
-      </table>
+      <h3 class="hm-rank-title">Rank times</h3>
+      <p class="hm-rank-note">Finish under these times to earn a better rank.</p>
+      <div class="hm-ranks">
+        <div class="hm-rank hm-rank-S"><span class="hm-rank-letter">S</span><span class="hm-rank-time"><strong>{% include rank-time.html t=page.srank %}</strong></span></div>
+        <div class="hm-rank hm-rank-A"><span class="hm-rank-letter">A</span><span class="hm-rank-time"><strong>{% include rank-time.html t=page.arank %}</strong></span></div>
+        <div class="hm-rank hm-rank-B"><span class="hm-rank-letter">B</span><span class="hm-rank-time"><strong>{% include rank-time.html t=page.brank %}</strong></span></div>
+        <div class="hm-rank hm-rank-C"><span class="hm-rank-letter">C</span><span class="hm-rank-time"><strong>{% include rank-time.html t=page.crank %}</strong></span></div>
+        <div class="hm-rank hm-rank-D"><span class="hm-rank-letter">D</span><span class="hm-rank-time"><strong>{% include rank-time.html t=page.crank %}+</strong></span></div>
+      </div>
       {% endif %}
 
-      {% if page.java or page.bedrock or page.inserver %}
-      <hr>
-      <div class="text-center">
-        {% if page.bedrock %}
-        <a type="button" href="{{page.bedrock}}" class="btn btn-success downloadbtn">Get it for
-          Bedrock</a>
-        {% endif %}
-
-        {% if page.java and page.inserver %}
-        <button type="button" class="btn btn-success downloadbtn" data-bs-toggle="modal" data-bs-target="#javaModal">
-          Get it for
-          Java</button>
-        {% else %}
-        {% if page.inserver %}
-        <button type="button" class="btn btn-success downloadbtn" data-bs-toggle="modal" data-bs-target="#serverModal">
-          Get it for
-          Java</button>
-        {% endif %}
-        {% if page.java %}
-        <a type="button" href="{{page.java}}" class="btn btn-success downloadbtn"><i class="fa fa-download"></i> Get it
-          for Java
-          ({{page.java-version}})</a>
-        {% endif %}
-        {% if page.java-rp %}
-        <a type="button" href="{{page.java-rp}}" class="btn btn-success downloadbtn"><i class="fa fa-download"></i> Get
-          Resource
-          Pack</a>
-        {% endif %}
-        {% endif %}
-      </div>
-      <hr>
+      <!-- Fastest speedrun (filled by leaderboard.js); tap to watch it in a pop-up -->
+      {% if page.speedrunnable %}
+      <div class="hm-record-home"></div>
+      <div class="hm-record-wrap"><div class="hm-record-clip">
+      <button type="button" class="hm-record" data-bs-toggle="modal" data-bs-target="#runModal">
+        <span class="hm-record-icon" aria-hidden="true"><i class="fa-solid fa-trophy"></i></span>
+        <span class="hm-record-info">
+          <span class="hm-record-label">Fastest time</span>
+          <span class="hm-record-time"><span id="record"></span><sup>WR</sup></span>
+          <span class="hm-record-by"><i class="fa-solid fa-user"></i> <strong id="record_author_name"></strong></span>
+        </span>
+        <span class="hm-record-watch"><i class="fa-solid fa-play"></i> <span id="record_cta">Watch the run</span></span>
+      </button>
+      </div></div>
       {% endif %}
     </div>
 
-    {% if page.speedrunnable %}
-    <div class="col-lg-4 col-md-10 mx-auto">
-      <div class="speedrunpanel speedrun-section animate__animated animate__zoomIn" style="display:none;">
-        <h2>Fastest Time</h2>
-        <p id="record"></p>
-        <span id="record_hms"></span>
-        <a class="btn btn-sm btn-outline-danger" id="record_link"
-          style="display:none; margin-top: -20px; padding: .25rem .5rem;">Submit one yourself!</a><br>
-        <div id="author_info">
-          <span id="record_author"></span><a target="_blank" id="record_author_name"></a>
-        </div>
-        <br>
-        <div id="compete">
-          <span>Want to compete?</span><br>
-          <a class="btn btn-sm btn-secondary text-center" id="record_link_2" style="padding: .25rem .5rem;">Submit
-            a run</a>
-          <br>
-          <br>
-        </div>
-        <div id="speedrun_discord">
-          <span>Or join the Discord!</span>
-          <br>
-          <a href="https://discord.gg/{{ site.discord }}" target="_blank" class="discordLink"><i
-              class="fab fa-discord fa-3x mt-2"></i></a>
-        </div>
-      </div>
-    </div>
-    {% endif %}
-  </div>
-</div>
-<br>
-<!-- Media -->
-<div style="text-align: center;">
-  <h2>Media</h2>
-</div>
-<div class="container">
-  <div class="row justify-content-center">
-
-    {% if page.trailer %}
-    <a href="{{page.trailer}}&amp;rel=0" data-fancybox="media"
-      data-thumb="{{site.baseurl}}/media{{page.url}}/thumbnail.jpg" class="col-sm-6 col-lg-4 mappic">
-      <img class="playBtn" src="{{site.baseurl}}/media/playbtn.svg" />
-      {% else %}
-      <a href="{{site.baseurl}}/media{{page.url}}/thumbnail.jpg" data-fancybox="media"
-        class="col-sm-6 col-lg-4 mappic">
-        {% endif %}
-        <img src="{{site.baseurl}}/media{{page.url}}/thumbnail.jpg" class="img-fluid">
-      </a>
-      <a href="{{site.baseurl}}/media{{page.url}}/pic_0.jpg" data-fancybox="media" class="col-sm-6 col-lg-4 mappic">
-        <img src="{{site.baseurl}}/media{{page.url}}/pic_0.jpg" class="img-fluid">
-      </a>
-      <a href="{{site.baseurl}}/media{{page.url}}/pic_1.jpg" data-fancybox="media" class="col-sm-6 col-lg-4 mappic">
-        <img src="{{site.baseurl}}/media{{page.url}}/pic_1.jpg" class="img-fluid">
-      </a>
-      <a href="{{site.baseurl}}/media{{page.url}}/pic_2.jpg" data-fancybox="media" class="col-sm-6 col-lg-4 mappic">
-        <img src="{{site.baseurl}}/media{{page.url}}/pic_2.jpg" class="img-fluid">
-      </a>
-      <a href="{{site.baseurl}}/media{{page.url}}/pic_3.jpg" data-fancybox="media" class="col-sm-6 col-lg-4 mappic">
-        <img src="{{site.baseurl}}/media{{page.url}}/pic_3.jpg" class="img-fluid">
-      </a>
-      <a href="{{site.baseurl}}/media{{page.url}}/pic_4.jpg" data-fancybox="media" class="col-sm-6 col-lg-4 mappic">
-        <img src="{{site.baseurl}}/media{{page.url}}/pic_4.jpg" class="img-fluid">
-      </a>
-  </div>
-</div>
-<br>
-
-<!-- Modals -->
-<div class="modal fade" id="javaModal" tabindex="-1" role="dialog" aria-labelledby="javaModal" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title text-center w-100">How would you like to play?</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body text-center">
-        <button type="button" class="btn btn-primary p-3 w-44" data-bs-toggle="modal" data-bs-target="#downloadModal"
-          data-bs-dismiss="modal">
-          <span class="fas fa-user fa-2x mb-3"></span>
-          <h6>Singleplayer</h6>
-        </button>
-        <button type="button" class="btn btn-primary p-3 w-44" data-bs-toggle="modal" data-bs-target="#serverModal"
-          data-bs-dismiss="modal">
-          <span class="fas fa-users fa-2x mb-3"></span>
-          <h6>Multiplayer</h6>
-        </button>
-      </div>
-      <div class="modal-footer">
-
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="modal fade" id="serverModal" tabindex="-1" role="dialog" aria-labelledby="serverModal" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title text-center w-100">Multiplayer</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body text-center">
-        Play this map on the Hielke Maps Network!<br>
-        <iframe id="serverFrame" src="/server?hideNav=true&iframe=true"></iframe>
-        <div id="serverDiv">
-
-          {% if page.trial %}
-          {% if page.server %}
-          <div class="d-md-flex justify-content-between">
-            <div>
-              Don't want to play with strangers?<br>
-              You can also play this map on a free StickyPiston trial server!<br>
-              <a type="button" class="btn btn-success btn-sm" href="{{page.trial}}">Host trial server</a>
-            </div>
-            <div class="mt-md-0 mt-3">
-              Want your own private server?<br>
-              Use the code <b>HIELKEMAPS</b> to get 25% off your purchase!<br>
-              <a type="button" class="btn btn-success btn-sm" href="{{page.server}}">Purchase server</a>
-            </div>
-          </div>
+    <aside class="hm-detail-side">
+      <div class="hm-panel hm-panel-info">
+        <h3>Map info</h3>
+        <dl class="hm-facts">
+          {% if page.soon %}
+          <dt>Release</dt><dd>{% if page.release-date %}{{ page.release-date | date: '%B %-d, %Y' }}{% else %}Coming soon{% endif %}</dd>
           {% else %}
-          Don't want to play with strangers?<br>
-          You can also play this map on a free StickyPiston trial server!<br>
-          <a type="button" class="btn btn-success btn-sm" href="{{page.trial}}">Host trial server</a>
+          <dt>Released</dt><dd>{{ page.date | date: '%B %-d, %Y' }}</dd>
+          {% if page.version %}<dt>Map version</dt><dd>v{{ page.version }}</dd>{% endif %}
           {% endif %}
-          {% endif %}
-
-          {% if page.java %}
-          <p>You can also <a href="{{page.java}}" data-bs-toggle="modal" data-bs-target="#downloadModal"
-              data-bs-dismiss="modal">download the map</a> and set it up yourself. </p>
-          {% endif %}
-        </div>
+          {% if page.java or page.inserver %}<dt>Java</dt><dd>Minecraft {{ page.java-version }}</dd>{% endif %}
+          {% if page.bedrock %}<dt>Bedrock</dt><dd><a href="{{ page.bedrock }}">Marketplace</a></dd>{% endif %}
+          {% if page.trailer %}<dt>Trailer</dt><dd><a href="{{ page.trailer }}" target="_blank" rel="noopener">YouTube</a></dd>{% endif %}
+        </dl>
       </div>
-    </div>
+
+      {% if page.speedrunnable %}<div class="hm-record-side"></div>{% endif %}
+
+      {% if page.series %}
+      {% assign members = site.maps | where: "series", page.series | where_exp: "m", "m.hide != true" | sort: 'order' %}
+      <div class="hm-panel">
+        <h3>{{ page.series }} series</h3>
+        <ul class="hm-series-list">
+          {% for m in members %}
+          <li>
+            {% if m.url == page.url %}<span class="is-current">{% else %}<a href="{{ m.url | prepend: site.baseurl | replace: '//', '/' }}">{% endif %}
+              <img src="{{ site.baseurl }}/media{{ m.url }}/thumbnail-compressed.jpg" alt="">
+              <span>{{ m.title }}<small>Part {{ forloop.index }}{% if m.url == page.url %} &middot; you're here{% endif %}</small></span>
+            {% if m.url == page.url %}</span>{% else %}</a>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+    </aside>
   </div>
-</div>
+</section>
 
-<div class="modal fade" id="downloadModal" tabindex="-1" role="dialog" aria-labelledby="downloadModal"
-  aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title text-center w-100">Download</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body text-center download-modal-content">
-        Here you can download the zip file of {{page.title}}.<br>
-        Make sure you unzip it into your saves directory to
-        make Minecraft detect it.<br><br>
-        <a type="button" class="btn btn-success java-download-btn" href="{{page.java}}"
-          data-bs-toggle="modal" data-bs-target="#thanksDownloadModal">
-          <i class="fas fa-download"></i>
-          Download ({{page.version}})
-          <div class="java-download-mc">For Minecraft {{page.java-version}}</div>
-        </a>
-        <span class="tos-text">By downloading you accept the <a href="/terms-of-service">Terms of Service</a></span>
-      </div>
-    </div>
-  </div>
-</div>
+{% include hm-gallery.html %}
 
-<!-- Thanks for downloading Modal -->
-<div class="modal fade" id="thanksDownloadModal" tabindex="-1" role="dialog" aria-labelledby="thanksDownloadModal" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-        <div class="row">
-          <div class="col-lg-7 text-center">
-            <h1 class="mb-4">Thanks for downloading!</h1>
-            <p class="fs-5">Consider joining my newsletter!</p>
-            <p>And get notified when I release a new map!<br>(I promise I won't spam <span class="text-danger">❤️</span>)</p>
-            
-            <form id="newsletter-form" class="mt-4">
-              <div class="mb-3">
-                <input type="email" class="form-control text-center" id="email" name="email" placeholder="Enter email address" required>
-                <input type="hidden" name="hp" value="">
-                <input type="hidden" name="list" value="maps">
-                <input type="hidden" name="subform" value="yes">
-              </div>
-              <input type="submit" class="btn btn-primary w-100" value="SUBSCRIBE">
-            </form>
-          </div>
-          <div class="col-lg-5 d-none d-lg-block">
-            <img src="/media/mailbox.png" alt="Mailbox" class="img-fluid rounded">
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+{% if page.java or page.inserver %}{% include java-modal.html %}{% endif %}
+{% if page.speedrunnable %}{% include run-modal.html %}{% endif %}
 
-<!-- Comments -->
-<div class="container">
-  <script async src="https://talk.hyvor.com/embed/embed.js" type="module"></script>
-  <hyvor-talk-comments website-id="10730" page-url="{{site.domain}}{{ page.url }}" page-id="{{page.url}}"
-    loading="lazy">
-  </hyvor-talk-comments>
-</div>
-
-<!-- Lightbox -->
-<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.umd.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.css" />
+{% include hm-comments.html %}

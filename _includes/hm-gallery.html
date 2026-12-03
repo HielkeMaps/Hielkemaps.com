@@ -1,0 +1,28 @@
+<!-- Media gallery: trailer (or thumbnail) first, then pic_0..pic_N -->
+<section class="hm-section hm-section-tint" id="media">
+  <div class="hm-wrap">
+    <div class="hm-section-head">
+      <div>
+        <span class="hm-kicker">{% if page.trailer %}Screenshots &amp; trailer{% else %}Screenshots{% endif %}</span>
+        <h2>Media</h2>
+      </div>
+    </div>
+    <div class="hm-gallery">
+      {% if page.trailer %}
+      <a href="{{ page.trailer }}&amp;rel=0" data-fancybox="media" data-thumb="{{ site.baseurl }}/media{{ page.url }}/thumbnail.jpg" class="hm-gallery-item">
+        <img class="playBtn" src="{{ site.baseurl }}/media/playbtn.svg" alt="Play trailer" />
+      {% else %}
+      <a href="{{ site.baseurl }}/media{{ page.url }}/thumbnail.jpg" data-fancybox="media" class="hm-gallery-item">
+      {% endif %}
+        <img src="{{ site.baseurl }}/media{{ page.url }}/thumbnail.jpg" class="img-fluid" alt="{{ page.title | escape }}">
+      </a>
+      {% assign pic_count = page.pics | default: 5 %}
+      {% assign last_pic = pic_count | minus: 1 %}
+      {% for i in (0..last_pic) %}
+      <a href="{{ site.baseurl }}/media{{ page.url }}/pic_{{ i }}.jpg" data-fancybox="media" class="hm-gallery-item">
+        <img src="{{ site.baseurl }}/media{{ page.url }}/pic_{{ i }}.jpg" class="img-fluid" loading="lazy" alt="{{ page.pic-alts[i] | default: page.title | escape }}">
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

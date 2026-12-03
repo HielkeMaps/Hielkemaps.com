@@ -271,3 +271,24 @@ h1 {
 #comments {
   margin-top: 10000px !important;
 }
+// Phones/tablets: keep the thread in its card and let it scroll, instead of running on forever
+@media (max-width: 1199px) {
+  .upcoming #comments-container {
+    max-height: 640px;
+    overflow-y: auto;
+  }
+}
+
+// Dark mode: same look, dark navbar and comment card so the thread stays readable
+@media (prefers-color-scheme: dark) {
+  .navbar {
+    background-color: var(--hm-surface) !important;
+    .hamburger span { background: #fff !important; }
+    .navbar-title { color: #fff !important; }
+  }
+  @media (min-width: 992px) {
+    .navbar * { color: #fff !important; }
+  }
+  .videoWrapper { background-color: var(--hm-surface); }
+  .upcoming #comments-container { background-color: var(--hm-surface); }
+}

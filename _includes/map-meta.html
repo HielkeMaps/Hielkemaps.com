@@ -1,0 +1,10 @@
+{% comment %} Small facts row for a map card: playtime from the B rank time (or a playtime: override in front matter, in minutes), plus a badge only when the map is different from the rest {% endcomment %}
+{% assign m = include.map %}
+<div class="hm-card-meta">
+  {% if m.soon %}<span class="hm-badge-soon">{% if m.release-date %}{{ m.release-date | date: "%B %-d" }}{% else %}Coming soon{% endif %}</span>{% endif %}
+  {% if m.playtime or m.brank %}{% if m.playtime %}{% assign secs = m.playtime | times: 60 %}{% else %}{% assign secs = m.brank %}{% endif %}{% assign mins = secs | divided_by: 300.0 | round | times: 5 %}
+  <span class="hm-meta-time" title="About how long a first playthrough takes"><i class="fa-regular fa-clock"></i> {% if mins < 60 %}~{{ mins }} min{% else %}{% assign halves = secs | divided_by: 1800 %}{% assign hours = halves | divided_by: 2.0 %}~{{ hours | remove: ".0" }} hour{% if hours > 1 %}s{% endif %}{% endif %}</span>
+  {% endif %}
+  {% unless m.bedrock %}{% if m.java or m.inserver %}<span class="hm-meta-only">Java only</span>{% endif %}{% endunless %}
+  {% unless m.java or m.inserver %}{% if m.bedrock %}<span class="hm-meta-only">Bedrock only</span>{% endif %}{% endunless %}
+</div>

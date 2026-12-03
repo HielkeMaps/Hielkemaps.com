@@ -4,6 +4,7 @@ title: "Dimension Parkour"
 date: 2020-01-29
 order: 40
 short-description: "Dimension Parkour takes you on an amazing parkour journey through all three Minecraft dimensions."
+hook: "Parkour through the Overworld, the Nether and the End."
 java: "/downloads/Dimension Parkour.zip"
 java-version: "26.3"
 bedrock: "https://www.minecraft.net/en-us/marketplace/pdp?id=17c029f0-2ef0-4145-aef7-986376611210"

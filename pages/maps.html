@@ -1,54 +1,109 @@
 ---
 layout: page
 title: Maps
+kicker: Play
+description: "Minecraft parkour maps for Java and Bedrock. Play solo or with friends."
+hero: compact
 background: '/media/bg-map.jpg'
 permalink: /maps/
-custom-js: maps
-background-white: true
 ---
-<div class="container">
-  <div class="row mb-3 justify-content-center">
-    <div class="col-md-6">
-      <input type="text" id="searchInput" class="form-control mx-auto" placeholder="Search maps...">
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <defs>
+    <marker id="hm-jump-head" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+</svg>
+<section class="hm-section hm-section-flush">
+  <div class="hm-wrap">
+
+    <div class="hm-card-grid">
+      {% assign visible = site.maps | where_exp: "m", "m.hide != true" | sort: 'order' %}
+      {% assign released = visible | where_exp: "m", "m.soon != true" | sort: 'date' %}
+      {% assign newest = released | last %}
+      <a class="hm-newest" href="{{ newest.url | prepend: site.baseurl | replace: '//', '/' }}">
+        <div class="hm-newest-img"><img src="{{ site.baseurl }}/media{{ newest.url }}/thumbnail-compressed.jpg" alt="{{ newest.title | escape }}"></div>
+        <div class="hm-newest-body">
+          <span class="hm-newest-tag"><i class="fa-solid fa-star"></i> Newest map</span>
+          <h2>{{ newest.title }}</h2>
+          <p>{{ newest.hook | default: newest.short-description }}</p>
+          {% include map-meta.html map=newest %}
+          <span class="hm-btn hm-btn-primary">Play {{ newest.title }}</span>
+        </div>
+      </a>
+
+      {% assign done_series = "" %}
+      {% for map in visible %}
+        {% if map.series %}
+          {% assign series_key = map.series | prepend: "|" | append: "|" %}
+          {% unless done_series contains series_key %}
+          {% assign done_series = done_series | append: series_key %}
+          {% assign members = visible | where: "series", map.series %}
+          {% assign last = members | last %}
+                    <section class="hm-series" data-series>
+            <div class="hm-series-bg" style="background-image: url('{{ site.baseurl }}/media{{ last.url }}/background.jpg')"></div>
+              <div class="hm-series-head">
+                <h2>{{ map.series }}</h2>
+                {% assign info = site.data.series[map.series] %}
+                <p>{{ info.tagline | default: "Start at part 1 and work your way up." }}</p>
+                {% if info.roblox %}<a class="hm-roblox" href="{{ info.roblox }}" target="_blank" rel="noopener"><i class="fa-solid fa-gamepad"></i> Also on Roblox &gt;</a>{% endif %}
+                <span class="hm-series-hint">Swipe to see all parts &gt;</span>
+              </div>
+              <div class="hm-series-nav">
+                <button type="button" data-dir="-1" aria-label="Previous part"><i class="fa-solid fa-chevron-left"></i></button>
+                <button type="button" data-dir="1" aria-label="Next part"><i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+              <div class="hm-series-climb">
+                {% for member in members %}
+                <div class="hm-series-step" style="--step: {{ forloop.rindex0 }}">
+                  {% include map-card.html map=member %}
+                  {% unless forloop.last %}
+                  <svg class="hm-jump" viewBox="0 0 48 40" aria-hidden="true"><path d="M3 32 C 12 4, 32 0, 42 14" marker-end="url(#hm-jump-head)" /></svg>
+                  {% endunless %}
+                </div>
+                {% endfor %}
+              </div>
+          </section>
+          {% endunless %}
+        {% endif %}
+      {% endfor %}
+
     </div>
+
+    <h2 class="hm-grid-head">More maps</h2>
+    <div class="hm-card-grid hm-card-grid-4">
+      {% for map in visible %}
+        {% unless map.series or map.url == newest.url %}{% include map-card.html map=map %}{% endunless %}
+      {% endfor %}
+    </div>
+
+    <a class="hm-community" href="{{ site.baseurl }}/community-maps">
+      <span><strong>Looking for more?</strong> Try parkour maps made by the community.</span>
+      <i class="fa-solid fa-arrow-right"></i>
+    </a>
   </div>
-</div>
+</section>
 
-<div class="container-fluid">
-  <div class="card-deck row row-cols-xs-1 row-cols-md-3 row-cols-lg-4" style="justify-content: center;">
-
-    {% assign sorted = site.maps | sort: 'order' %}
-    {% for map in sorted %}
-    {% unless map.hide %}
-    <div class="card mapcard" 
-         onclick="location.href='{{ map.url | prepend: site.baseurl | replace: '//', '/' }}';"
-         data-aos="zoom-in">
-      <img class="card-img-top" src="{{site.baseurl}}/media/{{map.url}}/thumbnail-compressed.jpg" alt="Card image cap">
-      <div class="card-body">
-        <h4 class="card-title">{{ map.title }}</h4>
-        {% if map.bedrock %}<span class="badge badge-secondary">Bedrock</span>{% endif %}
-        {% if map.java or map.inserver %}<span class="badge badge-secondary">Java {{map.java-version}}</span>{% endif %}
-        {% if map.soon %}<span class="badge badge-primary">{% if map.release-date %}
-          {{map.release-date | date: "%B %-d"}}{%else %}
-          Coming Soon{% endif %}</span>{% endif %}
-        <p class="card-text">{{map.short-description}}</p>
-      </div>
-    </div>
-    {% endunless %}
-    {% endfor %}
-
-    <!-- Community Maps Card -->
-    <div class="card mapcard"
-         onclick="location.href='{{ site.baseurl }}/community-maps';"
-         data-aos="zoom-in">
-      <img class="card-img-top" src="{{site.baseurl}}/media/community-maps/thumbnail.jpg" alt="Community Maps">
-      <div class="card-body">
-        <h4 class="card-title">Community Maps</h4>
-        <span class="badge badge-secondary">Java</span>
-        <p class="card-text">Maps created by the community</p>
-      </div>
-    </div>
-
-  </div>
-</div>
-
+<script>
+  // arrow buttons for the series rows (mouse users can't swipe)
+  document.querySelectorAll('[data-series]').forEach(function (series) {
+    var row = series.querySelector('.hm-series-climb');
+    var btns = series.querySelectorAll('.hm-series-nav button');
+    if (!row || !btns.length) return;
+    function update() {
+      var max = row.scrollWidth - row.clientWidth;
+      series.classList.toggle('is-scrollable', max > 2);
+      btns[0].disabled = row.scrollLeft <= 2;
+      btns[1].disabled = row.scrollLeft >= max - 2;
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var step = row.querySelector('.hm-series-step');
+        row.scrollBy({ left: (step ? step.offsetWidth + 16 : row.clientWidth) * b.dataset.dir, behavior: 'smooth' });
+      });
+    });
+    row.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>

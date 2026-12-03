@@ -1,0 +1,35 @@
+<!-- One-time pop-up for the Java server. Only shown on computers (see assets/js/server-popup.js) -->
+<div class="modal fade hm-modal hm-server-popup" id="serverPopup" tabindex="-1" aria-labelledby="serverPopupTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="hm-modal-head">
+        <video class="hm-sp-video" muted playsinline loop preload="none" poster="{{ site.baseurl }}/media/video/hero-poster.webp" data-src="{{ site.baseurl }}/media/video/server.mp4"></video>
+        <button type="button" class="hm-modal-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        <h2 id="serverPopupTitle">Come play on my server!</h2>
+      </div>
+
+      <div class="hm-modal-body">
+        <p class="hm-sp-intro">Playing on Java? All my maps are on one server. It's free, and you can race through them with other players.</p>
+
+        <!-- looks like an entry in Minecraft's own server list -->
+        <div class="hm-sp-entry">
+          <img class="hm-sp-icon" src="{{ site.baseurl }}/media/logo.png" alt="" data-icon>
+          <div class="hm-sp-text">
+            <span class="hm-sp-name">Hielke Maps Network</span>
+            <span class="hm-sp-motd" data-motd>play.hielkemaps.com</span>
+          </div>
+          <div class="hm-sp-ping">
+            <span data-players></span>
+            <span class="hm-sp-bars" data-bars><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+        </div>
+
+        <div class="hm-sp-address">
+          <code>play.hielkemaps.com</code>
+          <button type="button" class="hm-btn hm-btn-primary hm-copy-ip" data-copy="play.hielkemaps.com"><span>Copy</span></button>
+        </div>
+        <p class="hm-sp-how">In Minecraft go to Multiplayer &gt; Add Server and paste it in.</p>
+      </div>
+    </div>
+  </div>
+</div>

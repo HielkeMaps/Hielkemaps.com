@@ -1,9 +1,11 @@
 ---
 layout: map
+series: "Parkour Spiral"
 title: "Parkour Spiral 2"
 date: 2020-11-24
 order: 21
 short-description: "Parkour Spiral 2 offers a new fun parkour adventure! Start in the Nether and climb to the top!"
+hook: "Start in the Nether and climb a brand-new tower."
 java: "/downloads/Parkour Spiral 2.zip"
 java-version: "26.3"
 bedrock: "https://www.minecraft.net/en-us/marketplace/pdp?id=22cd5101-1567-47ee-ab4d-e729b387daa0"

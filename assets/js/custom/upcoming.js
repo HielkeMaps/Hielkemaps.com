@@ -5,18 +5,10 @@ function onYouTubeIframeAPIReady() {
 }
 
 $(function () {
-  let countDownDate;
-  const dateString = $("#JSdata").data("countdown-date");
-  const isReveal = $("#JSdata").data("is-reveal");
-
-  if (dateString) {
-    const [datePart, timePart] = dateString.split(" ");
-    const [year, month, day] = datePart.split("-");
-    const [hour, minute, second] = timePart.split(":");
-    countDownDate = new Date(
-      Date.UTC(year, month - 1, day, hour, minute, second)
-    );
-  }
+  // The reveal moment comes from the page as a timestamp (ms since 1970, UTC),
+  // so it is the same instant for every visitor whatever their time zone.
+  const revealAt = Number($("#JSdata").data("countdown-ms")) || 0;
+  const isReveal = $("#JSdata").data("is-reveal") === true;
 
   const countdownOverlay = $("#countdownOverlay");
   const countdownText = $("#countdownText");
@@ -24,57 +16,60 @@ $(function () {
   const hypeBtn = $("#hypeBtn");
   const hypeCounter = $("#hypeCount");
 
-  const now = new Date().getTime();
-  const timeDiff = countDownDate - now;
-
   const oneMinute = 60 * 1000;
+  const msLeft = () => revealAt - Date.now();
 
-  // Show youtube comments until about 1 minutes after reveal started
-  if (isReveal && timeDiff > -oneMinute) {
+  // Show youtube live chat instead of the comments until about 1 minute after the reveal starts
+  if (revealAt && isReveal && msLeft() > -oneMinute) {
     $(".hyvor-comments").remove();
     $(".youtube-comments").show();
   }
 
-  if (timeDiff > 0) {
-    countdownOverlay.css("display", "flex");
+  let revealed = false;
+  function reveal() {
+    if (revealed) return;
+    revealed = true;
+    clearInterval(countdown);
+    countdownText.html("0s");
+    countdownOverlay.fadeOut(1500);
+    // The player may not be ready yet (or blocked); never let that break the page
+    try {
+      if (player && player.playVideo) player.playVideo();
+      if (player && player.unMute) player.unMute();
+    } catch (e) {}
   }
 
   function updateCountDown() {
-    const now = new Date().getTime();
-    const distance = countDownDate - now;
+    const distance = msLeft();
+    if (distance <= 0) return reveal();
 
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    const hours = Math.floor(
-      (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-    );
-    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+    // Round up, so it shows 1s during the last second and only hits 0 at the reveal itself
+    const total = Math.ceil(distance / 1000);
+    const days = Math.floor(total / 86400);
+    const hours = Math.floor((total % 86400) / 3600);
+    const minutes = Math.floor((total % 3600) / 60);
+    const seconds = total % 60;
 
+    // Once a bigger unit shows, keep showing the smaller ones too (1d 0h 5m, not 1d 5m)
     let countdownString = "";
-    if (days > 0) {
-      countdownString += days + "d ";
-    }
-    if (hours > 0) {
-      countdownString += hours + "h ";
-    }
-    if (minutes > 0) {
-      countdownString += minutes + "m ";
-    }
-    countdownString += seconds + "s ";
+    if (days > 0) countdownString += days + "d ";
+    if (days > 0 || hours > 0) countdownString += hours + "h ";
+    if (days > 0 || hours > 0 || minutes > 0) countdownString += minutes + "m ";
+    countdownString += seconds + "s";
     countdownText.html(countdownString);
-
-    // Show video when less than 0
-    if (timeDiff < 0) {
-      clearInterval(countdown);
-      countdownOverlay.fadeOut(1500);
-      player.unMute();
-    }
   }
 
-  let countdown = setInterval(() => {
+  let countdown = null;
+  if (revealAt && msLeft() > 0 && countdownOverlay.length) {
+    countdownOverlay.css("display", "flex");
+    // Tick 4x a second so a busy or backgrounded tab never skips or sticks on a number
+    countdown = setInterval(updateCountDown, 250);
     updateCountDown();
-  }, 1000);
-  updateCountDown();
+    // Tabs in the background get slowed down: catch up as soon as you look again
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && !revealed) updateCountDown();
+    });
+  }
 
   let hypeCount = 0;
 
@@ -90,11 +85,12 @@ $(function () {
       },
     });
   }
-  getHype();
-
-  setInterval(() => {
+  if (hypeBtn.length) {
     getHype();
-  }, 1000);
+    setInterval(() => {
+      getHype();
+    }, 1000);
+  }
 
   function updateHype() {
     hypeCounter.html(hypeCount);
@@ -111,7 +107,7 @@ $(function () {
     });
     hypeCount++;
     updateHype();
-    jsConfetti.addConfetti();
+    if (window.jsConfetti) jsConfetti.addConfetti();
   });
 
   function updateCommentsHeight() {

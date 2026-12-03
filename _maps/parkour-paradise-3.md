@@ -1,10 +1,12 @@
 ---
 layout: map
+series: "Parkour Paradise"
 title: "Parkour Paradise 3"
 date: 2021-07-27
 order: 32
 hide: false
 short-description: "Parkour through 100 fun and challenging levels in Parkour Paradise 3!"
+hook: "100 more levels, now a roomy 20×20."
 java: "/downloads/Parkour Paradise 3.zip"
 java-version: "26.3"
 bedrock: "https://www.minecraft.net/en-us/marketplace/pdp?id=33e3b151-481c-42f5-b325-83faaabb192d"
@@ -29,4 +31,4 @@ Parkour Paradise 3 is a MASSIVE parkour map containing 100 fun and exciting leve
 - Many unique level themes!
 - Multiplayer friendly!
 - Ranking system!
-- Nearly double the size of Parkour Paradise 2!
+- Bigger levels: 20×20 rooms, nearly double the size of Parkour Paradise 2!

@@ -1,34 +1,37 @@
 ---
 layout: page
 title: Add-Ons
+kicker: Bedrock
 description: "Enhance your Minecraft world with my Add-Ons!"
 background: '/media/bg-addon.jpg'
 permalink: /addons/
-custom-js: maps
-background-white: true
 ---
-<div class="container-fluid">
-  <div class="card-deck row row-cols-xs-1 row-cols-md-3 row-cols-lg-4" style="justify-content: center;">
-    {% assign sorted = site.addons | sort: 'order' %}
-    {% for addon in sorted %}
-    {% unless addon.hide %}
-    <div class="card mapcard" onclick="location.href='{{ addon.url | prepend: site.baseurl | replace: '//', '/' }}';"
-      data-aos="zoom-in">
-      <img class="card-img-top" src="{{site.baseurl}}/media/{{addon.url}}/thumbnail-compressed.jpg"
-        alt="Card image cap">
-      <div class="card-body">
-        <h4 class="card-title">{{ addon.title }}</h4>
+<section class="hm-section hm-section-flush">
+  <div class="hm-wrap">
+    <div class="hm-card-grid">
+      {% assign sorted = site.addons | sort: 'order' %}
+      {% for addon in sorted %}
+      {% unless addon.hide %}
+      <a class="hm-card" href="{{ addon.url | prepend: site.baseurl | replace: '//', '/' }}">
+        <div class="hm-card-img"><img src="{{ site.baseurl }}/media{{ addon.url }}/thumbnail-compressed.jpg" alt="{{ addon.title | escape }}" loading="lazy"></div>
+        <div class="hm-card-body">
+          <div class="hm-badges">
+            <span class="hm-badge-bedrock">Bedrock</span>
+            {% if addon.soon %}<span class="hm-badge-soon">{% if addon.release-date %}{{ addon.release-date | date: "%B %-d" }}{% else %}Coming soon{% endif %}</span>
+            {% else %}<span>v{{ addon.version }}</span>{% endif %}
+          </div>
+          <h3>{{ addon.title }}</h3>
+          <p>{{ addon.short-description }}</p>
+        </div>
+      </a>
+      {% endunless %}
+      {% endfor %}
 
-        {% if addon.soon %}<span class="badge badge-primary">{% if addon.release-date %}
-          {{addon.release-date | date: "%B %-d"}}{%else %}
-          Coming Soon{% endif %}</span>
-
-        {% else %} <span class="badge badge-secondary">v{{ addon.version }}</span>
-        {% endif %}
-        <p class="card-text">{{addon.short-description}}</p>
+      <div class="hm-card-soon">
+        <span class="hm-card-soon-icon"><i class="fa-solid fa-flask"></i></span>
+        <h3>More Add-Ons coming soon!</h3>
+        <p>I'm working on new Add-Ons. Join the <a href="https://discord.gg/{{ site.discord }}" target="_blank" rel="noopener">Discord</a> to hear first.</p>
       </div>
     </div>
-    {% endunless %}
-    {% endfor %}
   </div>
-</div>
+</section>
