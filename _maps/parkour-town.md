@@ -10,7 +10,7 @@ java-version: "26.3"
 bedrock: "https://www.minecraft.net/en-us/marketplace/pdp?id=cf288377-426a-4938-95f7-a2b0f3c9ca1f"
 trailer: "https://www.youtube.com/watch?v=JeULV5tEfZo"
 speedrunnable: true
-playtime: 20 # minutes for a first playthrough (rank times assume training and powerups)
+playtime: 30
 isranked: true
 srank: 300
 arank: 480

@@ -11,6 +11,7 @@ bedrock: "https://www.minecraft.net/en-us/marketplace/pdp?id=17c029f0-2ef0-4145-
 trailer: "https://www.youtube.com/watch?v=reyzUaw5aKQ"
 speedrunnable: true
 isranked: true
+playtime: 45
 srank: 1095
 arank: 1580
 brank: 2100
