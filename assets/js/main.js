@@ -110,35 +110,84 @@ if (comments) {
     }
   });
 
-  comments.addEventListener("reaction", function (e) {
-    switch (e.detail.type) {
-      case "superb":
-        jsConfetti.addConfetti({
-          emojis: ["🔥"],
-        });
-        break;
-      case "love":
-        jsConfetti.addConfetti({
-          emojis: ["❤️"],
-        });
-        break;
-      case "wow":
-        jsConfetti.addConfetti({
-          emojis: ["😲"],
-        });
-        break;
-      case "sad":
-        jsConfetti.addConfetti({
-          emojis: ["😢"],
-        });
-        break;
-      case "laugh":
-        jsConfetti.addConfetti({
-          emojis: ["😂"],
-        });
-        break;
+  const reactionEmojis = { superb: "🔥", love: "❤️", wow: "😲", sad: "😢", laugh: "😂" };
+  // Hyvor only fires its "reaction" event after the server has answered, which feels slow.
+  // So start the burst on the click itself. Capture phase: runs before Hyvor updates the button,
+  // so aria-pressed still says whether this click adds the reaction (true = taking it back).
+  let lastBurst = 0;
+  comments.addEventListener("click", function (e) {
+    const btn = e.composedPath().find(function (el) {
+      return el.classList && el.classList.contains("reaction") && el.tagName === "BUTTON";
+    });
+    if (!btn || btn.getAttribute("aria-pressed") === "true") return;
+    const img = btn.querySelector("img");
+    const type = img && (img.getAttribute("src").match(/\/([a-z]+)\.svg/) || [])[1];
+    if (reactionEmojis[type]) {
+      lastBurst = Date.now();
+      emojiBurst(reactionEmojis[type]);
     }
+  }, true);
+  // Fallback, in case Hyvor changes its markup and the click above found nothing.
+  comments.addEventListener("reaction", function (e) {
+    const emoji = reactionEmojis[e.detail && e.detail.type];
+    if (emoji && Date.now() - lastBurst > 3000) emojiBurst(emoji);
   });
+}
+
+// Emoji burst for comment reactions.
+// js-confetti redraws every emoji as text on a full-screen canvas each frame, which is slow.
+// Here each emoji is drawn once as a DOM element and then only moved with transform/opacity
+// animations, which the browser runs on the GPU (stays smooth even while the page is busy).
+function emojiBurst(emoji) {
+  if (!Element.prototype.animate) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const W = window.innerWidth, H = window.innerHeight;
+  const count = reduce ? 8 : W < 576 ? 18 : 32;
+  const g = H * 2.4; // gravity, px/s²
+
+  const layer = document.createElement("div");
+  layer.setAttribute("aria-hidden", "true");
+  layer.style.cssText = "position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2000;contain:strict;";
+
+  let longest = 0;
+  for (let i = 0; i < count; i++) {
+    const fromLeft = i % 2 === 0;
+    const size = 28 + Math.random() * 28;
+    const x0 = fromLeft ? -size : W;
+    const y0 = H * (0.6 + Math.random() * 0.3);
+    const peak = H * (0.35 + Math.random() * 0.45);   // how high it flies above its start
+    const vy = -Math.sqrt(2 * g * peak);
+    const vx = (fromLeft ? 1 : -1) * W * (0.35 + Math.random() * 0.55);
+    const drag = 1.2;                                  // horizontal slow-down
+    const spin = (Math.random() - 0.5) * 540;          // deg/s
+    const rot0 = (Math.random() - 0.5) * 60;
+    // time until it has fallen back below the screen
+    const yEnd = H + size + 20 - y0;
+    const dur = Math.min(4, (-vy + Math.sqrt(vy * vy + 2 * g * yEnd)) / g);
+    const delay = Math.random() * 120;
+    longest = Math.max(longest, dur * 1000 + delay);
+
+    const frames = [];
+    const steps = 18;
+    for (let s = 0; s <= steps; s++) {
+      const t = (dur * s) / steps;
+      const x = x0 + (vx * (1 - Math.exp(-drag * t))) / drag;
+      const y = y0 + vy * t + 0.5 * g * t * t;
+      frames.push({
+        transform: "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + (rot0 + spin * t).toFixed(1) + "deg)",
+        opacity: s / steps > 0.85 ? 0 : 1,
+      });
+    }
+
+    const el = document.createElement("span");
+    el.textContent = emoji;
+    el.style.cssText = "position:absolute;left:0;top:0;line-height:1;will-change:transform,opacity;font-size:" + size.toFixed(0) + "px;transform:translate3d(-200px,-200px,0);";
+    layer.appendChild(el);
+    el.animate(frames, { duration: dur * 1000, delay: delay, easing: "linear", fill: "both" });
+  }
+
+  document.body.appendChild(layer);
+  setTimeout(function () { layer.remove(); }, longest + 100);
 }
 // Phones: pop-ups are sheets from the bottom; drag one down to close it.
 // You can grab it anywhere: on the sheet itself, or on the dimmed space above it.
