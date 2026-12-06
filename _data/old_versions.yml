@@ -1,0 +1,43 @@
+# Older Minecraft versions of the maps, shown on /old-versions (a hidden page).
+# Newer versions are added automatically when the maps update (see _plugins/old_versions.rb),
+# so this list only needs editing to fix or pin a link.
+- version: "1.21.11"
+  url: https://github.com/HielkeMaps/Hielkemaps.com/tree/7a185f1938524cfcde3b7033b626f1819a24110c/downloads
+- version: "1.21.5"
+  url: https://github.com/HielkeMaps/hielkemaps.github.io/tree/f366031161a8cf1dafed7f83a55d5c5d32cf1bf9/downloads
+- version: "1.21.4"
+  url: https://github.com/HielkeMaps/hielkemaps.github.io/tree/74e376e6c99647d931552479f98022b60aa435c0/downloads
+- version: "1.21.3"
+  url: https://github.com/HielkeMaps/hielkemaps.github.io/tree/8d884d65b4e05a7ad278ba9562f46d586f874051/downloads
+- version: "1.21.1"
+  url: https://github.com/HielkeMaps/hielkemaps.github.io/tree/5b2e919e6c23d7882b45dd265791afa98db8e2b4/downloads
+- version: "1.20.6"
+  url: https://github.com/HielkeMaps/hielkemaps.github.io/tree/04efd40daa55c255e05d75d2f9988149a94ef199/downloads
+- version: "1.20.4"
+  url: https://github.com/HielkeMaps/hielkemaps.github.io/tree/bae3d193c7a35f027c2de5d4ba85dffb19deb93b/downloads
+- version: "1.20.2"
+  url: https://github.com/HielkeMaps/hielkemaps.github.io/tree/48f05ecf7c17778a5afb2dfa6a82cc6b8f1f549d/downloads
+- version: "1.20.1"
+  url: https://github.com/HielkeMaps/hielkemaps.github.io/tree/74933277ab71f40b1d836b28f9cda5ba92788c07/downloads
+- version: "1.19.4"
+  url: https://github.com/HielkeMaps/hielkemaps.github.io/tree/110242a1f4e39914c2f8a760d8654b8afe4c48ec/downloads
+- version: "1.19.3"
+  url: https://github.com/HielkeMaps/hielkemaps.github.io/tree/e075002912888c9a056d140aece56d9ac63d12b4/downloads
+- version: "1.19.2"
+  url: https://github.com/HielkeMaps/hielkemaps.github.io/tree/7ba79882113cbd1093fd59263e658aabbbdcded5/downloads
+- version: "1.18.2"
+  url: https://github.com/HielkeMaps/hielkemaps.github.io/tree/eb336fa5b966fecf7d00579c97a30bb30a02605c/downloads
+- version: "1.18.1"
+  url: https://github.com/HielkeMaps/hielkemaps.github.io/tree/6461df7cc0a62b0b18f35d3653db54cacd67e0b4/downloads
+- version: "1.17.1"
+  url: https://github.com/HielkeMaps/hielkemaps.github.io/tree/0daceeedd89ec241535593853f611600b725cba4/downloads
+- version: "1.16.5"
+  url: https://github.com/HielkeMaps/hielkemaps.github.io/tree/7d8f0945ba38116b9a8141a92653cd6e8ca25834/downloads
+- version: "1.16.3"
+  url: https://github.com/HielkeMaps/hielkemaps.github.io/tree/be8a0197877296457b1abc1db4ac379f426c5570/downloads
+- version: "1.16.2"
+  url: https://github.com/HielkeMaps/hielkemaps.github.io/tree/06a99f447bf99c6bffacc9b11d04abb3fadaef1f/downloads
+- version: "1.16.1"
+  url: https://github.com/HielkeMaps/hielkemaps.github.io/tree/d78357b33723b0265e0c14431f64d043b2ede128/downloads
+- version: "1.15.2"
+  url: https://github.com/HielkeMaps/hielkemaps.github.io/tree/660280ef99e9a974f8e7f1c6292fd6460e8a9f06/downloads

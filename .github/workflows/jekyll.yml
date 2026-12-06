@@ -28,6 +28,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history, the old versions page is built from it
+          filter: blob:none # but skip old map zips, only the files needed are fetched
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1.210.0
         with:

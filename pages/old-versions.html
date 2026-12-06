@@ -1,0 +1,80 @@
+---
+layout: page
+title: Older versions
+kicker: Java
+description: "The maps for older Minecraft versions."
+hero: compact
+background: '/media/bg-map.jpg'
+permalink: /old-versions
+sitemap: false
+noindex: true
+---
+{%- comment -%}
+  Not linked in the menu on purpose, only from the FAQ. The list fills itself:
+  _data/old_versions.yml + every version the maps moved past (_plugins/old_versions.rb).
+{%- endcomment -%}
+
+<style>
+  .hm-old { display: grid; gap: 0.75rem; }
+  .hm-old details { background: var(--hm-tint); border: 1px solid var(--hm-border); border-radius: 16px; overflow: hidden; }
+  .hm-old summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.9rem; padding: 0.8rem 1.1rem 0.8rem 0.9rem; }
+  .hm-old summary::-webkit-details-marker { display: none; }
+  .hm-old summary::after { content: "+"; margin-left: auto; font-size: 1.6rem; line-height: 1; color: var(--hm-blue); transition: transform 0.3s cubic-bezier(.34,1.56,.64,1); }
+  .hm-old details[open] summary::after { transform: rotate(45deg); }
+  .hm-old summary:hover strong { color: var(--hm-blue); }
+  .hm-old-maps { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.5rem; padding: 0 0.9rem 0.9rem; margin: 0; list-style: none; }
+  .hm-old details[open] .hm-old-maps { animation: hm-old-in 0.35s ease both; }
+  .hm-old-map { display: flex; align-items: center; gap: 0.75rem; padding: 0.45rem 0.45rem 0.45rem 0.5rem; border-radius: 12px; background: var(--hm-surface); border: 1px solid var(--hm-border); }
+  .hm-old-map img, .hm-old-map .hm-file-icon { width: 3.25rem; height: 2.25rem; border-radius: 8px; object-fit: cover; flex: none; font-size: 1rem; }
+  .hm-old-map span { flex: 1; min-width: 0; font-weight: 600; color: var(--hm-ink); line-height: 1.25; }
+  .hm-old-map .hm-btn { flex: none; margin: 0; padding: 0.4rem 0.75rem; }
+  @keyframes hm-old-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+</style>
+
+<section class="hm-section hm-section-flush">
+  <div class="hm-wrap hm-narrow">
+    <p class="hm-intro">
+      The maps are made for the latest version of Minecraft, which you can get on the <a href="{{ site.baseurl }}/maps">maps page</a>.
+      These older versions still play fine, but they don't get updates or support anymore.
+    </p>
+
+    {% if site.data.old_versions.size > 0 %}
+    <div class="hm-old">
+      {% for v in site.data.old_versions %}
+      <details>
+        <summary>
+          <span class="hm-file-icon"><i class="fa-solid fa-box-archive"></i></span>
+          <span class="hm-file-info">
+            <strong>Minecraft {{ v.version }}</strong>
+            <small>{% if v.files %}{{ v.maps }} {% if v.maps == 1 %}map{% else %}maps{% endif %}{% else %}On GitHub{% endif %}</small>
+          </span>
+        </summary>
+        <ul class="hm-old-maps">
+          {% if v.files %}
+          {% for f in v.files %}
+          {%- assign rp = f.name | slice: -13, 13 -%}
+          {%- assign slug = f.name | slugify -%}
+          <li class="hm-old-map">
+            {% if rp == 'Resource Pack' %}
+            <span class="hm-file-icon"><i class="fa-solid fa-palette"></i></span>
+            {% else %}
+            <img src="{{ site.baseurl }}/media/maps/{{ slug }}/thumbnail-compressed.jpg" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;hm-file-icon&quot;><i class=&quot;fa-solid fa-file-zipper&quot;></i></span>'">
+            {% endif %}
+            <span>{{ f.name }}</span>
+            <a class="hm-btn hm-btn-primary hm-btn-sm" href="{{ f.url }}" download aria-label="Download {{ f.name }} for Minecraft {{ v.version }}"><i class="fa-solid fa-download"></i></a>
+          </li>
+          {% endfor %}
+          {% else %}
+          <li class="hm-old-map"><span>All maps for this version</span><a class="hm-btn hm-btn-outline hm-btn-sm" href="{{ v.url }}" target="_blank" rel="noopener">Open on GitHub</a></li>
+          {% endif %}
+        </ul>
+      </details>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="hm-empty">No older versions yet.</p>
+    {% endif %}
+
+    <p class="hm-fineprint">By downloading you accept the <a href="{{ site.baseurl }}/terms-of-service">Terms of Service</a>.</p>
+  </div>
+</section>

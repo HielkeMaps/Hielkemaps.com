@@ -26,6 +26,7 @@
   {%- assign og_img = nil -%}
   {%- if page.layout == 'map' or page.layout == 'addon' -%}{%- capture og_img -%}{{ site.domain }}/media{{ page.url }}/thumbnail.jpg{%- endcapture -%}
   {%- elsif page.layout == 'post' -%}{%- capture og_img -%}{{ site.domain }}/media{{ page.url }}/background.jpg{%- endcapture -%}{%- endif %}
+  {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
   <meta property="og:site_name" content="{{ site.title | escape }}">
   <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
   <meta property="og:description" content="{{ og_desc | escape }}">
