@@ -22,19 +22,19 @@
 
 :root {
 	color-scheme: light dark;
-	--hm-bg: #ffffff;
+	--hm-bg: #f8f7f3;
 	--hm-surface: #ffffff;
 	--hm-ink: #0f1720;
 	--hm-muted: #5b6673;
 	--hm-prose: #2a3440;
 	--hm-blue: #0085BE;
 	--hm-blue-dark: #006b99;
-	--hm-tint: #f3f7fa;
+	--hm-tint: #efede7;
 	--hm-tint-blue: #e5f3fa;
 	--hm-track: #dfe7ee;
 	--hm-border: #dde5ec;
 	--hm-border-strong: #cfd9e2;
-	--hm-card-shadow: 0 1px 2px rgba(15, 23, 32, 0.06), 0 6px 18px rgba(15, 23, 32, 0.07);
+	--hm-card-shadow: 0 4px 0 #d9d5cb;
 	--hm-badge-ink: #006b99;
 	--hm-java-bg: #e3f6df;
 	--hm-java-ink: #2f7a24;
@@ -57,7 +57,7 @@
 		--hm-track: #263442;
 		--hm-border: #233140;
 		--hm-border-strong: #2f3f50;
-		--hm-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 22px rgba(0, 0, 0, 0.35);
+		--hm-card-shadow: 0 4px 0 #070c11;
 		--hm-badge-ink: #8fd6f7;
 		--hm-java-bg: rgba(76, 175, 63, 0.18);
 		--hm-java-ink: #9ae58b;
@@ -84,7 +84,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 .hm-section h2, .hm-spotlight h2, .hm-newsletter h2 {
 	font-family: $display;
 	font-weight: 700;
-	letter-spacing: -0.02em;
+	letter-spacing: -0.01em;
 	color: $ink;
 	font-size: clamp(1.8rem, 3vw, 2.5rem);
 	margin: 0;
@@ -94,11 +94,9 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	display: block;
 	font-family: $display;
 	font-weight: 600;
-	text-transform: uppercase;
-	letter-spacing: 0.12em;
-	font-size: 0.8rem;
+	font-size: 1rem;
 	color: $blue;
-	margin-bottom: 0.4rem;
+	margin-bottom: 0.3rem;
 }
 .hm-kicker-light { color: #7fd3f7; }
 
@@ -128,33 +126,26 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	font-weight: 600;
 	font-size: 1.05rem;
 	padding: 0.8rem 1.6rem;
-	border-radius: 999px;
+	border-radius: 4px;
 	border: 2px solid transparent;
 	text-decoration: none;
 	cursor: pointer;
-	transition: transform 0.25s $bounce, background-color 0.15s ease, box-shadow 0.15s ease;
-	&:hover { transform: translateY(-2px) scale(1.05); }
-	&:active { transform: scale(0.97); }
-	&:hover .fa-download { animation: hm-bouncy 1.3s infinite; }
-}
-@keyframes hm-bouncy {
-	from, to { transform: translateY(0); }
-	25% { transform: translateY(-4px) scale(0.9, 1.1); }
-	50% { transform: translateY(3px) scale(1.1, 0.9); }
-	75% { transform: translateY(-2px) scale(0.95, 1.05); }
+	transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.12s ease;
+	&:active { transform: translateY(3px); }
 }
 .hm-btn-primary {
 	background: $blue;
 	color: #fff;
-	box-shadow: 0 8px 24px rgba(0, 133, 190, 0.35);
-	&:hover { background: $blue-dark; color: #fff; }
+	box-shadow: none; // a solid edge underneath, like a block you press in
+	&:hover { background: #0a92cc; color: #fff; box-shadow: none; }
+	&:active { box-shadow: none; }
 }
 .hm-btn-ghost {
 	color: #fff;
-	border-color: rgba(255, 255, 255, 0.7);
-	background: rgba(255, 255, 255, 0.08);
-	backdrop-filter: blur(6px);
-	&:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+	border-color: rgba(255, 255, 255, 0.85);
+	background: rgba(0, 0, 0, 0.2);
+	// fills in white on hover, so it is as clear as the blue button's hover
+	&:hover, &:focus-visible { background: #fff; border-color: #fff; color: #0f1720; }
 }
 .hm-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
 
@@ -169,17 +160,16 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 .hm-card {
 	display: flex;
 	flex-direction: column;
-	border-radius: $radius;
+	border-radius: 4px;
 	overflow: hidden;
 	background: $surface;
-	border: 1px solid $border;
-	box-shadow: var(--hm-card-shadow);
+	border: 2px solid $border;
+	box-shadow: none;
 	color: $ink;
 	text-decoration: none;
-	transition: transform 0.35s $bounce, box-shadow 0.25s ease;
-	&:hover { transform: translateY(-5px) rotate(-0.4deg); box-shadow: 0 18px 40px rgba(15, 23, 32, 0.16); color: $ink; }
-	&:nth-child(even):hover { transform: translateY(-5px) rotate(0.4deg); }
-	&:hover img { transform: scale(1.025); }
+	transition: transform 0.35s ease, box-shadow 0.25s ease;
+	&:hover { border-color: $blue; color: $ink; }
+	&:hover img { transform: none; }
 
 	h3 { font-family: $display; font-weight: 700; font-size: 1.2rem; margin: 0.5rem 0 0.35rem; color: $ink; }
 	p { margin: 0; color: $muted; font-size: 0.95rem; }
@@ -197,10 +187,10 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	span {
 		font-size: 0.7rem;
 		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
+		text-transform: none;
+		letter-spacing: 0;
 		padding: 0.2rem 0.6rem;
-		border-radius: 999px;
+		border-radius: 4px;
 		background: var(--hm-tint-blue);
 		color: var(--hm-badge-ink);
 	}
@@ -218,18 +208,17 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	display: flex;
 	flex-direction: column;
 	background: $surface;
-	border-radius: $radius;
+	border-radius: 4px;
 	overflow: hidden;
 	text-decoration: none;
 	color: $ink;
 	border: 1px solid $border;
-	transition: transform 0.35s $bounce, box-shadow 0.25s ease;
-	&:nth-child(even):hover { transform: translateY(-6px) rotate(0.4deg); }
-	&:hover { transform: translateY(-6px) rotate(-0.4deg); box-shadow: 0 16px 40px rgba(15, 23, 32, 0.12); color: $ink; }
+	transition: transform 0.35s ease, box-shadow 0.25s ease;
+	&:hover { border-color: $blue; color: $ink; }
 
 	h3 { font-family: $display; font-weight: 700; font-size: 1.2rem; margin: 0.3rem 0 0.5rem; }
 	p { color: $muted; margin: 0; font-size: 0.95rem; }
-	time { color: $blue; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+	time { color: $blue; font-size: 0.8rem; font-weight: 600; text-transform: none; letter-spacing: 0; }
 }
 .hm-news-img {
 	// 5:4 fits the news pictures (the ones with titles in them are 5:4, the rest 4:3), so text on them does not get cut off
@@ -245,7 +234,6 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	.hm-news-grid > .hm-news-card {
 		display: grid;
 		grid-template-columns: 34% 1fr;
-		&:hover, &:nth-child(even):hover { transform: translateY(-3px); }
 		.hm-news-img { aspect-ratio: auto; position: relative; min-height: 100%; }
 		.hm-news-img::before { content: ""; display: block; padding-top: 80%; } // the whole 5:4 picture, titles in it never cut
 		.hm-news-img img { position: absolute; inset: 0; }
@@ -308,7 +296,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 		font-weight: 800;
 		font-size: clamp(2.4rem, 6vw, 4.5rem);
 		line-height: 1;
-		letter-spacing: -0.03em;
+		letter-spacing: -0.015em;
 		margin: 0;
 		color: #fff;
 	}
@@ -331,7 +319,10 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 }
 .hm-page-hero-content { position: relative; width: 100%; }
 .hm-page-hero-compact {
-	min-height: 0;
+	// same height on every page, also when there is no line under the title
+	min-height: 13rem;
+	display: flex;
+	align-items: flex-end;
 	padding: 6rem 0 1.75rem;
 	h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
 	.hm-page-hero-sub { font-size: 1.05rem; margin-top: 0.4rem; }
@@ -360,7 +351,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	input {
 		width: 100%;
 		border: 2px solid var(--hm-border-strong);
-		border-radius: 999px;
+		border-radius: 4px;
 		padding: 0.8rem 1.2rem 0.8rem 3rem;
 		font-size: 1rem;
 		outline: none;
@@ -395,7 +386,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 		font-weight: 800;
 		font-size: clamp(2.2rem, 6.5vw, 4.75rem);
 		line-height: 0.95;
-		letter-spacing: -0.03em;
+		letter-spacing: -0.015em;
 		margin: 0 0 0.85rem;
 		color: #fff;
 	}
@@ -441,9 +432,9 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 .hm-panel {
 	background: $surface;
 	border: 1px solid $border;
-	border-radius: $radius;
+	border-radius: 4px;
 	padding: 1.5rem 1.6rem;
-	box-shadow: 0 10px 30px rgba(15, 23, 32, 0.06);
+	box-shadow: none;
 
 	h3 { font-family: $display; font-weight: 700; font-size: 1.15rem; margin: 0 0 1rem; color: $ink; }
 }
@@ -485,7 +476,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 		}
 	}
 	a:not(.btn):not(.hm-btn) { color: $blue; }
-	img { max-width: 100%; border-radius: 12px; }
+	img { max-width: 100%; border-radius: 4px; }
 }
 
 /* Rank times: one clear row per rank */
@@ -506,17 +497,17 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	text-align: center;
 	gap: 0.6rem;
 	padding: 0.9rem 0.25rem 0.8rem;
-	border-radius: 16px;
+	border-radius: 4px;
 	// neutral tile; the letter badge carries the rank colour (border picks it up on hover)
 	background: var(--hm-surface);
-	border: 2px solid var(--hm-border);
-	transition: transform 0.3s $bounce, border-color 0.2s ease;
-	&:hover { transform: translateY(-4px) rotate(-2deg); border-color: var(--rank); }
+	border: 2px solid transparent;
+	transition: transform 0.3s ease, border-color 0.2s ease;
+	&:hover { border-color: var(--rank); }
 
 	.hm-rank-letter {
 		width: 2.6rem;
 		height: 2.6rem;
-		border-radius: 12px;
+		border-radius: 4px;
 		display: grid;
 		place-items: center;
 		font-family: $display;
@@ -525,12 +516,12 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 		line-height: 1;
 		color: #fff;
 		background: var(--rank);
-		box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.2);
+		box-shadow: none;
 		@media (min-width: 576px) { width: 3.1rem; height: 3.1rem; font-size: 1.7rem; }
 	}
 	.hm-rank-time {
 		line-height: 1.15;
-		small { display: block; color: $muted; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+		small { display: block; color: $muted; font-size: 0.72rem; font-weight: 600; text-transform: none; letter-spacing: 0; }
 		strong { display: block; font-family: $display; font-weight: 700; font-size: 0.92rem; color: $ink; white-space: nowrap; margin-top: 0.15rem; }
 		@media (min-width: 576px) { strong { font-size: 1.05rem; } }
 	}
@@ -541,8 +532,8 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	.hm-rank {
 		gap: 0.4rem;
 		padding: 0.55rem 0.1rem 0.5rem;
-		border-radius: 12px;
-		.hm-rank-letter { width: 2rem; height: 2rem; border-radius: 9px; font-size: 1.1rem; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2); }
+		border-radius: 4px;
+		.hm-rank-letter { width: 2rem; height: 2rem; border-radius: 4px; font-size: 1.1rem; box-shadow: none; }
 		.hm-rank-time strong { font-size: 0.8rem; letter-spacing: -0.01em; margin-top: 0; }
 		@media (max-width: 359.98px) { .hm-rank-time strong { font-size: 0.72rem; } }
 	}
@@ -564,13 +555,13 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	text-align: left;
 	font: inherit;
 	color: inherit;
-	border-radius: 18px;
+	border-radius: 4px;
 	background: $surface;
 	border: 2px solid $border;
-	box-shadow: var(--hm-card-shadow);
+	box-shadow: none;
 	cursor: pointer;
-	transition: transform 0.3s $bounce, border-color 0.2s ease;
-	&:hover { transform: translateY(-3px); border-color: $blue; }
+	transition: transform 0.3s ease, border-color 0.2s ease;
+	&:hover { border-color: $blue; }
 	&:hover .hm-record-watch { color: #fff; background: $blue; }
 	&:focus-visible { outline: 3px solid $blue; outline-offset: 3px; }
 	@media (min-width: 576px) { grid-template-columns: auto 1fr auto; }
@@ -597,14 +588,14 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	padding: 0 1.3rem;
 	font-size: 1.7rem;
 	color: #fff;
-	background: linear-gradient(160deg, #00a3e0, #0072a8);
+	background: $blue;
 	@media (min-width: 576px) { padding: 0 1.6rem; font-size: 1.9rem; }
 }
 .hm-record-info { display: flex; flex-direction: column; justify-content: center; padding: 1rem 1.25rem; min-width: 0; }
-.hm-record-label { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: $muted; }
+.hm-record-label { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: $muted; }
 .hm-record-time {
-	font-family: $display; font-size: 2.1rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; color: $ink;
-	sup { font-size: 0.8rem; letter-spacing: 0.05em; color: $blue; margin-left: 0.2rem; top: -1.1em; }
+	font-family: $display; font-size: 2.1rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; color: $ink;
+	sup { font-size: 0.8rem; letter-spacing: 0; color: $blue; margin-left: 0.2rem; top: -1.1em; }
 }
 // (the ids also carry old styles from map.scss, so these are pinned down here)
 .hm-record #record { color: $ink; font-size: inherit; font-weight: inherit; }
@@ -617,7 +608,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	max-width: 100%;
 	margin-top: 0.45rem;
 	padding: 0.3rem 0.85rem 0.3rem 0.65rem;
-	border-radius: 999px;
+	border-radius: 4px;
 	background: var(--hm-tint-blue);
 	color: $blue;
 	font-size: 0.8rem;
@@ -646,7 +637,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	.modal-dialog { margin-top: 4rem; }
 	// the close button floats just above the pop-up's top right corner
 	.modal-content { overflow: visible; }
-	.hm-run-video { border-radius: 24px 24px 0 0; overflow: hidden; }
+	.hm-run-video { border-radius: 4px 4px 0 0; overflow: hidden; }
 	.hm-modal-close { top: -3rem; right: 0; background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(6px); }
 }
 .hm-run-actions .hm-btn { flex: 0 0 auto; white-space: nowrap; }
@@ -678,7 +669,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	#run_player { color: $ink; font-weight: 800; font-size: 1.25rem; }
 }
 .hm-run-meta { color: $muted; margin: 0 0 1.25rem; font-size: 0.95rem; a { color: $blue; } }
-.hm-run-subhead { font-family: $display; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: $muted; margin: 0 0 0.5rem; }
+.hm-run-subhead { font-family: $display; font-size: 0.8rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: $muted; margin: 0 0 0.5rem; }
 .hm-run-list {
 	list-style: none;
 	margin: 0 0 1.5rem;
@@ -691,7 +682,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 		align-items: center;
 		gap: 0.75rem;
 		padding: 0.55rem 0.9rem 0.55rem 0.55rem;
-		border-radius: 12px;
+		border-radius: 4px;
 		background: $tint;
 		border: 2px solid var(--hm-border);
 		cursor: pointer;
@@ -702,7 +693,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	}
 	li[data-place="1"] .hm-run-place { background: $blue; color: #fff; }
 }
-.hm-run-place { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 9px; font-family: $display; font-weight: 800; background: var(--hm-border-strong); color: $ink; }
+.hm-run-place { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 4px; font-family: $display; font-weight: 800; background: var(--hm-border-strong); color: $ink; }
 .hm-run-name { font-weight: 600; color: $ink; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hm-run-t { font-family: $display; font-weight: 700; color: $ink; }
 .hm-run-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
@@ -710,7 +701,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 .hm-btn-discord {
 	background: #5865F2;
 	color: #fff;
-	box-shadow: 0 8px 20px rgba(88, 101, 242, 0.3);
+	box-shadow: none;
 	i { margin-right: 0.25rem; }
 	&:hover { background: #4752c4; color: #fff; }
 }
@@ -727,13 +718,29 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	position: relative;
 	display: block;
 	aspect-ratio: 16 / 9;
-	border-radius: 14px;
+	border-radius: 4px;
 	overflow: hidden;
 	background: var(--hm-track);
-	img.img-fluid { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
-	transition: transform 0.35s $bounce;
-	&:hover { transform: scale(1.03); }
-	&:hover img.img-fluid { transform: scale(1.05); }
+	img.img-fluid { width: 100%; height: 100%; object-fit: cover; }
+	// hover works like an inventory slot in Minecraft: the slot gets a light
+	// wash and the white hotbar selection frame snaps on, no easing
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		// blue frame on the light page (like the other hovers there), white
+		// hotbar frame on the dark page
+		border: 4px solid var(--hm-slot-frame, #0085be);
+		outline: 2px solid var(--hm-slot-line, transparent);
+		outline-offset: -6px;
+		background: var(--hm-slot-wash, transparent);
+		opacity: 0;
+		pointer-events: none;
+	}
+	// hover only: the viewer puts focus back on the screenshot when it closes,
+	// so a focus style would stay stuck on after zooming out
+	&:hover::after { opacity: 1; }
 	.playBtn {
 		position: absolute;
 		top: 50%;
@@ -744,7 +751,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 		opacity: 0.85;
 		transition: opacity 0.2s ease, transform 0.2s ease;
 	}
-	&:hover .playBtn { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+	&:hover .playBtn { opacity: 1; }
 }
 
 /* News list */
@@ -753,19 +760,19 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	grid-template-columns: 1fr;
 	background: $surface;
 	border: 1px solid $border;
-	border-radius: 24px;
+	border-radius: 4px;
 	overflow: hidden;
 	color: $ink;
 	text-decoration: none;
 	margin-bottom: 2rem;
-	box-shadow: 0 14px 40px rgba(15, 23, 32, 0.08);
-	transition: transform 0.35s $bounce, box-shadow 0.25s ease;
-	&:hover { transform: translateY(-5px) scale(1.01); box-shadow: 0 20px 50px rgba(15, 23, 32, 0.14); color: $ink; }
-	&:hover img { transform: scale(1.05); }
+	box-shadow: none;
+	transition: transform 0.35s ease, box-shadow 0.25s ease;
+	&:hover { border-color: $blue; color: $ink; }
+	&:hover img { transform: none; }
 	@media (min-width: 900px) { grid-template-columns: 1.2fr 1fr; }
 
 	h2 { font-family: $display; font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 0.4rem; color: $ink; }
-	time { color: $blue; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+	time { color: $blue; font-size: 0.85rem; font-weight: 600; text-transform: none; letter-spacing: 0; }
 	p { color: $muted; margin: 1rem 0 1.5rem; }
 }
 .hm-news-featured-img {
@@ -806,7 +813,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 }
 .hm-post {
 	p:first-child { font-size: 1.25rem; }
-	iframe, video { max-width: 100%; border-radius: 12px; }
+	iframe, video { max-width: 100%; border-radius: 4px; }
 	.btn { margin: 0.25rem 0.25rem 0.25rem 0; }
 }
 
@@ -816,12 +823,11 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	grid-template-columns: 1fr;
 	background: $surface;
 	border: 1px solid $border;
-	border-radius: 28px;
+	border-radius: 4px;
 	overflow: hidden;
-	box-shadow: 0 20px 60px rgba(15, 23, 32, 0.1);
+	box-shadow: none;
 	max-width: 1000px;
 	margin: 0 auto;
-	@media (min-width: 900px) { grid-template-columns: 0.8fr 1.2fr; }
 
 	.hm-form { padding: 1.75rem; @media (min-width: 768px) { padding: 2.5rem 2.75rem; } }
 	h2 { font-family: $display; font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.1rem); color: $ink; margin: 0; }
@@ -841,14 +847,14 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	max-width: 1000px;
 	margin: 1.5rem auto 0;
 	padding: 1.25rem 1.5rem;
-	border-radius: 22px;
+	border-radius: 4px;
 	background: #5865F2;
 	color: #fff;
 	text-decoration: none;
 	line-height: 1.35;
 	transition: background 0.2s ease, box-shadow 0.2s ease;
-	&:hover { background: #4752c4; color: #fff; box-shadow: 0 14px 34px rgba(88, 101, 242, 0.35); }
-	&:hover .hm-btn { transform: scale(1.05); }
+	&:hover { background: #4752c4; color: #fff; box-shadow: none; }
+	&:hover .hm-btn { transform: none; }
 	> i { font-size: 2.4rem; }
 	> span:not(.hm-btn) { flex: 1 1 14rem; }
 	strong { font-family: $display; font-size: 1.15rem; }
@@ -861,7 +867,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	input, textarea {
 		width: 100%;
 		border: 2px solid var(--hm-border-strong);
-		border-radius: 12px;
+		border-radius: 4px;
 		padding: 0.7rem 0.9rem;
 		font-size: 1rem;
 		font-weight: 400;
@@ -886,7 +892,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	input[type="email"] {
 		flex: 1 1 14rem;
 		border: 2px solid var(--hm-border-strong);
-		border-radius: 999px;
+		border-radius: 4px;
 		padding: 0.75rem 1.2rem;
 		font-size: 1rem;
 		outline: none;
@@ -913,12 +919,12 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 		border: none;
 		background: $surface;
 		color: $ink;
-		border-radius: 24px;
+		border-radius: 4px;
 		overflow: hidden;
-		box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+		box-shadow: none;
 	}
 	.modal-dialog { max-width: 640px; padding: 0 0.5rem; }
-	&.fade .modal-dialog { transform: scale(0.9) translateY(20px); transition: transform 0.35s $bounce; }
+	&.fade .modal-dialog { transform: scale(0.9) translateY(20px); transition: transform 0.35s ease; }
 	&.show .modal-dialog { transform: none; }
 }
 .hm-modal-head {
@@ -935,7 +941,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 		background: linear-gradient(to top, rgba(5, 12, 20, 0.92), rgba(5, 12, 20, 0.45));
 	}
 	> * { position: relative; }
-	h2 { font-family: $display; font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.2rem); letter-spacing: -0.02em; margin: 0; color: #fff; }
+	h2 { font-family: $display; font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.2rem); letter-spacing: -0.01em; margin: 0; color: #fff; }
 }
 .hm-modal-close {
 	position: absolute !important;
@@ -949,7 +955,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	background: rgba(255, 255, 255, 0.15);
 	color: #fff;
 	font-size: 1.1rem;
-	transition: transform 0.25s $bounce, background 0.15s ease;
+	transition: transform 0.25s ease, background 0.15s ease;
 	&:hover { background: rgba(255, 255, 255, 0.3); transform: rotate(90deg); }
 }
 .hm-seg {
@@ -957,7 +963,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	gap: 0.25rem;
 	margin-top: 1.25rem;
 	padding: 0.3rem;
-	border-radius: 999px;
+	border-radius: 4px;
 	background: rgba(255, 255, 255, 0.14);
 	backdrop-filter: blur(6px);
 	button {
@@ -968,7 +974,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 		font-weight: 600;
 		font-size: 0.95rem;
 		padding: 0.5rem 1.1rem;
-		border-radius: 999px;
+		border-radius: 4px;
 		transition: background 0.2s ease, color 0.2s ease;
 		i { margin-right: 0.35rem; }
 		&:hover { color: #fff; }
@@ -976,7 +982,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	}
 }
 .hm-modal-body { padding: 1.5rem 1.75rem 1.75rem; }
-.hm-pane { animation: hm-pane-in 0.35s $bounce both; }
+.hm-pane { animation: hm-pane-in 0.35s ease both; }
 @keyframes hm-pane-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .hm-steps {
 	list-style: none;
@@ -989,15 +995,15 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 		flex: none;
 		width: 2rem;
 		height: 2rem;
-		border-radius: 10px;
+		border-radius: 4px;
 		display: grid;
 		place-items: center;
 		font-family: $display;
 		font-weight: 800;
 		color: #fff;
-		background: linear-gradient(135deg, #18a6e0, $blue-dark);
+		background: $blue;
 	}
-	code { background: $tint; color: $ink; padding: 0.1rem 0.4rem; border-radius: 6px; font-size: 0.9em; }
+	code { background: $tint; color: $ink; padding: 0.1rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
 }
 // the map file as a small card with its own download button
 .hm-file {
@@ -1005,7 +1011,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	align-items: center;
 	gap: 0.9rem;
 	padding: 0.8rem 0.8rem 0.8rem 0.9rem;
-	border-radius: 16px;
+	border-radius: 4px;
 	background: $tint;
 	border: 1px solid $border;
 	@media (max-width: 479px) { flex-wrap: wrap; .hm-download-btn { width: 100%; } }
@@ -1014,7 +1020,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	flex: none;
 	width: 2.75rem;
 	height: 2.75rem;
-	border-radius: 12px;
+	border-radius: 4px;
 	display: grid;
 	place-items: center;
 	font-size: 1.25rem;
@@ -1047,14 +1053,14 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	justify-content: space-between;
 	gap: 1rem;
 	padding: 1.1rem 1.25rem;
-	border-radius: 18px;
+	border-radius: 4px;
 	background: #1e2a36;
 	border-bottom: 5px solid #121a22;
 	color: #fff;
 	.hm-btn { flex: none; }
 }
 .hm-server-info { display: flex; flex-direction: column; line-height: 1.25; }
-.hm-server-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255, 255, 255, 0.6); }
+.hm-server-label { font-size: 0.75rem; text-transform: none; letter-spacing: 0; color: rgba(255, 255, 255, 0.6); }
 .hm-server-ip { font-family: $display; font-size: 1.35rem; font-weight: 700; }
 .hm-server-status {
 	font-size: 0.85rem;
@@ -1146,14 +1152,14 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	flex-direction: column;
 	gap: 0.3rem;
 	padding: 1.1rem 1.2rem;
-	border-radius: 16px;
+	border-radius: 4px;
 	border: 2px solid $border;
 	color: $ink;
 	text-decoration: none;
 	font-size: 0.92rem;
 	line-height: 1.4;
-	transition: transform 0.3s $bounce, border-color 0.15s ease;
-	&:hover { transform: translateY(-4px); border-color: $blue; color: $ink; }
+	transition: transform 0.3s ease, border-color 0.15s ease;
+	&:hover { border-color: $blue; color: $ink; }
 	strong { font-family: $display; font-size: 1.05rem; }
 	> span:not(.hm-option-icon) { color: $muted; }
 	em { font-style: normal; font-weight: 700; color: $blue; margin-top: auto; padding-top: 0.4rem; }
@@ -1161,7 +1167,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 .hm-option-icon {
 	width: 2.4rem;
 	height: 2.4rem;
-	border-radius: 12px;
+	border-radius: 4px;
 	display: grid;
 	place-items: center;
 	background: $tint;
@@ -1173,14 +1179,14 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 .hm-newest {
 	grid-column: 1 / -1;
 	display: grid;
-	border-radius: $radius;
+	border-radius: 4px;
 	overflow: hidden;
 	background: $surface;
-	border: 1px solid $border;
-	box-shadow: var(--hm-card-shadow);
+	border: 2px solid $border;
+	box-shadow: none;
 	color: $ink;
 	text-decoration: none;
-	transition: transform 0.35s $bounce, box-shadow 0.25s ease;
+	transition: transform 0.35s ease, box-shadow 0.25s ease;
 	// side by side from tablet width; the picture always fills the full height of the card
 	// (so there is never an empty gap under it), and gets more room once the screen is wide
 	@media (min-width: 768px) {
@@ -1192,10 +1198,10 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	}
 	@media (min-width: 1100px) { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
 	@media (min-width: 768px) and (max-width: 1099.98px) { h2 { font-size: 2rem; } p { font-size: 0.98rem; } .hm-btn { margin-top: 1rem; } }
-	&:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(15, 23, 32, 0.16); color: $ink; }
-	&:hover img { transform: scale(1.02); }
-	&:hover .hm-btn { transform: translateY(-2px) scale(1.05); }
-	h2 { font-family: $display; font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 1; letter-spacing: -0.02em; margin: 0.6rem 0 0.6rem; color: $ink; }
+	&:hover { border-color: $blue; color: $ink; }
+	&:hover img { transform: none; }
+	&:hover .hm-btn { background: #0a92cc; }
+	h2 { font-family: $display; font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 1; letter-spacing: -0.01em; margin: 0.6rem 0 0.6rem; color: $ink; }
 	p { color: $muted; font-size: 1.05rem; margin: 0 0 1rem; }
 	.hm-btn { margin-top: 1.4rem; align-self: flex-start; white-space: nowrap; }
 }
@@ -1218,10 +1224,10 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	font-family: $display;
 	font-weight: 700;
 	font-size: 0.8rem;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
+	letter-spacing: 0;
+	text-transform: none;
 	padding: 0.35rem 0.8rem;
-	border-radius: 999px;
+	border-radius: 4px;
 	color: #7a4b00;
 	background: #ffe9a8;
 	i { color: #e0a100; }
@@ -1239,7 +1245,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	position: relative;
 	overflow: hidden;
 	isolation: isolate;
-	border-radius: $radius;
+	border-radius: 4px;
 	padding: 1.75rem 1.25rem 2rem;
 	color: #fff;
 	background: #101a24;
@@ -1256,7 +1262,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 .hm-series-head {
 	margin-bottom: 1.5rem;
 	max-width: 40rem;
-	h2 { font-family: $display; font-weight: 800; font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1; letter-spacing: -0.02em; margin: 0.3rem 0 0.5rem; color: #fff; }
+	h2 { font-family: $display; font-weight: 800; font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1; letter-spacing: -0.01em; margin: 0.3rem 0 0.5rem; color: #fff; }
 	p { margin: 0; color: rgba(255, 255, 255, 0.85); }
 }
 .hm-series-climb {
@@ -1313,8 +1319,8 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 		background: rgba(255, 255, 255, 0.12);
 		backdrop-filter: blur(6px);
 		color: #fff;
-		transition: background 0.2s ease, transform 0.2s $bounce, opacity 0.2s ease;
-		&:hover:not(:disabled) { background: rgba(255, 255, 255, 0.25); transform: scale(1.08); }
+		transition: background 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+		&:hover:not(:disabled) { background: rgba(255, 255, 255, 0.25); transform: none; }
 		&:disabled { opacity: 0.35; cursor: default; }
 	}
 }
@@ -1325,7 +1331,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 .hm-series-step {
 	position: relative;
 	scroll-snap-align: start;
-	.hm-card { height: 100%; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); border: none; }
+	.hm-card { height: 100%; box-shadow: none; border: none; }
 	.hm-part {
 		top: auto;
 		bottom: -1.1rem;
@@ -1333,13 +1339,13 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 		min-width: 2.6rem;
 		height: 2.6rem;
 		font-size: 1.25rem;
-		border-radius: 14px;
+		border-radius: 4px;
 		background: $blue;
 		border-bottom: 4px solid $blue-dark;
 		z-index: 2;
 	}
 	.hm-card-img { overflow: visible; }
-	.hm-card-img img { border-radius: $radius $radius 0 0; }
+	.hm-card-img img { border-radius: 4px 4px 0 0; }
 	.hm-card-body { padding-top: 1rem; }
 }
 // hand-drawn dashed jump arc in the gap between two parts
@@ -1353,7 +1359,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	height: calc(var(--jump-gap, 3rem) * 0.83);
 	z-index: 3;
 	overflow: visible;
-	filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+	filter: none;
 	path { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 3 6; animation: hm-dash 1.2s linear infinite; }
 	@media (min-width: 1024px) { display: block; }
 }
@@ -1364,7 +1370,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	font-family: $display;
 	font-weight: 800;
 	font-size: clamp(1.6rem, 3vw, 2.1rem);
-	letter-spacing: -0.02em;
+	letter-spacing: -0.01em;
 	color: $ink;
 	margin: 3rem 0 1.25rem !important; // beats the global h2 margin
 }
@@ -1377,7 +1383,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	min-width: 2.2rem;
 	height: 2.2rem;
 	padding: 0 0.5rem;
-	border-radius: 12px;
+	border-radius: 4px;
 	display: grid;
 	place-items: center;
 	font-family: $display;
@@ -1385,7 +1391,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	font-size: 1rem;
 	color: #fff;
 	background: #0f1720;
-	box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+	box-shadow: none;
 }
 
 /* Series list in the map page sidebar */
@@ -1400,16 +1406,16 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 		align-items: center;
 		gap: 0.75rem;
 		padding: 0.45rem;
-		border-radius: 12px;
+		border-radius: 4px;
 		color: $ink;
 		text-decoration: none;
 		font-weight: 600;
 		font-size: 0.95rem;
-		transition: transform 0.25s $bounce, background 0.15s ease;
+		transition: transform 0.25s ease, background 0.15s ease;
 	}
 	a:hover { background: $tint; transform: translateX(4px); color: $ink; }
 	.is-current { background: var(--hm-tint-blue); }
-	img { width: 72px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+	img { width: 72px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; }
 	small { display: block; color: $muted; font-weight: 400; font-size: 0.78rem; }
 }
 
@@ -1428,10 +1434,10 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	.hm-badge-soon, .hm-meta-only {
 		font-size: 0.7rem;
 		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
+		text-transform: none;
+		letter-spacing: 0;
 		padding: 0.2rem 0.6rem;
-		border-radius: 999px;
+		border-radius: 4px;
 	}
 	.hm-badge-soon { background: $blue; color: #fff; }
 	.hm-meta-only { background: var(--hm-java-bg); color: var(--hm-java-ink); }
@@ -1446,15 +1452,15 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	gap: 0.45rem;
 	margin-top: 0.9rem;
 	padding: 0.4rem 0.9rem;
-	border-radius: 999px;
+	border-radius: 4px;
 	font-weight: 700;
 	font-size: 0.9rem;
 	color: #fff;
 	text-decoration: none;
 	background: rgba(255, 255, 255, 0.14);
 	border: 1px solid rgba(255, 255, 255, 0.3);
-	transition: transform 0.3s $bounce, background 0.15s ease;
-	&:hover { color: #fff; background: rgba(255, 255, 255, 0.24); transform: translateY(-2px); }
+	transition: transform 0.3s ease, background 0.15s ease;
+	&:hover { color: #fff; background: rgba(255, 255, 255, 0.24); }
 }
 
 /* Community maps: a banner at the end of the maps list */
@@ -1464,15 +1470,15 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	gap: 1.1rem;
 	margin-top: 2.5rem;
 	padding: 1.1rem 1.4rem;
-	border-radius: $radius;
-	background: $tint;
+	border-radius: 4px;
+	background: $surface;
 	color: $ink;
 	text-decoration: none;
-	transition: transform 0.3s $bounce, background 0.15s ease;
+	transition: transform 0.3s ease, background 0.15s ease;
 	span { flex: 1; color: $muted; }
 	strong { color: $ink; font-family: $display; margin-right: 0.25rem; }
-	> i { color: $blue; transition: transform 0.3s $bounce; }
-	&:hover { color: $ink; background: var(--hm-tint-blue); transform: translateY(-2px); }
+	> i { color: $blue; transition: transform 0.3s ease; }
+	&:hover { color: $ink; }
 	&:hover > i { transform: translateX(4px); }
 }
 
@@ -1486,7 +1492,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	gap: 0.5rem;
 	min-height: 260px;
 	padding: 2rem 1.5rem;
-	border-radius: $radius;
+	border-radius: 4px;
 	border: 2px dashed var(--hm-border-strong);
 	color: $muted;
 	h3 { font-family: $display; font-weight: 700; font-size: 1.25rem; color: $ink; margin: 0.4rem 0 0; }
@@ -1496,15 +1502,13 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 .hm-card-soon-icon {
 	width: 3.2rem;
 	height: 3.2rem;
-	border-radius: 16px;
+	border-radius: 4px;
 	display: grid;
 	place-items: center;
 	font-size: 1.4rem;
 	color: $blue;
 	background: var(--hm-tint-blue);
-	animation: hm-soon-bob 2.4s ease-in-out infinite;
 }
-@keyframes hm-soon-bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-5px) rotate(4deg); } }
 
 /* Small label on a card image, e.g. "New" or "Most popular" */
 .hm-card-tag {
@@ -1512,22 +1516,22 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	top: 0.75rem;
 	left: 0.75rem;
 	padding: 0.3rem 0.75rem;
-	border-radius: 999px;
+	border-radius: 4px;
 	font-family: $display;
 	font-weight: 700;
 	font-size: 0.78rem;
 	letter-spacing: 0.04em;
-	text-transform: uppercase;
+	text-transform: none;
 	color: #7a4b00;
 	background: #ffe9a8;
-	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+	box-shadow: none;
 }
 .hm-card-tag i { font-size: 0.85em; margin-right: 0.15rem; }
 .hm-card-tag-new { color: #fff; background: #1f9d55; }
 .hm-card-tag-most-popular { color: #fff; background: #e8590c; }
 
 /* All white cards get the same soft shadow so they lift off the page */
-.hm-news-card, .hm-news-featured, .hm-newest, .hm-panel { box-shadow: var(--hm-card-shadow); }
+.hm-news-card, .hm-news-featured, .hm-newest, .hm-panel { box-shadow: none; }
 
 /* Jumping to a section (e.g. the scroll-down arrow) leaves room for the fixed menu bar */
 .hm-section[id], .hm-newsletter[id] { scroll-margin-top: 4.5rem; }
@@ -1547,7 +1551,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 	.hm-news-grid > .hm-news-card {
 		display: grid;
 		grid-template-columns: 42% 1fr;
-		border-radius: 16px;
+		border-radius: 4px;
 		&:hover, &:nth-child(even):hover { transform: none; }
 	}
 	.hm-card-grid > .hm-card {
@@ -1592,13 +1596,13 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 .hm-cta-more, .hm-cta-split .hm-touch-only { display: none; }
 .hm-cta-more > .hm-btn { padding-left: 1.05rem; padding-right: 1.05rem; height: 100%; }
 .hm-menu {
-	border-radius: 14px;
+	border-radius: 4px;
 	border: 1px solid $border;
 	background: $surface;
-	box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+	box-shadow: none;
 	padding: 0.35rem;
 	min-width: 12rem;
-	.dropdown-item { border-radius: 10px; padding: 0.65rem 0.9rem; font-weight: 600; color: $ink; i { color: $blue; margin-right: 0.35rem; } }
+	.dropdown-item { border-radius: 4px; padding: 0.65rem 0.9rem; font-weight: 600; color: $ink; i { color: $blue; margin-right: 0.35rem; } }
 	.dropdown-item:hover, .dropdown-item:active { background: $tint; color: $ink; }
 }
 @media (hover: none) and (pointer: coarse) {
@@ -1613,7 +1617,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 			background: $blue;
 			border-color: transparent;
 			color: #fff;
-			box-shadow: 0 8px 24px rgba(0, 133, 190, 0.35);
+			box-shadow: none;
 			backdrop-filter: none;
 		}
 	}
@@ -1629,7 +1633,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 		&.show .modal-dialog { transform: none; }
 		.modal-content {
 			position: relative;
-			border-radius: 22px 22px 0 0;
+			border-radius: 4px 4px 0 0;
 			max-height: 92vh;
 			max-height: 92dvh;
 			overflow-y: auto;
@@ -1644,7 +1648,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 				width: 2.5rem;
 				height: 0.3rem;
 				margin-left: -1.25rem;
-				border-radius: 999px;
+				border-radius: 4px;
 				background: rgba(255, 255, 255, 0.45);
 				z-index: 3;
 			}
@@ -1665,7 +1669,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 			max-height: calc(100dvh - 3.75rem);
 			&::before { display: none; } // no handle: drag anywhere above the sheet instead
 		}
-		.hm-run-video { flex: none; border-radius: 22px 22px 0 0; }
+		.hm-run-video { flex: none; border-radius: 4px 4px 0 0; }
 		.hm-modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 		.hm-modal-close { top: -2.75rem; right: 0.75rem; }
 	}
@@ -1681,7 +1685,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 		gap: 0.65rem;
 		margin-bottom: 1.15rem;
 		li { align-items: flex-start; font-size: 0.95rem; line-height: 1.45; gap: 0.75rem; }
-		span { width: 1.65rem; height: 1.65rem; border-radius: 8px; font-size: 0.85rem; }
+		span { width: 1.65rem; height: 1.65rem; border-radius: 4px; font-size: 0.85rem; }
 		code { font-size: 0.82em; white-space: nowrap; }
 	}
 	.hm-file { flex-wrap: wrap; padding: 0.75rem; gap: 0.6rem 0.75rem; .hm-download-btn { width: 100%; padding: 0.75rem 1rem; } }
@@ -1710,7 +1714,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 /* Fastest time card as one slim row (trophy, time and runner, round play button):
    on phones, and in the map page sidebar on wide screens */
 @mixin hm-record-compact {
-	.hm-record { grid-template-columns: auto 1fr auto; border-radius: 16px; }
+	.hm-record { grid-template-columns: auto 1fr auto; border-radius: 4px; }
 	.hm-record-icon { padding: 0 0.95rem; font-size: 1.25rem; }
 	.hm-record-info { padding: 0.65rem 0.5rem 0.7rem 0.9rem; }
 	.hm-record-label { font-size: 0.68rem; }
@@ -1766,9 +1770,9 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 		.hm-run-list {
 			gap: 0.3rem;
 			margin-bottom: 0.85rem;
-			li { grid-template-columns: 1.6rem 1fr auto 1rem; gap: 0.6rem; padding: 0.3rem 0.75rem 0.3rem 0.35rem; border-radius: 10px; font-size: 0.92rem; }
+			li { grid-template-columns: 1.6rem 1fr auto 1rem; gap: 0.6rem; padding: 0.3rem 0.75rem 0.3rem 0.35rem; border-radius: 4px; font-size: 0.92rem; }
 		}
-		.hm-run-place { width: 1.6rem; height: 1.6rem; border-radius: 7px; font-size: 0.85rem; }
+		.hm-run-place { width: 1.6rem; height: 1.6rem; border-radius: 4px; font-size: 0.85rem; }
 		.hm-run-actions { gap: 0.4rem; .hm-btn { font-size: 0.85rem; padding: 0.5rem 0.75rem; } }
 		.hm-run-src { font-size: 0.78rem; margin-top: 0.1rem; }
 	}
@@ -1789,9 +1793,9 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 		.hm-kicker { font-size: 0.65rem; }
 		.hm-seg { margin-top: 0.75rem; padding: 0.25rem; button { font-size: 0.85rem; padding: 0.4rem 0.5rem; } }
 		.hm-modal-body { padding: 0.9rem 1rem 1rem; }
-		.hm-steps { gap: 0.45rem; margin-bottom: 0.85rem; li { font-size: 0.88rem; gap: 0.6rem; } span { width: 1.45rem; height: 1.45rem; font-size: 0.78rem; border-radius: 7px; } }
-		.hm-file { padding: 0.6rem; gap: 0.5rem 0.65rem; border-radius: 14px; .hm-download-btn { padding: 0.6rem 1rem; font-size: 0.95rem; } }
-		.hm-file-icon { width: 2.1rem; height: 2.1rem; font-size: 1rem; border-radius: 10px; }
+		.hm-steps { gap: 0.45rem; margin-bottom: 0.85rem; li { font-size: 0.88rem; gap: 0.6rem; } span { width: 1.45rem; height: 1.45rem; font-size: 0.78rem; border-radius: 4px; } }
+		.hm-file { padding: 0.6rem; gap: 0.5rem 0.65rem; border-radius: 4px; .hm-download-btn { padding: 0.6rem 1rem; font-size: 0.95rem; } }
+		.hm-file-icon { width: 2.1rem; height: 2.1rem; font-size: 1rem; border-radius: 4px; }
 		.hm-file-info { strong { font-size: 0.95rem; } small { font-size: 0.75rem; } }
 		.hm-fineprint { margin-top: 0.8rem; padding-top: 0.7rem; font-size: 0.75rem; }
 
@@ -1800,7 +1804,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 			flex-wrap: nowrap;
 			gap: 0.6rem;
 			padding: 0.7rem 0.7rem 0.75rem 0.9rem;
-			border-radius: 14px;
+			border-radius: 4px;
 			border-bottom-width: 4px;
 			.hm-btn { width: auto; flex: none; padding: 0.55rem 0.85rem; font-size: 0.85rem; }
 		}
@@ -1813,14 +1817,14 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 		.hm-options { gap: 0.45rem; }
 		.hm-option {
 			padding: 0.6rem 0.8rem;
-			border-radius: 12px;
+			border-radius: 4px;
 			column-gap: 0.7rem;
 			font-size: 0.8rem;
 			line-height: 1.35;
 			strong { font-size: 0.92rem; }
 			em { padding-top: 0.15rem; font-size: 0.82rem; }
 		}
-		.hm-option-icon { width: 2rem; height: 2rem; border-radius: 10px; font-size: 0.85rem; margin: 0.1rem 0 0; }
+		.hm-option-icon { width: 2rem; height: 2rem; border-radius: 4px; font-size: 0.85rem; margin: 0.1rem 0 0; }
 	}
 }
 
@@ -1858,7 +1862,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 		h3 { font-size: 1rem; }
 		p { font-size: 0.82rem; line-height: 1.4; }
 		.hm-card-meta { font-size: 0.78rem; }
-		.hm-part { min-width: 2.1rem; height: 2.1rem; font-size: 1rem; border-radius: 11px; bottom: -0.9rem; }
+		.hm-part { min-width: 2.1rem; height: 2.1rem; font-size: 1rem; border-radius: 4px; bottom: -0.9rem; }
 	}
 
 	// contact
@@ -1888,7 +1892,7 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 		.modal-content {
 			display: flex;
 			flex-direction: column;
-			border-radius: 24px 24px 0 0;
+			border-radius: 4px 4px 0 0;
 			max-height: calc(100vh - 3.75rem);
 			max-height: calc(100dvh - 3.75rem);
 			padding-bottom: env(safe-area-inset-bottom);
@@ -1902,3 +1906,943 @@ body:not(:has(.wiki-page)) { background: var(--hm-bg); color: var(--hm-ink); }
 /* Hidden line in a news post: invisible until you select the text */
 .hm-secret { color: transparent; user-select: text; margin-top: 2rem; }
 .hm-secret::selection { color: #fff; background: $blue; }
+
+/* Icons stand on their own instead of in little tinted tiles. */
+.hm-file-icon, .hm-option-icon, .hm-card-soon-icon {
+	background: none;
+	width: auto;
+	height: auto;
+	display: block;
+}
+.hm-file-icon { font-size: 1.6rem; }
+.hm-card-soon-icon { font-size: 2rem; }
+
+/* A few templates still carry Tailwind utility classes; keep them in line
+   with the rest: no soft drop shadows, small corners. */
+.shadow-xl { box-shadow: none !important; }
+.rounded-lg { border-radius: 4px !important; }
+
+/* Hero titles are built from blocks by assets/js/hero-pixels.js; the rest
+   of the hero follows once the title is there. */
+:is(.hm-hero-content, .hm-page-hero-content, .hm-detail-hero-content) {
+	> h1 {
+		position: relative;
+		width: fit-content; // the canvas covers the words, not the empty rest of the line
+		&.hm-pixel-pending, &.hm-pixel-running { color: transparent; }
+	}
+	> :not(h1):not(script):not(:first-child) { animation: hm-show 0.3s ease 0.8s both; }
+}
+@keyframes hm-show { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+	:is(.hm-hero-content, .hm-page-hero-content, .hm-detail-hero-content) > *, :is(.hm-hero, .hm-page-hero, .hm-detail-hero) { animation: none; }
+}
+
+/* Java pop-up, made to feel like Minecraft's own menus instead of a web app
+   dialog: square tab buttons with a light frame for the open one, the map
+   as an entry in the world list (black, grey outline, thumbnail), plain
+   numbered steps, and nothing that slides or spins. */
+#javaModal {
+	// on phones it stays a sheet that slides up from the bottom
+	@media (min-width: 576px) { &.fade .modal-dialog { transform: none; transition: none; } }
+	.hm-pane { animation: none; }
+	.hm-modal-head { padding-bottom: 0; }
+	.hm-modal-sub { margin: 0.2rem 0 0; color: rgba(255, 255, 255, 0.75); font-size: 0.95rem; }
+	.hm-modal-close {
+		width: 2.25rem;
+		height: 2.25rem;
+		border-radius: 0;
+		background: rgba(0, 0, 0, 0.55);
+		border: 2px solid rgba(255, 255, 255, 0.35);
+		transition: none;
+		&:hover { background: rgba(0, 0, 0, 0.75); border-color: #fff; transform: none; }
+	}
+	// tabs sit on the bottom edge of the header, like the tab row on the Create World screen
+	.hm-seg {
+		display: flex;
+		gap: 0.35rem;
+		margin-top: 1.25rem;
+		padding: 0;
+		background: none;
+		backdrop-filter: none;
+		border-radius: 0;
+		button {
+			flex: 0 1 auto;
+			border-radius: 0;
+			padding: 0.55rem 1.1rem 0.5rem;
+			background: rgba(0, 0, 0, 0.5);
+			border: 2px solid rgba(255, 255, 255, 0.25);
+			border-bottom: none;
+			color: rgba(255, 255, 255, 0.75);
+			transition: none;
+			&:hover { color: #fff; border-color: rgba(255, 255, 255, 0.6); }
+			&.active { background: $surface; color: $ink; border-color: $surface; }
+		}
+	}
+	.hm-modal-body { padding-top: 1.4rem; }
+
+	// the map as a world-list entry
+	.hm-file {
+		gap: 0.85rem;
+		padding: 0.4rem 0.4rem 0.4rem 0.4rem;
+		border-radius: 0;
+		background: #000;
+		border: 2px solid #808080;
+		color: #fff;
+	}
+	.hm-file-thumb { flex: none; width: 4.5rem; height: 4.5rem; object-fit: cover; }
+	.hm-file-info {
+		strong { color: #fff; font-size: 1.05rem; }
+		small { color: #aaa; font-size: 0.85rem; }
+	}
+	.hm-download-btn { margin-right: 0.35rem !important; }
+
+	// plain numbered steps under the entry
+	.hm-steps {
+		counter-reset: hm-step;
+		margin: 1.25rem 0 0;
+		gap: 0.4rem;
+		li {
+			counter-increment: hm-step;
+			display: block;
+			color: $muted;
+			font-size: 0.95rem;
+			&::before { content: counter(hm-step) ". "; font-family: $display; font-weight: 700; color: $ink; }
+			strong { color: $ink; }
+		}
+		code { background: none; padding: 0; color: $ink; }
+	}
+	.hm-fineprint { text-align: left; border-top: none; padding-top: 0; margin-top: 0.75rem; }
+	.hm-thanks-gif { border-radius: 0; }
+
+	// multiplayer: the server as a server-list entry, the two hosting options as a plain list
+	.hm-server {
+		flex-wrap: nowrap;
+		justify-content: flex-start;
+		gap: 0.85rem;
+		padding: 0.4rem;
+		border-radius: 0;
+		background: #000;
+		border: 2px solid #808080;
+		.hm-btn { margin-left: auto; margin-right: 0.35rem; }
+	}
+	.hm-server-icon { flex: none; width: 4.5rem; height: 4.5rem; image-rendering: pixelated; }
+	.hm-server-label { color: #aaa; font-size: 0.85rem; }
+	.hm-server-status { color: #aaa; &.is-online::before, &.is-offline::before { border-radius: 0; box-shadow: none; } }
+	.hm-options { display: block; border-top: 1px solid $border; }
+	.hm-option {
+		display: grid;
+		grid-template-columns: 1.5rem 1fr auto;
+		column-gap: 0.75rem;
+		row-gap: 0.1rem;
+		align-items: baseline;
+		padding: 0.85rem 0;
+		border: none;
+		border-bottom: 1px solid $border;
+		border-radius: 0;
+		transition: none;
+		> .hm-option-icon { grid-column: 1; grid-row: 1 / span 2; margin: 0; color: $blue; }
+		> strong { grid-column: 2; }
+		> span:not(.hm-option-icon) { grid-column: 2; }
+		> em { grid-column: 3; grid-row: 1 / span 2; align-self: center; padding: 0; margin: 0; white-space: nowrap; }
+		&:hover { border-color: $border; strong { color: $blue; } }
+	}
+
+	@media (max-width: 575.98px) {
+		.hm-modal-head { padding-bottom: 0; }
+		.hm-modal-sub { font-size: 0.85rem; padding-right: 2.5rem; }
+		.hm-seg { margin-top: 0.85rem; padding: 0; button { flex: 1 1 0; padding: 0.5rem 0.5rem 0.45rem; } }
+		.hm-modal-body { padding-top: 1rem; }
+		.hm-file { flex-wrap: wrap; padding: 0.35rem; .hm-download-btn { width: 100%; margin: 0 !important; } }
+		.hm-file-thumb { width: 3.5rem; height: 3.5rem; }
+		.hm-steps { margin-top: 0.9rem; li { font-size: 0.88rem; } }
+		.hm-server { flex-wrap: wrap; padding: 0.35rem; .hm-btn { width: 100%; margin: 0; } }
+		.hm-server-icon { width: 3.5rem; height: 3.5rem; }
+		.hm-option { grid-template-columns: 1.5rem 1fr; padding: 0.7rem 0; > em { grid-column: 2; grid-row: auto; padding-top: 0.2rem; } }
+		.hm-fineprint { margin-top: 0.6rem; }
+	}
+}
+
+.hm-pixel-canvas {
+	position: absolute;
+	left: 0;
+	top: 0;
+	pointer-events: none;
+	image-rendering: pixelated;
+}
+
+/* Map labels (New, Most popular, Newest map): a little block in the site
+   blue with a darker bottom edge, the same as the part numbers in the
+   series, so they belong to the rest of the site */
+.hm-card-tag, .hm-newest-tag {
+	padding: 0.25rem 0.6rem 0.2rem;
+	border-radius: 4px;
+	border: none;
+	border-bottom: 3px solid #c98a00;
+	outline: none;
+	background: #ffd23f;
+	color: #1a1300;
+	font-family: $display;
+	font-weight: 700;
+	letter-spacing: 0;
+	text-shadow: none;
+	i { display: none; }
+}
+.hm-card-tag { top: 0.6rem; left: 0.6rem; font-size: 0.85rem; }
+.hm-card-tag-new, .hm-card-tag-most-popular { color: #1a1300; background: #ffd23f; text-shadow: none; }
+.hm-newest-tag { font-size: 0.9rem; }
+@media (max-width: 639.98px) {
+	.hm-card-tag { top: 0.35rem; left: 0.35rem; font-size: 0.65rem; padding: 0.12rem 0.4rem 0.1rem; border-bottom-width: 2px; }
+}
+
+/* Hover pop: cards and screenshots snap up a little in size, quick, like an
+   item popping when you pick it up, together with their frame or border */
+.hm-card, .hm-news-card, .hm-news-featured, .hm-gallery-item {
+	transition: transform 0.14s cubic-bezier(0.3, 1.5, 0.6, 1), border-color 0.1s linear;
+	&:hover { transform: scale(1.02); position: relative; z-index: 3; }
+}
+.hm-newest { transition: transform 0.14s cubic-bezier(0.3, 1.5, 0.6, 1), border-color 0.1s linear; &:hover { transform: scale(1.01); } } // the wide one gets a smaller pop
+// series parts have no border, so they get the white hotbar frame on the dark panel
+.hm-series-step .hm-card:hover { outline: 3px solid #fff; outline-offset: 0; }
+// room in the swipe row so a popped card is not cut off
+.hm-series-climb { padding-top: 0.75rem; @media (min-width: 1024px) { padding-top: 0; } }
+@media (prefers-reduced-motion: reduce) {
+	.hm-card, .hm-news-card, .hm-news-featured, .hm-gallery-item, .hm-newest { &:hover { transform: none; } }
+}
+
+// Blue buttons: a clear hover, the same springy pop as the cards plus a brighter blue
+.hm-btn-primary {
+	transition: transform 0.14s cubic-bezier(0.3, 1.5, 0.6, 1), background-color 0.12s ease;
+	&:hover, &:focus-visible { background: #19a6e3; transform: scale(1.06); }
+	&:active { transform: scale(0.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.hm-btn-primary { &:hover, &:focus-visible, &:active { transform: none; } }
+}
+
+/* All pop-ups share the Minecraft menu look of the Java pop-up:
+   square black close button, no zoom-in on desktop, list rows as
+   black entries with a grey edge and a white edge when selected */
+@media (min-width: 576px) { .hm-modal.fade:not(.hm-run-modal) .modal-dialog { transform: none; transition: none; } }
+@media (min-width: 992px) { .hm-modal.hm-run-modal.fade .modal-dialog { transform: none; transition: none; } }
+.hm-modal .hm-modal-close {
+	width: 2.25rem;
+	height: 2.25rem;
+	border-radius: 0;
+	background: rgba(0, 0, 0, 0.55);
+	border: 2px solid rgba(255, 255, 255, 0.35);
+	backdrop-filter: none;
+	transition: none;
+	&:hover { background: rgba(0, 0, 0, 0.75); border-color: #fff; transform: none; }
+}
+.hm-modal.hm-run-modal .hm-run-video { border-radius: 0; }
+.hm-run-list {
+	li {
+		border-radius: 0;
+		background: #000;
+		border: 2px solid #808080;
+		color: #fff;
+		padding: 0.45rem 0.9rem 0.45rem 0.45rem;
+		transition: none;
+		&:hover { border-color: #c6c6c6; }
+		&.is-active { border-color: #fff; }
+		> i { color: #fff; }
+	}
+	.hm-run-place { border-radius: 0; background: #3a3a3a; color: #fff; }
+	li[data-place="1"] .hm-run-place { background: #ffd23f; color: #1a1300; }
+	.hm-run-name, .hm-run-t { color: #fff; }
+}
+@media (max-width: 575.98px) {
+	.hm-modal .hm-modal-close { width: 2rem; height: 2rem; }
+	.hm-run-modal .hm-run-list li { border-radius: 0; }
+	.hm-run-modal .hm-run-place { border-radius: 0; }
+}
+
+/* Java pop-up, Multiplayer tab: the same server entry and address row as the
+   server pop-up, then the two hosting options as world-list style entries */
+#javaModal {
+	.hm-sp-entry { padding: 0.4rem; gap: 0.85rem; }
+	.hm-sp-icon { width: 4.5rem; height: 4.5rem; }
+	.hm-sp-name { font-size: 1.05rem; }
+	.hm-sp-address { margin-top: 1.1rem; code { font-size: 1.35rem; } }
+	.hm-host-head { font-family: $display; font-weight: 700; font-size: 1rem; color: $ink; margin: 1.6rem 0 0.6rem; }
+	.hm-hosts {
+		display: grid;
+		gap: 0.5rem;
+		@media (min-width: 576px) { grid-template-columns: 1fr 1fr; }
+	}
+	.hm-host {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.4rem 0.75rem 0.4rem 0.4rem;
+		background: #000;
+		border: 2px solid #808080;
+		color: #fff;
+		text-decoration: none;
+		&:hover, &:focus-visible { border-color: #fff; color: #fff; }
+	}
+	.hm-host-icon {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 3rem;
+		height: 3rem;
+		background: #3a3a3a;
+		color: #fff;
+		font-size: 1.1rem;
+	}
+	.hm-host-text {
+		display: flex;
+		flex-direction: column;
+		line-height: 1.3;
+		min-width: 0;
+		strong { font-family: $display; font-weight: 700; font-size: 1rem; }
+		span { color: #aaa; font-size: 0.85rem; }
+		b { color: #ffd23f; }
+	}
+	@media (max-width: 575.98px) {
+		.hm-sp-icon { width: 3.5rem; height: 3.5rem; }
+		.hm-sp-address { code { font-size: 1.1rem; } .hm-btn { min-width: 0; padding: 0.55rem 0.9rem; } }
+		.hm-host-head { margin-top: 1.2rem; }
+		.hm-host-icon { width: 2.5rem; height: 2.5rem; font-size: 1rem; }
+	}
+}
+
+/* Series arrows, Minecraft style: between two parts sits the arrow from the
+   crafting and furnace screens, filling up in steps like smelting progress;
+   the scroll buttons are square menu buttons with pixel chevrons */
+.hm-jump {
+	top: calc(var(--jump-gap, 3rem) * 0.9);
+	right: calc(var(--jump-gap, 3rem) * -0.85);
+	width: calc(var(--jump-gap, 3rem) * 0.7);
+	height: calc(var(--jump-gap, 3rem) * 0.573);
+	path { stroke: none; stroke-dasharray: none; animation: none; }
+	.hm-jump-base { fill: rgba(255, 255, 255, 0.3); }
+	.hm-jump-fill { fill: #fff; animation: hm-smelt 1.6s steps(11, end) infinite; }
+}
+@keyframes hm-smelt { 0% { clip-path: inset(0 100% 0 0); } 80%, 100% { clip-path: inset(0 0 0 0); } }
+.hm-series-nav button {
+	display: grid;
+	place-items: center;
+	border-radius: 0;
+	border: 2px solid #808080;
+	background: rgba(0, 0, 0, 0.6);
+	backdrop-filter: none;
+	transition: none;
+	svg { width: 0.65rem; height: 1rem; fill: #fff; }
+	&:hover:not(:disabled) { background: rgba(0, 0, 0, 0.75); border-color: #fff; }
+	&:disabled { opacity: 0.4; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.hm-jump .hm-jump-fill { animation: none; }
+}
+
+/* No soft outlines around panels and cards: they are flat blocks of colour
+   that stand on their own against the page (form fields keep their edge) */
+.hm-card, .hm-news-card, .hm-panel, .hm-rank, .hm-record, .hm-news-featured, .hm-contact-card, .hm-newest {
+	border: none !important;
+}
+
+/* Rank tiles: a flat tile, the letter a block in its rank colour with a darker bottom edge */
+.hm-rank {
+	transition: none;
+	.hm-rank-letter {
+		border-radius: 0;
+		border-bottom: 4px solid color-mix(in srgb, var(--rank) 70%, #000);
+		padding-top: 4px; // keeps the letter centred above the edge
+	}
+}
+@media (max-width: 575.98px) {
+	.hm-rank .hm-rank-letter { border-radius: 0; border-bottom-width: 3px; padding-top: 3px; }
+}
+
+/* Contact: the form on the left, Discord as a side box on the right on
+   wide screens, instead of one big centred card with a picture */
+.hm-wrap:has(> .hm-contact-card) {
+	@media (min-width: 900px) {
+		display: grid;
+		grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+		gap: 1.5rem;
+		align-items: start;
+		.hm-contact-card { max-width: none; margin: 0; }
+		.hm-discord-banner {
+			margin: 0;
+			flex-direction: column;
+			align-items: flex-start;
+			padding: 1.5rem;
+			> * { flex: none; margin-left: 0; }
+		}
+	}
+}
+
+// screenshot hover frame in dark mode
+@media (prefers-color-scheme: dark) {
+	:root:not(:has(.wiki-page)) {
+		--hm-slot-frame: #fff;
+		--hm-slot-line: rgba(0, 0, 0, 0.55);
+		--hm-slot-wash: rgba(255, 255, 255, 0.14);
+	}
+}
+
+/* ONE hover language for the whole site:
+   - anything you click that is a block (buttons, cards, screenshots, banners,
+     icon buttons) pops up a little, with the same quick springy motion;
+     buttons also get a lighter colour
+   - text links just turn blue / get an underline, they never move
+   - rows inside the Minecraft pop-ups get the white edge, like in Minecraft */
+$hm-pop: transform 0.14s cubic-bezier(0.3, 1.5, 0.6, 1);
+
+// buttons and small square buttons: a bigger pop, they are small
+.hm-btn,
+.hm-roblox,
+.hm-modal .hm-modal-close,
+.hm-series-nav button,
+.hm-footer-discord, .hm-footer-mail {
+	transition: $hm-pop, background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.hm-btn,
+.hm-roblox {
+	&:hover, &:focus-visible { transform: scale(1.05); }
+	&:active { transform: scale(0.97); }
+}
+.hm-btn-primary { &:hover, &:focus-visible { transform: scale(1.05); } }
+.hm-btn-discord:hover { background: #6d77f5; }
+.hm-btn-light:hover { background: #fff; }
+.hm-modal .hm-modal-close:hover,
+.hm-series-nav button:hover:not(:disabled),
+.hm-footer-mail:hover, .hm-footer-mail:focus-visible { transform: scale(1.1); }
+.hm-footer-discord:hover, .hm-footer-discord:focus-visible { transform: scale(1.05); }
+
+// blocks: the same small pop as the map cards
+.hm-record, .hm-discord-banner, .hm-community {
+	transition: $hm-pop, background-color 0.12s ease;
+	&:hover { transform: scale(1.02); position: relative; z-index: 3; }
+}
+.hm-discord-banner {
+	&:hover { background: #6d77f5; }
+	// the button inside is part of the block: it doesn't pop on its own
+	.hm-btn, &:hover .hm-btn, .hm-btn:hover { transform: none; }
+}
+.hm-community:hover > i { transform: none; }
+
+// list rows on the page: only a coloured background, no sliding
+.hm-series-list a { transition: background-color 0.12s ease; &:hover { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+	.hm-btn, .hm-roblox, .hm-modal .hm-modal-close, .hm-series-nav button, .hm-footer-discord, .hm-footer-mail,
+	.hm-record, .hm-discord-banner, .hm-community { &:hover, &:focus-visible, &:active { transform: none !important; } }
+}
+
+/* Java pop-up, Singleplayer: the map thumbnails are 16:9 with the title in
+   them, so the entry shows the whole picture instead of a square crop */
+#javaModal {
+	.hm-file-thumb { width: auto; height: 4.5rem; aspect-ratio: 16 / 9; object-fit: cover; }
+	@media (max-width: 575.98px) { .hm-file-thumb { width: auto; height: 3.5rem; } }
+}
+
+/* Fastest time pop-up, rebuilt so it always fits on one screen: on wide and
+   landscape screens the video and the runs sit side by side, and the whole
+   pop-up is sized so the video is never taller than the window. Phones and
+   portrait tablets keep the bottom sheet (video on top, runs under it). */
+@media (min-width: 992px), (min-width: 768px) and (orientation: landscape) {
+	.hm-modal.hm-run-modal {
+		--side: 19rem;
+		.modal-dialog,
+		.modal-dialog.modal-dialog-centered {
+			// as wide as possible, but never so wide that the 16:9 video is taller than the window
+			width: min(1400px, 94vw, calc((100vh - 3rem) * 16 / 9 + var(--side)));
+			width: min(1400px, 94vw, calc((100dvh - 3rem) * 16 / 9 + var(--side)));
+			max-width: none;
+			min-height: calc(100% - 3rem);
+			margin: 1.5rem auto;
+			padding: 0;
+			align-items: center;
+		}
+		&.fade .modal-dialog { transform: none; transition: none; }
+		.modal-content {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) var(--side);
+			grid-template-rows: minmax(0, 1fr);
+			align-items: stretch;
+			// never taller than the window: the side column scrolls if it has to
+			max-height: calc(100vh - 3rem);
+			max-height: calc(100dvh - 3rem);
+			overflow: hidden;
+			border-radius: 0;
+			padding-bottom: 0;
+			// black behind the video column, so a short video is letterboxed like a player
+			background: linear-gradient(to right, #000 calc(100% - var(--side)), $surface 0);
+			&::before { display: none; }
+		}
+		.hm-run-video { align-self: center; width: 100%; border-radius: 0; }
+		.hm-run-meta a { white-space: nowrap; }
+		.hm-modal-body {
+			position: relative;
+			min-height: 0;
+			display: flex;
+			flex-direction: column;
+			overflow-y: auto;
+			padding: 1.25rem 1.25rem 1.25rem;
+		}
+		// the close button moves into the top right of the side column
+		.hm-modal-close { top: 0.75rem; right: 0.75rem; }
+		.hm-run-title {
+			font-size: 2.2rem;
+			margin: 0 3rem 0.15rem 0;
+			line-height: 1.05;
+			small { display: block; font-size: 1rem; margin-top: 0.2rem; }
+			#run_player { font-size: 1.15rem; }
+		}
+		.hm-run-meta { font-size: 0.88rem; margin-bottom: 1.1rem; }
+		.hm-run-list { margin-bottom: 1rem; li { padding: 0.4rem 0.7rem 0.4rem 0.4rem; gap: 0.6rem; grid-template-columns: 1.8rem 1fr auto 0.9rem; } }
+		.hm-run-place { width: 1.8rem; height: 1.8rem; font-size: 0.95rem; }
+		.hm-run-actions {
+			margin-top: auto;
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 0.5rem;
+			.hm-btn { width: 100%; padding: 0.6rem 0.5rem; font-size: 0.92rem; }
+			.hm-run-src { grid-column: 1 / -1; margin: 0.25rem 0 0; text-align: center; font-size: 0.85rem; }
+		}
+	}
+}
+// short landscape screens: tighter side column
+@media (min-width: 768px) and (orientation: landscape) and (max-height: 620px) {
+	.hm-modal.hm-run-modal {
+		--side: 16.5rem;
+		.modal-dialog, .modal-dialog.modal-dialog-centered { margin: 0.75rem auto; min-height: calc(100% - 1.5rem); }
+		.modal-content { max-height: calc(100vh - 1.5rem); max-height: calc(100dvh - 1.5rem); }
+		.hm-modal-body { padding: 0.9rem 1rem; }
+		.hm-run-subhead { display: none; }
+		.hm-run-title { font-size: 1.7rem; small { font-size: 0.9rem; } }
+		.hm-run-meta { margin-bottom: 0.6rem; }
+		.hm-run-subhead { margin-bottom: 0.3rem; }
+		.hm-run-list { gap: 0.25rem; margin-bottom: 0.6rem; li { padding-top: 0.2rem; padding-bottom: 0.2rem; } }
+	}
+}
+
+// Fastest time pop-up: the same dark square close button as the other pop-ups,
+// and the selected run gets a black edge around its white one, so it also shows on a white page
+.hm-modal.hm-run-modal .hm-modal-close {
+	background: rgba(0, 0, 0, 0.55);
+	border: 2px solid rgba(255, 255, 255, 0.35);
+	backdrop-filter: none;
+	&:hover { background: rgba(0, 0, 0, 0.75); border-color: #fff; }
+}
+.hm-run-list li.is-active { box-shadow: 0 0 0 2px #000; }
+
+/* Tags (Java, Bedrock, version, Java only, release date): ONE look everywhere.
+   The same small chip on cards and in the page headers; Java and Bedrock get
+   a little coloured block in front of the text instead of a colour of their
+   own, and anything about release timing is yellow like the map labels. */
+.hm-badges span,
+.hm-card-meta .hm-badge-soon,
+.hm-card-meta .hm-meta-only {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	font-family: $display;
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: 0;
+	text-transform: none;
+	padding: 0.25rem 0.55rem;
+	border: none !important;
+	border-radius: 4px;
+	background: var(--hm-tint);
+	color: $ink;
+	backdrop-filter: none;
+}
+// on the dark page headers: the same chip, in dark glass
+.hm-badges-light span { background: rgba(0, 0, 0, 0.5); color: #fff; font-size: 0.8rem; }
+// platform marker: a small square block
+.hm-badges .hm-badge-java::before,
+.hm-badges .hm-badge-bedrock::before {
+	content: "";
+	width: 0.6em;
+	height: 0.6em;
+	flex: none;
+	background: var(--plat);
+}
+.hm-badge-java { --plat: #5cb33f; }
+.hm-badge-bedrock { --plat: #9b6be0; }
+// release timing: yellow, like the New / Most popular labels
+.hm-badges .hm-badge-soon,
+.hm-badges-light .hm-badge-soon,
+.hm-card-meta .hm-badge-soon { background: #ffd23f; color: #1a1300; }
+@media (max-width: 639.98px) {
+	.hm-badges span { font-size: 0.68rem; padding: 0.18rem 0.45rem; }
+}
+// (beats the older per-platform colours)
+.hm-badges span.hm-badge-java, .hm-badges span.hm-badge-bedrock { background: var(--hm-tint); color: $ink; }
+.hm-badges.hm-badges-light span, .hm-badges.hm-badges-light span.hm-badge-java, .hm-badges.hm-badges-light span.hm-badge-bedrock { background: rgba(0, 0, 0, 0.5); color: #fff; }
+.hm-badges.hm-badges-light span.hm-badge-soon, .hm-badges span.hm-badge-soon { background: #ffd23f; color: #1a1300; }
+
+/* Less empty space between a map / Add-On page's text and the Media section under it */
+.hm-section:has(> .hm-detail) {
+	padding-bottom: 2rem;
+	@media (min-width: 768px) { padding-bottom: 2.5rem; }
+}
+.hm-section-tint#media { padding-top: 2.25rem; }
+.hm-detail > * > :last-child { margin-bottom: 0 !important; }
+
+/* Menu bar: plain over the hero; once you scroll it becomes a solid bar
+   in the card colour (white, or dark blue in dark mode). Over the banner
+   only the white line moves to the hovered link; on the bar the hovered
+   link turns blue. A line marks
+   the current page; navbar.js slides
+   the bar to the link you hover. */
+#mainNav {
+	text-shadow: none;
+	.navbar-brand,
+	.navbar-nav > li.nav-item > a {
+		font-family: $display;
+		text-shadow: none;
+		transition: color 0.12s ease;
+	}
+	.navbar-brand { font-weight: 700; }
+	.navbar-nav > li.nav-item {
+		&:hover, &:focus { backdrop-filter: none; }
+		> a { position: relative; font-weight: 600; }
+	}
+	@media (min-width: 992px) {
+		.hm-nav-bar {
+			position: absolute;
+			left: 0;
+			bottom: 12px;
+			height: 3px;
+			width: 0;
+			background: #fff;
+			opacity: 0;
+			pointer-events: none;
+			box-sizing: content-box;
+			transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1), width 0.25s cubic-bezier(0.2, 0.9, 0.3, 1), height 0.2s ease, bottom 0.2s ease, margin 0.2s ease, padding 0.2s ease, border-radius 0.2s ease, opacity 0.15s ease, background-color 0.15s ease;
+			&.is-on { opacity: 1; }
+			&.no-anim { transition: none; }
+		}
+		&.scrolled {
+			.navbar-brand, .navbar-nav > li.nav-item > a { color: $ink; }
+			.navbar-nav > li.nav-item > a:hover,
+			.navbar-nav > li.nav-item > a:focus-visible { color: $blue; }
+			.hm-nav-bar { background: $blue; }
+			.hm-nav-bar.is-hot { background: $blue; }
+		}
+	}
+	&.scrolled {
+		background: $surface !important;
+		-webkit-backdrop-filter: none !important;
+		backdrop-filter: none !important;
+		box-shadow: none;
+	}
+	@media (max-width: 991px) {
+		.navbar-nav > li.nav-item > a.nav-link { font-size: 26px !important; }
+		.navbar-nav > li.nav-item > a[aria-current="page"] { color: #8fd6f7; }
+		// solid bar on phones: dark name and menu icon, back to white while the menu is open
+		&.scrolled:not(:has(.hamburger.active)) {
+			.navbar-brand { color: $ink; }
+			.hamburger span { background: $ink; }
+		}
+	}
+}
+
+@media (max-width: 991px) { #mainNav .hm-nav-bar { display: none; } }
+@media (prefers-reduced-motion: reduce) { #mainNav .hm-nav-bar { transition: opacity 0.15s ease; } }
+
+/* Footer: the same card colour as the scrolled menu bar */
+footer.hm-footer {
+	position: relative;
+	padding: 2.25rem 1.5rem 0;
+	background: $surface;
+	color: $ink;
+	a { color: inherit; text-decoration: none; }
+}
+.hm-footer-inner {
+	max-width: 1140px;
+	margin: 0 auto;
+	display: grid;
+	gap: 1rem;
+	justify-items: center;
+	text-align: center;
+	@media (min-width: 768px) {
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		justify-items: stretch;
+		text-align: left;
+	}
+}
+.hm-footer-logo {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	font-family: $display;
+	font-weight: 700;
+	font-size: 1.05rem;
+	color: $ink !important;
+	transition: color 0.12s ease;
+	img { width: 32px; height: 32px; }
+	&:hover, &:focus-visible { color: $blue !important; }
+}
+.hm-footer-brand p { margin: 0.25rem 0 0; font-size: 0.85rem; color: $muted; }
+.hm-footer-social {
+	display: flex;
+	gap: 0.6rem;
+	justify-content: center;
+	@media (min-width: 768px) { justify-content: flex-end; }
+}
+.hm-footer-discord, .hm-footer-mail {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 38px;
+	font-family: $display;
+	font-weight: 600;
+	color: #fff;
+}
+.hm-footer-discord {
+	color: #fff !important;
+	gap: 0.5rem;
+	padding: 0 1rem;
+	background: #5865f2;
+	&:hover, &:focus-visible { background: #6d77f5; }
+}
+.hm-footer-mail {
+	width: 38px;
+	background: $tint;
+	color: $ink !important;
+	font-size: 1.1rem;
+	&:hover, &:focus-visible { background: $blue; color: #fff !important; }
+}
+.hm-footer-bottom {
+	max-width: 1140px;
+	margin: 1.5rem auto 0;
+	padding: 0.9rem 0 1.1rem;
+	border-top: 2px solid $border;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.25rem 1.5rem;
+	font-size: 0.8rem;
+	color: $muted;
+	a { color: $muted; &:hover, &:focus-visible { color: $blue; text-decoration: underline; } }
+	@media (min-width: 768px) { justify-content: flex-start; span { margin-right: auto; } }
+}
+
+/* Cards: a hard edge underneath (no blur), like a block, so they stand out
+   from the background */
+.hm-card, .hm-news-card, .hm-news-featured, .hm-newest, .hm-panel, .hm-record, .hm-contact-card, .hm-community, .hm-rank {
+	box-shadow: var(--hm-card-shadow);
+}
+
+/* Buttons: the same hard edge, in a darker shade of the button. Clicking
+   pushes the button down into it, like pressing a block in. */
+.hm-btn-primary { box-shadow: 0 4px 0 $blue-dark; &:hover { box-shadow: 0 4px 0 $blue-dark; } }
+.hm-btn-discord, .hm-footer-discord { box-shadow: 0 4px 0 #3c45a5; }
+.hm-btn-light { box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25); }
+.hm-btn-ghost { box-shadow: 0 4px 0 rgba(255, 255, 255, 0.45); &:hover, &:focus-visible { box-shadow: 0 4px 0 #b9c3cc; } }
+.hm-btn-outline { box-shadow: 0 4px 0 $blue-dark; }
+.hm-footer-mail { box-shadow: 0 4px 0 var(--hm-border-strong); }
+.hm-btn, .hm-footer-discord, .hm-footer-mail {
+	&:active { transform: translateY(3px) !important; box-shadow: 0 1px 0 $blue-dark; }
+}
+.hm-btn-discord:active, .hm-footer-discord:active { box-shadow: 0 1px 0 #3c45a5; }
+.hm-btn-light:active { box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25); }
+.hm-btn-ghost:active { box-shadow: 0 1px 0 #b9c3cc; }
+.hm-footer-mail:active { box-shadow: 0 1px 0 var(--hm-border-strong); }
+
+/* Form fields: filled and sunk in (a hard edge on the inside, the opposite of
+   the cards), white with a blue border while you type */
+.hm-form input:not([type="submit"]), .hm-form textarea {
+	background: $tint;
+	color: $ink;
+	border-color: transparent !important;
+	box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.08);
+	&:focus { background: $surface; border-color: $blue !important; box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.04); }
+}
+.hm-contact-card { border: none; }
+.hm-discord-banner { box-shadow: 0 4px 0 #3c45a5; &:hover { box-shadow: 0 4px 0 #3c45a5; } }
+@media (prefers-color-scheme: dark) {
+	:root:not(:has(.wiki-page)) .hm-form input:not([type="submit"]), :root:not(:has(.wiki-page)) .hm-form textarea {
+		background: #0b1118;
+		box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.35);
+		&:focus { background: #0b1118; }
+	}
+}
+
+/* Discord block: only the button inside is a link, so only the button reacts */
+.hm-discord-banner {
+	&:hover { background: #5865F2; transform: none; }
+	.hm-btn:hover, .hm-btn:focus-visible { transform: scale(1.05); background: #eef0ff; }
+}
+
+/* Phone menu bar: same as on desktop. A dark fade over the banner, a solid
+   bar in the card colour once you scroll, and the open menu is a solid
+   panel in the card colour too (no see-through grey or blur). */
+@media (max-width: 991px) {
+	#mainNav {
+		-webkit-backdrop-filter: none !important;
+		backdrop-filter: none !important;
+		&:not(.scrolled):not(:has(.hamburger.active)) { background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0)); }
+		.navbar-collapse {
+			background: $surface;
+			-webkit-backdrop-filter: none !important;
+			backdrop-filter: none !important;
+		}
+		&:has(.hamburger.active) {
+			background: $surface !important;
+			.navbar-brand { color: $ink; text-shadow: none; }
+			.hamburger span { background: $ink; }
+		}
+		.navbar-nav > li.nav-item > a.nav-link { color: $ink; text-shadow: none; }
+		.navbar-nav > li.nav-item > a[aria-current="page"] { color: $blue; box-shadow: inset 0 -3px 0 $blue; }
+	}
+}
+
+/* Phone menu panel: drops in quickly under the bar, big links in a list
+   (current page in blue with a bar on the left), Discord button at the bottom */
+.hm-menu-extra { display: none; }
+@media (max-width: 991px) {
+	#mainNav {
+		.navbar-brand, .navbar-toggler { position: relative; z-index: 2; }
+		.navbar-collapse {
+			display: flex !important;
+			flex-direction: column;
+			position: fixed;
+			inset: 0;
+			height: 100vh !important;
+			height: 100dvh !important;
+			z-index: 1;
+			padding: 80px 1.25rem 1.5rem;
+			overflow-y: auto;
+			opacity: 0;
+			visibility: hidden;
+			transform: translateY(-10px);
+			transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.15s;
+			&.is-open {
+				opacity: 1;
+				visibility: visible;
+				transform: none;
+				transition: opacity 0.15s ease, transform 0.15s ease;
+			}
+		}
+		#logo-item { display: none !important; }
+		.navbar-nav {
+			position: static;
+			height: auto;
+			width: 100%;
+			padding: 0;
+			flex-direction: column;
+			align-items: stretch;
+			.nav-item {
+				margin: 0;
+				text-align: left;
+				border-bottom: 2px solid $border;
+				.nav-link {
+					display: block;
+					padding: 0.95rem 0.25rem 0.95rem 1rem !important;
+					font-size: 26px !important;
+					font-weight: 700;
+				}
+			}
+			> li.nav-item > a[aria-current="page"] { box-shadow: inset 4px 0 0 $blue; }
+		}
+		.hm-menu-extra {
+			display: block;
+			margin-top: auto;
+			padding-top: 2rem;
+			.hm-footer-discord { display: flex; align-items: center; width: 100%; justify-content: center; height: 50px; border-radius: 4px; font-family: $display; font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+		}
+		// links slide in right after the panel, one after the other
+		.navbar-nav .nav-item, .hm-menu-extra { opacity: 0; transform: translateY(-6px); transition: opacity 0.18s ease, transform 0.18s ease; }
+		.navbar-collapse.is-open {
+			.navbar-nav .nav-item, .hm-menu-extra { opacity: 1; transform: none; }
+			@for $i from 1 through 6 { .navbar-nav .nav-item:nth-child(#{$i}) { transition-delay: #{($i - 1) * 25}ms; } }
+			.hm-menu-extra { transition-delay: 150ms; }
+		}
+	}
+}
+@media (max-width: 991px) and (prefers-reduced-motion: reduce) {
+	#mainNav .navbar-collapse, #mainNav .navbar-nav .nav-item, #mainNav .hm-menu-extra { transform: none !important; }
+}
+
+/* Legal pages (privacy policy, terms of service): the text in one readable
+   card, headings in the site font, a tinted table of contents */
+.hm-legal {
+	max-width: 860px;
+	margin: 0 auto;
+	padding: 2.75rem 3rem;
+	background: $surface;
+	border-radius: 4px;
+	box-shadow: var(--hm-card-shadow);
+	color: var(--hm-prose);
+	font-size: 1rem;
+	line-height: 1.7;
+	overflow-wrap: anywhere;
+	@media (max-width: 767.98px) { padding: 1.75rem 1.25rem; }
+	> :first-child { margin-top: 0; }
+	p { margin: 0 0 1rem; }
+	strong { color: $ink; font-weight: 700; }
+	a { color: $blue; text-decoration: underline; text-underline-offset: 2px; &:hover { color: $blue-dark; } }
+	h2 {
+		font-family: $display;
+		font-weight: 800;
+		font-size: 1.45rem;
+		line-height: 1.25;
+		color: $ink;
+		margin: 2.75rem 0 0.75rem;
+		scroll-margin-top: 100px;
+		strong { font-weight: inherit; }
+	}
+	h3, h4 {
+		font-family: $display;
+		font-weight: 700;
+		font-size: 1.15rem;
+		color: $ink;
+		margin: 1.75rem 0 0.5rem;
+		scroll-margin-top: 100px;
+	}
+	ul, ol { margin: 0 0 1rem; padding-left: 1.4rem; li { margin-bottom: 0.4rem; } }
+	ol > li::marker { font-family: $display; font-weight: 700; color: $blue; }
+	> ol > li { margin-bottom: 1.25rem; }
+	#toc {
+		margin: 2.5rem 0;
+		padding: 1.5rem 1.75rem;
+		background: $tint;
+		border-radius: 4px;
+		h2 { margin-top: 0; font-size: 1.2rem; }
+		p { margin: 0; }
+		a { display: block; padding: 0.3rem 0; font-weight: 600; text-decoration: none; &:hover { text-decoration: underline; } }
+	}
+	table {
+		display: block;
+		overflow-x: auto;
+		width: 100%;
+		margin: 1.25rem 0 1.75rem;
+		border-collapse: collapse;
+		font-size: 0.92rem;
+		line-height: 1.5;
+		th { background: $tint; color: $ink; text-align: left; font-family: $display; padding: 0.7rem 0.8rem; }
+		td { padding: 0.6rem 0.8rem; border-bottom: 2px solid $border; vertical-align: top; overflow-wrap: normal; }
+		td:last-child, th:last-child { white-space: nowrap; }
+		td p { margin: 0; }
+	}
+}
+
+/* Pop-ups pop in: a quick scale-up with a small overshoot (like the buttons),
+   and close with a quick shrink. */
+.hm-modal.fade .modal-dialog {
+	transform: scale(0.9) !important;
+	opacity: 0;
+	transition: transform 0.12s ease-in, opacity 0.12s ease-in !important;
+}
+.hm-modal.fade.show .modal-dialog {
+	transform: none !important;
+	opacity: 1;
+	transition: transform 0.22s cubic-bezier(0.3, 1.5, 0.6, 1), opacity 0.1s ease-out !important;
+}
+@media (prefers-reduced-motion: reduce) {
+	.hm-modal.fade .modal-dialog, .hm-modal.fade.show .modal-dialog { transform: none !important; transition: opacity 0.1s ease !important; }
+}
+
+// the dark backdrop fades in faster, so the pop-up appears sooner
+.modal-backdrop.fade { transition-duration: 0.07s; }

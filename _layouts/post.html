@@ -5,9 +5,10 @@ layout: default
 <!-- Page Header -->
 <header class="hm-page-hero hm-post-hero">
   <div class="hm-post-hero-bg{% if page.blur %} hm-post-hero-blur{% endif %}" style="background-image: url('{{ site.baseurl }}/media{{ page.url }}/background.jpg')"></div>
-  <div class="hm-wrap hm-narrow hm-page-hero-content animate__animated animate__fadeInUp">
+  <div class="hm-wrap hm-narrow hm-page-hero-content">
     <a class="hm-kicker hm-kicker-light hm-back" href="{{ site.baseurl }}/news">&lt; News</a>
     <h1>{{ page.title }}</h1>
+    <script src="{{ '/assets/js/hero-pixels.js' | relative_url }}"></script>
     {% if page.description and page.description != "" %}<p class="hm-page-hero-sub">{{ page.description }}</p>{% endif %}
     <div class="hm-author">
       <img src="{{ 'media/logo.png' | relative_url }}" alt="">

@@ -19,8 +19,8 @@
   margin-bottom: 24px;
   padding: 14px 28px 14px 14px;
   background: linear-gradient(120deg, $wiki-accent-dark, $wiki-accent);
-  border-radius: 16px;
-  box-shadow: 0 10px 24px rgba($wiki-accent-dark, 0.28);
+  border-radius: 4px;
+  box-shadow: none;
   color: #fff;
   text-decoration: none;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -28,8 +28,8 @@
   &:hover {
     color: #fff;
     text-decoration: none;
-    transform: translateY(-3px);
-    box-shadow: 0 14px 30px rgba($wiki-accent-dark, 0.35);
+    transform: none;
+    box-shadow: none;
 
     .addon-banner-arrow {
       transform: translateX(4px);
@@ -40,7 +40,7 @@
     width: 176px;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: 4px;
     border: 3px solid rgba(255, 255, 255, 0.9);
     flex-shrink: 0;
   }
@@ -72,7 +72,7 @@
   display: inline-block;
   margin-left: 6px;
   padding: 2px 8px;
-  border-radius: 6px;
+  border-radius: 4px;
   background: rgba(255, 255, 255, 0.18);
   font-size: 12px;
   font-weight: 700;
@@ -110,8 +110,8 @@
   padding: 16px 20px 16px 16px;
   background: #fff;
   border: 1px solid $wiki-border;
-  border-radius: 14px;
-  box-shadow: 0 1px 2px rgba($wiki-shadow-color, 0.06);
+  border-radius: 4px;
+  box-shadow: none;
   color: $wiki-text;
   text-decoration: none;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -119,9 +119,9 @@
   &:hover {
     color: $wiki-text;
     text-decoration: none;
-    transform: translateY(-2px);
+    transform: none;
     border-color: var(--accent);
-    box-shadow: 0 8px 20px rgba($wiki-shadow-color, 0.12);
+    box-shadow: none;
 
     .wiki-card-arrow {
       color: var(--accent);
@@ -137,7 +137,7 @@
   width: 48px;
   height: 48px;
   flex-shrink: 0;
-  border-radius: 12px;
+  border-radius: 4px;
   font-size: 20px;
   color: #fff;
   background: var(--accent);
@@ -173,8 +173,8 @@
   padding: 32px;
   background: #fff;
   border: 1px solid $wiki-border;
-  border-radius: 16px;
-  box-shadow: 0 1px 2px rgba($wiki-shadow-color, 0.06);
+  border-radius: 4px;
+  box-shadow: none;
 }
 
 @media only screen and (max-width: 575px) {

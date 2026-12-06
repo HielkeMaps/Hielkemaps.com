@@ -1,6 +1,6 @@
 {% assign m = include.map %}
 <a class="hm-card" data-title="{{ m.title | escape }}" href="{{ m.url | prepend: site.baseurl | replace: '//', '/' }}">
-  <div class="hm-card-img"><img src="{{ site.baseurl }}/media{{ m.url }}/thumbnail-compressed.jpg" alt="{{ m.title | escape }}" loading="lazy">{% if include.tag %}{% assign tag_slug = include.tag | slugify %}<span class="hm-card-tag hm-card-tag-{{ tag_slug }}">{% if tag_slug == "new" %}<i class="fa-solid fa-star"></i> {% elsif tag_slug == "most-popular" %}<i class="fa-solid fa-fire"></i> {% endif %}{{ include.tag }}</span>{% endif %}</div>
+  <div class="hm-card-img"><img src="{{ site.baseurl }}/media{{ m.url }}/thumbnail-compressed.jpg" alt="{{ m.title | escape }}" loading="lazy">{% if include.tag %}{% assign tag_slug = include.tag | slugify %}<span class="hm-card-tag hm-card-tag-{{ tag_slug }}">{{ include.tag }}</span>{% endif %}</div>
   <div class="hm-card-body">
     <h3>{{ m.title }}</h3>
     <p>{{ m.hook | default: m.short-description }}</p>

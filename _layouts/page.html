@@ -3,10 +3,10 @@ layout: default
 ---
 
 <!-- Page Header -->
-<header class="hm-page-hero{% if page.hero == 'compact' %} hm-page-hero-compact{% endif %}" style="background-image: url('{{ page.background | prepend: site.baseurl | replace: '//' , '/' }}')">
-  <div class="hm-wrap hm-page-hero-content animate__animated animate__fadeInUp">
-    {% if page.kicker %}<span class="hm-kicker hm-kicker-light">{{ page.kicker }}</span>{% endif %}
-    {% if page.title %}<h1>{{ page.title }}</h1>{% endif %}
+<header class="hm-page-hero hm-page-hero-compact" style="background-image: url('{{ page.background | prepend: site.baseurl | replace: '//' , '/' }}')">
+  <div class="hm-wrap hm-page-hero-content">
+    {% if page.title %}<h1>{{ page.title }}</h1>
+    <script src="{{ '/assets/js/hero-pixels.js' | relative_url }}"></script>{% endif %}
     {% if page.description %}<p class="hm-page-hero-sub">{{ page.description }}</p>{% endif %}
   </div>
 </header>

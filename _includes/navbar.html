@@ -21,21 +21,26 @@
           <a class="nav-link" href="{{ site.baseurl }}/"><img src="{{ site.baseurl }}/media/logo.png" alt="Logo"></a>
         </li>
         <li class="nav-item animate__animated">
-          <a class="nav-link" href="{{ site.baseurl }}/">Home</a>
+          <a class="nav-link" href="{{ site.baseurl }}/"{% if page.url == "/" or page.url == "/index" %} aria-current="page"{% endif %}>Home</a>
         </li>
         <li class="nav-item animate__animated">
-          <a class="nav-link" href="{{ site.baseurl }}/maps">Maps</a>
+          <a class="nav-link" href="{{ site.baseurl }}/maps"{% if page.url contains "/maps" %} aria-current="page"{% endif %}>Maps</a>
         </li>
         <li class="nav-item animate__animated">
-          <a class="nav-link" href="{{ site.baseurl }}/addons">Add-Ons</a>
+          <a class="nav-link" href="{{ site.baseurl }}/addons"{% if page.url contains "/addons" or page.url contains "/wiki" %} aria-current="page"{% endif %}>Add-Ons</a>
         </li>
         <li class="nav-item animate__animated">
-          <a class="nav-link" href="{{ site.baseurl }}/news">News</a>
+          <a class="nav-link" href="{{ site.baseurl }}/news"{% if page.url contains "/news" or page.layout == "post" %} aria-current="page"{% endif %}>News</a>
         </li>
         <li class="nav-item animate__animated">
-          <a class="nav-link" href="{{ site.baseurl }}/contact">Contact</a>
+          <a class="nav-link" href="{{ site.baseurl }}/contact"{% if page.url contains "/contact" %} aria-current="page"{% endif %}>Contact</a>
         </li>
       </ul>
+      {% if site.discord %}
+      <div class="hm-menu-extra">
+        <a class="hm-footer-discord" href="https://discord.gg/{{ site.discord }}"><i class="fab fa-discord" aria-hidden="true"></i> Join the Discord</a>
+      </div>
+      {% endif %}
     </div>
   </div>
 </nav>

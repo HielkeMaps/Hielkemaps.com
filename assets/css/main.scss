@@ -61,18 +61,18 @@ h6 {
 
 .btn {
 	border-width: 2px;
-	border-radius: 10px !important;
+	border-radius: 4px !important;
 	font-size: 14px;
 	font-weight: 800;
 	padding: 18px 28px;
-	letter-spacing: 1px;
-	text-transform: uppercase;
+	letter-spacing: 0;
+	text-transform: none;
 	border-radius: 0;
 	transition: 0.2s ease-in-out 0s;
 	font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
 	&:hover {
-		transform: scale(1.03);
+		transform: none;
 	}
 }
 
@@ -103,7 +103,7 @@ h6 {
 
 	&:hover{
 		scale: 1.1;
-		filter: drop-shadow(5px 5px 10px var(--primary-color-pressed));
+		filter: none;
 
 		path{
 			opacity: 1;
@@ -180,7 +180,7 @@ img::selection {
 .card:hover {
 	transition: all 0.3s ease;
 	cursor: pointer;
-	transform: scale(1.02);
+	transform: none;
 }
 
 div.row>div>div.row {
@@ -191,11 +191,11 @@ div.row>div>div.row {
 	width: 21rem;
 	margin: 10px !important;
 	padding: 0px;
-	box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+	box-shadow: none;
 }
 
 #searchInput{
-	box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+	box-shadow: none;
 }
 
 @media (max-width: 767px) {

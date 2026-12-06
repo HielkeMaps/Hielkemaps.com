@@ -54,6 +54,7 @@ newsletter-form: true
 
   <div class="hm-wrap hm-hero-content">
     <h1>Leap into<br>adventure.</h1>
+    <script src="{{ '/assets/js/hero-pixels.js' | relative_url }}"></script>
     <p class="hm-lead">Minecraft parkour maps for Java and Bedrock. Climb, race your friends, and beat your best time.</p>
     <div class="hm-cta">
       <a class="hm-btn hm-btn-primary" href="{{ site.baseurl }}/maps">Browse Maps</a>
@@ -72,7 +73,6 @@ newsletter-form: true
   <div class="hm-wrap">
     <div class="hm-section-head">
       <div>
-        <span class="hm-kicker">Play now</span>
         <h2>Featured maps</h2>
       </div>
       <a class="hm-link" href="{{ site.baseurl }}/maps">All maps <span aria-hidden="true">&gt;</span></a>
@@ -99,7 +99,6 @@ newsletter-form: true
 {% if addon %}
 <section class="hm-spotlight" style="background-image: url('{{ site.baseurl }}/media{{ addon.url }}/background.jpg')">
   <div class="hm-wrap hm-spotlight-inner">
-    <span class="hm-kicker hm-kicker-light">Bedrock Add-On</span>
     <h2>{{ addon.title }}</h2>
     <p>{{ addon.short-description }}</p>
     <div class="hm-cta">
@@ -115,7 +114,6 @@ newsletter-form: true
   <div class="hm-wrap">
     <div class="hm-section-head">
       <div>
-        <span class="hm-kicker">Updates</span>
         <h2>Latest news</h2>
       </div>
       <a class="hm-link" href="{{ site.baseurl }}/news">All news <span aria-hidden="true">&gt;</span></a>
@@ -162,11 +160,11 @@ newsletter-form: true
 {% if site.discord %}
 <section class="hm-section hm-section-discord">
   <div class="hm-wrap">
-    <a class="hm-discord-banner" href="https://discord.gg/{{ site.discord }}" target="_blank" rel="noopener">
+    <div class="hm-discord-banner">
       <i class="fab fa-discord"></i>
       <span><strong>Join the community</strong><br>Chat with other players, share your best times and hear about new maps first.</span>
-      <span class="hm-btn hm-btn-light">Join Discord</span>
-    </a>
+      <a class="hm-btn hm-btn-light" href="https://discord.gg/{{ site.discord }}" target="_blank" rel="noopener">Join Discord</a>
+    </div>
   </div>
 </section>
 {% endif %}
@@ -176,7 +174,6 @@ newsletter-form: true
   <div class="hm-wrap hm-faq-wrap">
     <div class="hm-section-head hm-section-head-center">
       <div>
-        <span class="hm-kicker">Questions</span>
         <h2>FAQ</h2>
       </div>
     </div>

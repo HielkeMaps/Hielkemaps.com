@@ -18,9 +18,9 @@
     gap: 18px;
     margin: 8px 0 48px;
     padding: 22px 26px;
-    border-radius: 16px;
+    border-radius: 4px;
     background: linear-gradient(120deg, $wiki-accent-dark, $wiki-accent);
-    box-shadow: 0 10px 24px rgba($wiki-accent-dark, 0.25);
+    box-shadow: none;
     color: #fff;
 
     > i {
@@ -147,7 +147,7 @@
     display: inline-block;
     margin-left: 4px;
     padding: 1px 7px;
-    border-radius: 6px;
+    border-radius: 4px;
     background: $wiki-accent-soft;
     color: $wiki-accent-dark;
     font-size: 11px;

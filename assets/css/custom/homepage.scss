@@ -43,7 +43,7 @@
 		font-weight: 800;
 		font-size: clamp(3rem, 8vw, 6.5rem);
 		line-height: 0.95;
-		letter-spacing: -0.03em;
+		letter-spacing: -0.015em;
 		margin: 0.5rem 0 1rem;
 		color: #fff;
 	}
@@ -54,6 +54,7 @@
 	color: rgba(255, 255, 255, 0.85);
 	margin: 0;
 }
+
 .hm-scroll {
 	position: absolute;
 	left: 50%;
@@ -62,13 +63,8 @@
 	width: 2.5rem;
 	height: 2.5rem;
 	color: rgba(255, 255, 255, 0.8);
-	animation: hm-bob 2s ease-in-out infinite;
 	&:hover { color: #fff; }
 	svg { width: 100%; height: 100%; }
-}
-@keyframes hm-bob {
-	0%, 100% { transform: translate(-50%, 0); }
-	50% { transform: translate(-50%, 6px); }
 }
 
 /* Featured maps: 3 cards, plus a 4th only when the grid has 2 columns */
@@ -100,14 +96,14 @@
 .hm-newsletter { padding: 0; }
 .hm-newsletter-panel {
 	position: relative;
-	border-radius: $radius;
+	border-radius: 4px;
 	overflow: hidden;
 	background-size: cover;
 	background-position: center 35%;
 	padding: 3.5rem 1rem;
 	display: flex;
 	justify-content: center;
-	box-shadow: var(--hm-card-shadow);
+	box-shadow: none;
 	@media (min-width: 768px) { padding: 4.5rem 2rem; }
 	@media (min-width: 1200px) { padding: 5rem 2rem; }
 }
@@ -118,9 +114,9 @@
 	text-align: center;
 	background: color-mix(in srgb, var(--hm-surface) 94%, transparent);
 	backdrop-filter: blur(10px);
-	border-radius: 24px;
+	border-radius: 4px;
 	padding: 2rem 1.25rem 1.75rem;
-	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+	box-shadow: none;
 	@media (min-width: 480px) { padding: 2.5rem 2.5rem 2.25rem; }
 
 	h2 {
@@ -137,7 +133,7 @@
 	gap: 0.25rem;
 	padding: 0.3rem;
 	border: 2px solid var(--hm-border-strong);
-	border-radius: 999px;
+	border-radius: 4px;
 	background: $surface;
 	transition: border-color 0.2s ease, box-shadow 0.2s ease;
 	&:focus-within { border-color: $blue; box-shadow: 0 0 0 4px var(--hm-tint-blue); }
@@ -190,12 +186,12 @@
 		input[type="email"] {
 			border: 2px solid transparent !important;
 			background: color-mix(in srgb, var(--hm-surface) 92%, transparent);
-			border-radius: 14px;
+			border-radius: 4px;
 			padding: 0.85rem 1rem;
-			box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+			box-shadow: none;
 			&:focus { border-color: $blue !important; box-shadow: 0 0 0 4px rgba(0, 133, 190, 0.35), 0 8px 20px rgba(0, 0, 0, 0.2); }
 		}
-		.hm-btn { border-radius: 14px; padding: 0.9rem 1rem; font-size: 1.05rem; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); }
+		.hm-btn { border-radius: 4px; padding: 0.9rem 1rem; font-size: 1.05rem; box-shadow: none; }
 	}
 }
 
@@ -241,23 +237,13 @@
 	}
 	details[open]::details-content { height: auto; }
 	details[open] p { animation: hm-faq-in 0.4s ease both; }
-	summary::after { transition: transform 0.3s $bounce; }
+	summary::after { transition: transform 0.3s ease; }
 }
 @keyframes hm-faq-in {
 	from { opacity: 0; transform: translateY(-6px); }
 	to { opacity: 1; transform: none; }
 }
 
-/* Playful touches */
-.hm-hero-content > * { animation: hm-rise 0.7s $bounce both; }
-.hm-hero-content > *:nth-child(2) { animation-delay: 0.08s; }
-.hm-hero-content > *:nth-child(3) { animation-delay: 0.16s; }
-.hm-hero-content > *:nth-child(4) { animation-delay: 0.24s; }
-.hm-hero-content > *:nth-child(5) { animation-delay: 0.32s; }
-@keyframes hm-rise {
-	from { opacity: 0; transform: translateY(24px); }
-	to { opacity: 1; transform: none; }
-}
 
 .hm-section-discord { padding-bottom: 0; }
 .hm-section-discord .hm-discord-banner { margin-top: 0; max-width: none; }

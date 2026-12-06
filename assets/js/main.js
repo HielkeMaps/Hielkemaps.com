@@ -66,6 +66,24 @@ if (typeof Fancybox !== 'undefined') {
     trailerLink.addEventListener("touchstart", warmUp, { once: true, passive: true });
   }
 
+  // Fancybox puts focus back on the clicked screenshot when it closes, which
+  // leaves a focus ring on it. Only drop that focus when it was opened with
+  // the mouse or touch, so keyboard users keep their place.
+  let openedByPointer = false;
+  document.addEventListener("pointerdown", (e) => {
+    openedByPointer = !!e.target.closest("[data-fancybox]");
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") openedByPointer = false;
+  });
+  const dropPointerFocus = () => {
+    if (!openedByPointer) return;
+    setTimeout(() => {
+      const el = document.activeElement;
+      if (el && el.matches("[data-fancybox]")) el.blur();
+    }, 0);
+  };
+
   Fancybox.bind("[data-fancybox]", {
     wheel: "slide",
     showClass: (fb, slide) => (isYoutube(slide) ? "f-yt-zoom" : "f-zoomInUp"),
@@ -79,6 +97,7 @@ if (typeof Fancybox !== 'undefined') {
         const slide = currentSlide(fb);
         if (isYoutube(slide)) zoomTrailer(slide, false);
       },
+      destroy: dropPointerFocus,
     },
     Carousel: {
       transition: false,

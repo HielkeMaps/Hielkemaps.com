@@ -6,8 +6,8 @@
     <div class="modal-content">
       <div class="hm-modal-head" style="background-image: url('{{ site.baseurl }}/media{{ page.url }}/background.jpg')">
         <button type="button" class="hm-modal-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-        <span class="hm-kicker hm-kicker-light">Java Edition &middot; Minecraft {{ page.java-version }}</span>
         <h2 id="javaModalTitle">Play {{ page.title }}</h2>
+        <p class="hm-modal-sub">Minecraft Java {{ page.java-version }}</p>
         {% if has_single and has_multi %}
         <div class="hm-seg" role="tablist">
           <button type="button" class="active" data-hm-tab="single" role="tab"><i class="fa-solid fa-user"></i> Singleplayer</button>
@@ -19,19 +19,20 @@
       <div class="hm-modal-body">
         {% if has_single %}
         <div class="hm-pane" data-hm-pane="single">
-          <ol class="hm-steps">
-            <li><span>1</span><div><strong>Download</strong> the map below</div></li>
-            <li><span>2</span><div><strong>Unzip</strong> it into your <code>.minecraft/saves</code> folder</div></li>
-            <li><span>3</span><div><strong>Launch</strong> Minecraft {{ page.java-version }} and pick the world</div></li>
-          </ol>
+          <!-- looks like an entry in Minecraft's own world list -->
           <div class="hm-file">
-            <span class="hm-file-icon"><i class="fa-solid fa-file-zipper"></i></span>
+            <img class="hm-file-thumb" src="{{ site.baseurl }}/media{{ page.url }}/thumbnail.jpg" alt="">
             <div class="hm-file-info">
               <strong>{{ page.title }}</strong>
               <small>Map v{{ page.version }}<span class="hm-filesize"></span> &middot; .zip</small>
             </div>
-            <a class="hm-btn hm-btn-primary hm-download-btn" href="{{ page.java }}" download><i class="fa-solid fa-download hm-bouncy"></i>&nbsp; Download</a>
+            <a class="hm-btn hm-btn-primary hm-download-btn" href="{{ page.java }}" download><i class="fa-solid fa-download"></i>&nbsp; Download</a>
           </div>
+          <ol class="hm-steps">
+            <li><strong>Download</strong> the map</li>
+            <li><strong>Unzip</strong> it into your <code>.minecraft/saves</code> folder</li>
+            <li><strong>Launch</strong> Minecraft {{ page.java-version }} and pick the world</li>
+          </ol>
           {% if page.java-rp %}
           <a class="hm-btn hm-btn-outline hm-btn-block" href="{{ page.java-rp }}" download><i class="fa-solid fa-palette"></i>&nbsp; Resource pack</a>
           {% endif %}
@@ -55,32 +56,37 @@
 
         {% if has_multi %}
         <div class="hm-pane" data-hm-pane="multi"{% if has_single %} hidden{% endif %}>
-          <div class="hm-server">
-            <div class="hm-server-info">
-              <span class="hm-server-label">Hielke Maps Network</span>
-              <strong class="hm-server-ip">play.hielkemaps.com</strong>
-              <span class="hm-server-status" data-status>Checking server&hellip;</span>
+          <!-- the same server-list entry as the server pop-up, filled in by server-popup.js -->
+          <div class="hm-sp-entry">
+            <img class="hm-sp-icon" src="{{ site.baseurl }}/media/logo.png" alt="" data-icon>
+            <div class="hm-sp-text">
+              <span class="hm-sp-name">Hielke Maps Network</span>
+              <span class="hm-sp-motd" data-motd>play.hielkemaps.com</span>
             </div>
-            <button type="button" class="hm-btn hm-btn-primary hm-copy-ip" data-copy="play.hielkemaps.com"><i class="fa-regular fa-copy"></i>&nbsp; <span>Copy<span class="hm-wide-only"> address</span></span></button>
+            <div class="hm-sp-ping">
+              <span data-players></span>
+              <span class="hm-sp-bars" data-bars><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
           </div>
-          <p class="hm-server-text">All my maps on one server. Add the address in Minecraft {{ page.java-version }} under <em>Multiplayer &gt; Add Server</em> and play together with others.</p>
+          <div class="hm-sp-address">
+            <code>play.hielkemaps.com</code>
+            <button type="button" class="hm-btn hm-btn-primary hm-copy-ip" data-copy="play.hielkemaps.com"><i class="fa-regular fa-copy"></i>&nbsp; <span>Copy</span></button>
+          </div>
+          <p class="hm-sp-how">All my maps on one server. In Minecraft {{ page.java-version }} go to Multiplayer &gt; Add Server and paste it in.</p>
 
           {% if page.trial or page.server %}
-          <div class="hm-options">
+          <h3 class="hm-host-head">Or host it yourself</h3>
+          <div class="hm-hosts">
             {% if page.trial %}
-            <a class="hm-option" href="{{ page.trial }}" target="_blank" rel="noopener">
-              <span class="hm-option-icon"><i class="fa-solid fa-user-group"></i></span>
-              <strong>Just you and your friends</strong>
-              <span>Host this map on a free StickyPiston trial server.</span>
-              <em>Host trial server &gt;</em>
+            <a class="hm-host" href="{{ page.trial }}" target="_blank" rel="noopener">
+              <span class="hm-host-icon"><i class="fa-solid fa-user-group"></i></span>
+              <span class="hm-host-text"><strong>Free trial server</strong><span>Just you and your friends, on StickyPiston.</span></span>
             </a>
             {% endif %}
             {% if page.server %}
-            <a class="hm-option" href="{{ page.server }}" target="_blank" rel="noopener">
-              <span class="hm-option-icon"><i class="fa-solid fa-server"></i></span>
-              <strong>Your own server</strong>
-              <span>Use code <b>HIELKEMAPS</b> for 25% off.</span>
-              <em>Get a server &gt;</em>
+            <a class="hm-host" href="{{ page.server }}" target="_blank" rel="noopener">
+              <span class="hm-host-icon"><i class="fa-solid fa-server"></i></span>
+              <span class="hm-host-text"><strong>Your own server</strong><span>Code <b>HIELKEMAPS</b> gives 25% off.</span></span>
             </a>
             {% endif %}
           </div>

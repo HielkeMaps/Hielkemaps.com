@@ -1,3 +1,65 @@
+// Live server status for every server-list entry on the page (the server pop-up
+// and the Multiplayer tab of a map's Java pop-up), fetched once, when the
+// first pop-up with an entry in it opens.
+(function () {
+  // Minecraft colour codes (the server's MOTD) to safe spans, no HTML from the API
+  const MC = { 0: "#000", 1: "#00a", 2: "#0a0", 3: "#0aa", 4: "#a00", 5: "#a0a", 6: "#fa0", 7: "#aaa", 8: "#555", 9: "#55f", a: "#5f5", b: "#5ff", c: "#f55", d: "#f5f", e: "#ff5", f: "#fff" };
+  // Turns the MOTD (with \u00a7 colour codes, including hex colours like \u00a7#34A1EB) into safe spans, no HTML from the API
+  const renderMotd = (el, raw) => {
+    const lines = Array.isArray(raw) ? raw : String(raw).split("\n");
+    // the line that matters is the last one with text (the first just repeats the name)
+    const line = lines.map((l) => l.replace(/\u00c2(?=\u00a7)/g, "")).filter((l) => l.replace(/\u00a7(#[0-9a-fA-F]{6}|.)/g, "").trim()).pop();
+    if (!line) return;
+    el.textContent = "";
+    let color = "#fff", bold = false;
+    line.split("\u00a7").forEach((part, i) => {
+      if (i > 0) {
+        const hex = /^#[0-9a-fA-F]{6}/.exec(part);
+        if (hex) { color = hex[0]; part = part.slice(7); }
+        else {
+          const code = part.charAt(0).toLowerCase();
+          part = part.slice(1);
+          if (MC[code]) { color = MC[code]; bold = false; } else if (code === "l") bold = true; else if (code === "r") { color = "#fff"; bold = false; }
+        }
+      }
+      if (!el.childNodes.length) part = part.trimStart();
+      if (!part) return;
+      const span = document.createElement("span");
+      span.textContent = part;
+      span.style.color = color;
+      if (bold) span.style.fontWeight = "700";
+      el.appendChild(span);
+    });
+  };
+
+  const fill = (d) => {
+    document.querySelectorAll(".hm-sp-entry").forEach((entry) => {
+      const q = (sel) => entry.querySelector(sel);
+      const bars = q("[data-bars]");
+      if (!d.online) {
+        bars.classList.add("is-offline");
+        q("[data-players]").textContent = "Offline";
+        return;
+      }
+      bars.classList.add("is-online");
+      q("[data-players]").textContent = d.players.online + "/" + d.players.max;
+      if (typeof d.icon === "string" && d.icon.startsWith("data:image/png;base64,")) q("[data-icon]").src = d.icon;
+      if (d.motd && d.motd.raw) renderMotd(q("[data-motd]"), d.motd.raw);
+    });
+  };
+
+  let checked = false;
+  document.addEventListener("shown.bs.modal", (e) => {
+    if (checked || !e.target.querySelector(".hm-sp-entry")) return;
+    checked = true;
+    // mcsrvstat keeps the hex colours in the MOTD (mcstatus.io rounds them to the 16 old colours)
+    fetch("https://api.mcsrvstat.us/3/play.hielkemaps.com")
+      .then((r) => r.json())
+      .then(fill)
+      .catch(() => {});
+  });
+})();
+
 // One-time pop-up for the Java server (play.hielkemaps.com).
 // A website can't see if someone owns Minecraft Java, so we only show it on computers
 // (Windows, macOS, Linux) and never on phones, tablets, Chromebooks or consoles,
@@ -48,53 +110,6 @@
     if (video) video.play().catch(() => {});
   });
   popup.addEventListener("hidden.bs.modal", () => video && video.pause());
-
-  // Minecraft colour codes (the server's MOTD) to safe spans, no HTML from the API
-  const MC = { 0: "#000", 1: "#00a", 2: "#0a0", 3: "#0aa", 4: "#a00", 5: "#a0a", 6: "#fa0", 7: "#aaa", 8: "#555", 9: "#55f", a: "#5f5", b: "#5ff", c: "#f55", d: "#f5f", e: "#ff5", f: "#fff" };
-  const renderMotd = (el, raw) => {
-    // the API double-encodes the section sign (an extra \u00c2 before it); keep the last line that has text
-    const line = raw.replace(/\u00c2(?=\u00a7)/g, "").split("\n").map((l) => l.trim()).filter((l) => l.replace(/\u00a7./g, "").trim()).pop();
-    if (!line) return;
-    el.textContent = "";
-    let color = "#fff", bold = false;
-    line.split("\u00a7").forEach((part, i) => {
-      if (i > 0) {
-        const code = part[0].toLowerCase();
-        part = part.slice(1);
-        if (MC[code]) { color = MC[code]; bold = false; } else if (code === "l") bold = true; else if (code === "r") { color = "#fff"; bold = false; }
-      }
-      if (!el.childNodes.length) part = part.trimStart();
-      if (!part) return;
-      const span = document.createElement("span");
-      span.textContent = part;
-      span.style.color = color;
-      if (bold) span.style.fontWeight = "700";
-      el.appendChild(span);
-    });
-  };
-
-  // Live server status
-  const q = (sel) => popup.querySelector(sel);
-  let checked = false;
-  popup.addEventListener("shown.bs.modal", () => {
-    if (checked) return;
-    checked = true;
-    fetch("https://api.mcstatus.io/v2/status/java/play.hielkemaps.com")
-      .then((r) => r.json())
-      .then((d) => {
-        const bars = q("[data-bars]");
-        if (!d.online) {
-          bars.classList.add("is-offline");
-          q("[data-players]").textContent = "Offline";
-          return;
-        }
-        bars.classList.add("is-online");
-        q("[data-players]").textContent = d.players.online + "/" + d.players.max;
-        if (typeof d.icon === "string" && d.icon.startsWith("data:image/png;base64,")) q("[data-icon]").src = d.icon;
-        if (d.motd && d.motd.raw) renderMotd(q("[data-motd]"), d.motd.raw);
-      })
-      .catch(() => {});
-  });
 
   const open = () => {
     // Never on top of another pop-up: wait until that one closes

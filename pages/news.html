@@ -4,20 +4,19 @@ title: News
 permalink: /news/
 ---
 {% assign latest = site.posts.first %}
-<header class="hm-page-hero" style="background-image: url('{{ site.baseurl }}/media/server.jpg')">
-  <div class="hm-wrap hm-page-hero-content animate__animated animate__fadeInUp">
-    <span class="hm-kicker hm-kicker-light">Updates</span>
+<header class="hm-page-hero hm-page-hero-compact" style="background-image: url('{{ site.baseurl }}/media/server.jpg')">
+  <div class="hm-wrap hm-page-hero-content">
     <h1>News</h1>
+    <script src="{{ '/assets/js/hero-pixels.js' | relative_url }}"></script>
     <p class="hm-page-hero-sub">New maps, updates and everything else I'm working on.</p>
   </div>
 </header>
 
-<section class="hm-section">
+<section class="hm-section hm-section-flush">
   <div class="hm-wrap">
     <a class="hm-news-featured" href="{{ latest.url | relative_url }}">
       <div class="hm-news-featured-img"><img src="{{ site.baseurl }}/media{{ latest.url }}/background.jpg" alt=""></div>
       <div class="hm-news-featured-body">
-        <span class="hm-kicker">Latest</span>
         <h2>{{ latest.title }}</h2>
         <time>{{ latest.date | date: "%B %-d, %Y" }}</time>
         <p>{{ latest.excerpt | strip_html | truncate: 220 }}</p>

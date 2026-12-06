@@ -58,20 +58,4 @@ $(function () {
     });
   }
 
-  // Server status, fetched once the first time the pop-up opens
-  const status = modal.querySelector("[data-status]");
-  let checked = false;
-  modal.addEventListener("shown.bs.modal", () => {
-    if (!status || checked) return;
-    checked = true;
-    fetch("https://api.mcstatus.io/v2/status/java/play.hielkemaps.com")
-      .then((r) => r.json())
-      .then((d) => {
-        status.classList.add(d.online ? "is-online" : "is-offline");
-        status.textContent = d.online
-          ? "Online · " + d.players.online + (d.players.online === 1 ? " player" : " players")
-          : "Offline right now";
-      })
-      .catch(() => (status.textContent = ""));
-  });
 });

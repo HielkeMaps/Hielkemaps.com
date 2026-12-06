@@ -16,13 +16,13 @@
 	transition: transform .2s;
 
 	img{
-		border-radius: 15px;
+		border-radius: 4px;
 	}
 }
 
 .mappic:hover {
 	transition: all 0.3s ease;
-	transform: scale(1.03);
+	transform: none;
 }
 
 .mappic>.playBtn {
@@ -117,7 +117,7 @@
 	--f-thumb-clip-width: 160px !important;
 	--f-thumb-height: 90px !important;
 	--f-thumbs-gap: 10px !important;
-	--f-thumb-border-radius: 6px !important;
+	--f-thumb-border-radius: 4px !important;
 }
 .fancybox__slide.has-youtube {
 	container-type: size;

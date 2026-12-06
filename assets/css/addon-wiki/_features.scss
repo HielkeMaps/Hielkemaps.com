@@ -73,7 +73,7 @@
     font-size: 3rem;
 
     i {
-        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+        filter: none;
     }
 }
 
@@ -100,9 +100,9 @@
     flex-wrap: wrap;
     gap: 20px;
     padding: 28px 32px;
-    border-radius: 16px;
+    border-radius: 4px;
     background: linear-gradient(120deg, $wiki-accent-dark, $wiki-accent);
-    box-shadow: 0 10px 24px rgba($wiki-accent-dark, 0.28);
+    box-shadow: none;
     color: #fff;
 
     h3 {
@@ -118,7 +118,7 @@
 
 .wiki-page a.features-cta-button {
     padding: 14px 24px;
-    border-radius: 10px;
+    border-radius: 4px;
     background: #fff;
     color: $wiki-accent-dark;
     font-family: $wiki-heading-font;
@@ -135,8 +135,8 @@
     &:hover {
         color: $wiki-accent-dark;
         text-decoration: none;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        transform: none;
+        box-shadow: none;
 
         i {
             transform: translateX(3px);

@@ -1,19 +1,10 @@
 ---
 layout: page
 title: Maps
-kicker: Play
 description: "Minecraft parkour maps for Java and Bedrock. Play solo or with friends."
-hero: compact
 background: '/media/bg-map.jpg'
 permalink: /maps/
 ---
-<svg width="0" height="0" style="position: absolute" aria-hidden="true">
-  <defs>
-    <marker id="hm-jump-head" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-    </marker>
-  </defs>
-</svg>
 <section class="hm-section hm-section-flush">
   <div class="hm-wrap">
 
@@ -24,7 +15,7 @@ permalink: /maps/
       <a class="hm-newest" href="{{ newest.url | prepend: site.baseurl | replace: '//', '/' }}">
         <div class="hm-newest-img"><img src="{{ site.baseurl }}/media{{ newest.url }}/thumbnail-compressed.jpg" alt="{{ newest.title | escape }}"></div>
         <div class="hm-newest-body">
-          <span class="hm-newest-tag"><i class="fa-solid fa-star"></i> Newest map</span>
+          <span class="hm-newest-tag">Newest map</span>
           <h2>{{ newest.title }}</h2>
           <p>{{ newest.hook | default: newest.short-description }}</p>
           {% include map-meta.html map=newest %}
@@ -50,15 +41,15 @@ permalink: /maps/
                 <span class="hm-series-hint">Swipe to see all parts &gt;</span>
               </div>
               <div class="hm-series-nav">
-                <button type="button" data-dir="-1" aria-label="Previous part"><i class="fa-solid fa-chevron-left"></i></button>
-                <button type="button" data-dir="1" aria-label="Next part"><i class="fa-solid fa-chevron-right"></i></button>
+                <button type="button" data-dir="-1" aria-label="Previous part"><svg viewBox="0 0 5 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h2v2h-2v1h-1v2h1v1h2v2h-2v-1h-1v-1h-1v-1h-1v-2h1v-1h1v-1h1z"/></svg></button>
+                <button type="button" data-dir="1" aria-label="Next part"><svg viewBox="0 0 5 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-2v-2h2v-1h1v-2h-1v-1h-2z"/></svg></button>
               </div>
               <div class="hm-series-climb">
                 {% for member in members %}
                 <div class="hm-series-step" style="--step: {{ forloop.rindex0 }}">
                   {% include map-card.html map=member %}
                   {% unless forloop.last %}
-                  <svg class="hm-jump" viewBox="0 0 48 40" aria-hidden="true"><path d="M3 32 C 12 4, 32 0, 42 14" marker-end="url(#hm-jump-head)" /></svg>
+                  <svg class="hm-jump" viewBox="0 0 11 9" shape-rendering="crispEdges" aria-hidden="true"><path class="hm-jump-base" d="M6 0h1v1h-1zM6 1h2v1h-2zM6 2h3v1h-3zM0 3h10v1h-10zM0 4h11v1h-11zM0 5h10v1h-10zM6 6h3v1h-3zM6 7h2v1h-2zM6 8h1v1h-1z"/><path class="hm-jump-fill" d="M6 0h1v1h-1zM6 1h2v1h-2zM6 2h3v1h-3zM0 3h10v1h-10zM0 4h11v1h-11zM0 5h10v1h-10zM6 6h3v1h-3zM6 7h2v1h-2zM6 8h1v1h-1z"/></svg>
                   {% endunless %}
                 </div>
                 {% endfor %}

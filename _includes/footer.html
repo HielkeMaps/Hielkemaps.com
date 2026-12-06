@@ -1,32 +1,25 @@
 <!-- Footer -->
-<footer>
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-8 col-md-10 mx-auto">
-        <ul class="list-inline text-center">
-          {% if site.email %}
-          <li class="list-inline-item">
-            <a href="mailto:{{ site.email | encode_email }}">
-              <span class="fa-stack fa-lg">
-                <i class="fas fa-circle fa-stack-2x"></i>
-                <i class="far fa-envelope fa-stack-1x fa-inverse"></i>
-              </span>
-            </a>
-          </li>
-          {% endif %}
-          {% if site.discord %}
-          <li class="list-inline-item">
-            <a href="https://discord.gg/{{ site.discord }}">
-              <span class="fa-stack fa-lg">
-                <i class="fas fa-circle fa-stack-2x"></i>
-                <i class="fab fa-discord fa-stack-1x fa-inverse"></i>
-              </span>
-            </a>
-          </li>
-          {% endif %}
-        </ul>
-        <p class="copyright text-muted">Copyright &copy; {{ site.author }} {{ 'now' | date: "%Y" }}<br><a href="{{ site.baseurl }}/privacy-policy">Privacy Policy</a> ● <a href="{{ site.baseurl }}/terms-of-service">Terms of Service</a></p>
-      </div>
+<footer class="hm-footer">
+  <div class="hm-footer-inner">
+    <div class="hm-footer-brand">
+      <a class="hm-footer-logo" href="{{ site.baseurl }}/">
+        <img src="{{ site.baseurl }}/media/logo.png" alt="" width="40" height="40">
+        {{ site.title | escape }}
+      </a>
+      <p>Minecraft maps and Add-Ons.</p>
     </div>
+    <div class="hm-footer-social">
+      {% if site.discord %}
+      <a class="hm-footer-discord" href="https://discord.gg/{{ site.discord }}"><i class="fab fa-discord" aria-hidden="true"></i> Join the Discord</a>
+      {% endif %}
+      {% if site.email %}
+      <a class="hm-footer-mail" href="mailto:{{ site.email | encode_email }}" aria-label="Email"><i class="far fa-envelope" aria-hidden="true"></i></a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="hm-footer-bottom">
+    <span>&copy; {{ site.author }} {{ 'now' | date: "%Y" }}</span>
+    <a href="{{ site.baseurl }}/privacy-policy">Privacy Policy</a>
+    <a href="{{ site.baseurl }}/terms-of-service">Terms of Service</a>
   </div>
 </footer>

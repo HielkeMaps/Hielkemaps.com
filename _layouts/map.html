@@ -4,9 +4,9 @@ layout: default
 
 <!-- Page Header -->
 <header class="hm-detail-hero" style="background-image: url('{{ site.baseurl }}/media{{ page.url }}/background.jpg');{% if page.header-position %} background-position: {{ page.header-position }};{% endif %}">
-  <div class="hm-wrap hm-detail-hero-content animate__animated animate__fadeInUp">
-    <span class="hm-kicker hm-kicker-light">{% if page.series %}{{ page.series }} series{% else %}Parkour map{% endif %}</span>
+  <div class="hm-wrap hm-detail-hero-content">
     <h1>{{ page.title }}</h1>
+    <script src="{{ '/assets/js/hero-pixels.js' | relative_url }}"></script>
     <div class="hm-badges hm-badges-light">
       {% if page.java or page.inserver %}<span class="hm-badge-java">Java {{ page.java-version }}</span>{% endif %}
       {% if page.bedrock %}<span class="hm-badge-bedrock">Bedrock</span>{% endif %}

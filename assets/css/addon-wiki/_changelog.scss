@@ -69,7 +69,7 @@ $green-tint-strong: $wiki-accent-tint-strong;
 
   &:has(.version-button.active) {
     border-color: $wiki-accent;
-    box-shadow: 0 8px 20px rgba($wiki-accent-dark, 0.12);
+    box-shadow: none;
 
     &::before {
       background: $wiki-accent;
@@ -92,7 +92,7 @@ $green-tint-strong: $wiki-accent-tint-strong;
     gap: 12px;
     margin: 0;
     padding: 18px 22px;
-    border-radius: 13px;
+    border-radius: 4px;
     background: none;
     color: $wiki-text;
     font-family: $wiki-heading-font;
@@ -110,7 +110,7 @@ $green-tint-strong: $wiki-accent-tint-strong;
     }
 
     &.active {
-      border-radius: 13px 13px 0 0;
+      border-radius: 4px 4px 0 0;
       background: $green-tint-strong;
       color: $wiki-accent-dark;
     }
@@ -160,7 +160,7 @@ $green-tint-strong: $wiki-accent-tint-strong;
     display: inline-block;
     margin: 14px 0 8px;
     padding: 3px 10px;
-    border-radius: 6px;
+    border-radius: 4px;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.5px;

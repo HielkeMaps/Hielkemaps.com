@@ -1,7 +1,6 @@
 ---
 layout: page
 title: Contact Me
-kicker: Say hi
 description: Have questions? I have answers.
 background: "/media/contact-bg.jpg"
 permalink: /contact
@@ -10,8 +9,6 @@ permalink: /contact
 <section class="hm-section hm-section-flush">
   <div class="hm-wrap">
     <div class="hm-contact-card">
-      <div class="hm-contact-art" style="background-image: url('{{ site.baseurl }}/media/contact-art.jpg')" role="img" aria-label="Parkour Town"></div>
-
       <form class="hm-form" action="https://usebasin.com/f/db486153291f" method="POST">
         <div>
           <h2>Send me a message</h2>
@@ -28,11 +25,11 @@ permalink: /contact
     </div>
 
     {% if site.discord %}
-    <a class="hm-discord-banner" href="https://discord.gg/{{ site.discord }}" target="_blank" rel="noopener">
+    <div class="hm-discord-banner">
       <i class="fab fa-discord"></i>
       <span><strong>Prefer chatting?</strong><br>Join the Discord and talk with me and the community.</span>
-      <span class="hm-btn hm-btn-light">Join Discord</span>
-    </a>
+      <a class="hm-btn hm-btn-light" href="https://discord.gg/{{ site.discord }}" target="_blank" rel="noopener">Join Discord</a>
+    </div>
     {% endif %}
   </div>
 </section>
