@@ -209,39 +209,67 @@ function emojiBurst(emoji) {
   setTimeout(function () { layer.remove(); }, longest + 100);
 }
 // Phones: pop-ups are sheets from the bottom; drag one down to close it.
-// You can grab it anywhere: on the sheet itself, or on the dimmed space above it.
+// Grab it by its top (the header), on the dimmed space above it, or anywhere
+// on the sheet while it is scrolled to the top. The sheet follows your finger
+// through the --hm-drag variable (the pop-up animations use !important, so an
+// inline transform would be ignored).
 (function () {
   const phone = window.matchMedia("(max-width: 575.98px)");
   const tablet = window.matchMedia("(max-width: 991.98px)"); // the speedrun pop-up is a sheet up to tablet size
   document.querySelectorAll(".hm-modal").forEach(function (modal) {
     const sheetMq = modal.classList.contains("hm-run-modal") ? tablet : phone;
-    const dialog = modal.querySelector(".modal-dialog");
     const sheet = modal.querySelector(".modal-content");
-    if (!dialog || !sheet) return;
-    let startY = null, dy = 0;
+    if (!sheet) return;
+    let startY = null, lastY = 0, lastT = 0, prevY = 0, prevT = 0, speed = 0, dy = 0;
+
+    function scrolledDown(target) {
+      if (sheet.scrollTop > 0) return true;
+      for (let el = target; el && el !== sheet; el = el.parentElement) if (el.scrollTop > 0) return true;
+      return false;
+    }
+    function setDrag(px) { modal.style.setProperty("--hm-drag", px + "px"); }
+
     modal.addEventListener("touchstart", function (e) {
-      if (!sheetMq.matches) return;
-      if (sheet.contains(e.target)) {
-        // on the sheet only when it is scrolled to the top, so normal scrolling still works
-        const body = e.target.closest(".hm-modal-body");
-        if (sheet.scrollTop > 0 || (body && body.scrollTop > 0) || e.target.closest("iframe, input, .hm-seg")) return;
+      if (!sheetMq.matches || e.touches.length > 1) return;
+      const t = e.target;
+      if (sheet.contains(t)) {
+        const onHead = t.closest(".hm-modal-head");
+        if (!onHead && (scrolledDown(t) || t.closest("iframe, input, textarea"))) return;
+        if (t.closest(".hm-modal-close")) return;
       }
-      startY = e.touches[0].clientY; dy = 0;
-      dialog.style.transition = "none";
+      startY = lastY = prevY = e.touches[0].clientY;
+      lastT = prevT = e.timeStamp; speed = 0; dy = 0;
     }, { passive: true });
+
     modal.addEventListener("touchmove", function (e) {
       if (startY === null) return;
-      dy = Math.max(0, e.touches[0].clientY - startY);
-      dialog.style.transform = "translateY(" + dy + "px)";
-      if (dy > 0 && e.cancelable) e.preventDefault(); // drag the sheet, not the page behind it
+      const y = e.touches[0].clientY;
+      if (y - startY < 0 && dy === 0) { startY = null; return; } // an upward swipe is a normal scroll
+      dy = Math.max(0, y - startY);
+      // speed over the last bit of the drag, for flicks
+      if (e.timeStamp - lastT > 60) { lastY = prevY; lastT = prevT; }
+      speed = (y - lastY) / Math.max(1, e.timeStamp - lastT);
+      prevY = y; prevT = e.timeStamp;
+      modal.classList.add("hm-dragging");
+      setDrag(dy);
+      if (e.cancelable) e.preventDefault(); // drag the sheet, not the page behind it
     }, { passive: false });
-    modal.addEventListener("touchend", function () {
+
+    function end() {
       if (startY === null) return;
       startY = null;
-      dialog.style.transition = "";
-      dialog.style.transform = "";
-      if (dy > 110) bootstrap.Modal.getOrCreateInstance(modal).hide();
-    });
+      modal.classList.remove("hm-dragging");
+      // far enough, or a quick flick down: close; otherwise spring back
+      if (dy > Math.min(140, sheet.offsetHeight * 0.3) || (dy > 30 && speed > 0.5)) {
+        setDrag(sheet.offsetHeight);
+        setTimeout(function () { bootstrap.Modal.getOrCreateInstance(modal).hide(); }, 180);
+      } else {
+        setDrag(0);
+      }
+    }
+    modal.addEventListener("touchend", end);
+    modal.addEventListener("touchcancel", end);
+    modal.addEventListener("hidden.bs.modal", function () { setDrag(0); });
   });
 })();
 

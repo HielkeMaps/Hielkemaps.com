@@ -4,34 +4,30 @@
 <div class="modal fade hm-modal" id="javaModal" tabindex="-1" aria-labelledby="javaModalTitle" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
-      <div class="hm-modal-head" style="background-image: url('{{ site.baseurl }}/media{{ page.url }}/background.jpg')">
-        <button type="button" class="hm-modal-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-        <h2 id="javaModalTitle">Play {{ page.title }}</h2>
-        <p class="hm-modal-sub">Minecraft Java {{ page.java-version }}</p>
-        {% if has_single and has_multi %}
-        <div class="hm-seg" role="tablist">
-          <button type="button" class="active" data-hm-tab="single" role="tab"><i class="fa-solid fa-user"></i> Singleplayer</button>
-          <button type="button" data-hm-tab="multi" role="tab"><i class="fa-solid fa-users"></i> Multiplayer</button>
+      <!-- header: the map's picture, name and version; on phones this is also the handle you drag down to close -->
+      <div class="hm-modal-head hm-jm-head">
+        <img class="hm-jm-thumb" src="{{ site.baseurl }}/media{{ page.url }}/thumbnail.jpg" alt="">
+        <div class="hm-jm-title">
+          <h2 id="javaModalTitle">{{ page.title }}</h2>
+          <p class="hm-jm-sub"><span class="hm-jm-java">Java {{ page.java-version }}</span> <span class="hm-jm-nowrap">Map v{{ page.version }}</span><span class="hm-filesize"></span></p>
         </div>
-        {% endif %}
+        <button type="button" class="hm-modal-close" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
       </div>
+      {% if has_single and has_multi %}
+      <div class="hm-jm-tabs" role="tablist">
+        <button type="button" class="active" data-hm-tab="single" role="tab"><i class="fa-solid fa-user"></i> Singleplayer</button>
+        <button type="button" data-hm-tab="multi" role="tab"><i class="fa-solid fa-users"></i> Multiplayer</button>
+      </div>
+      {% endif %}
 
       <div class="hm-modal-body">
         {% if has_single %}
         <div class="hm-pane" data-hm-pane="single">
-          <!-- looks like an entry in Minecraft's own world list -->
-          <div class="hm-file">
-            <img class="hm-file-thumb" src="{{ site.baseurl }}/media{{ page.url }}/thumbnail.jpg" alt="">
-            <div class="hm-file-info">
-              <strong>{{ page.title }}</strong>
-              <small>Map v{{ page.version }}<span class="hm-filesize"></span> &middot; .zip</small>
-            </div>
-            <a class="hm-btn hm-btn-primary hm-download-btn" href="{{ page.java }}" download><i class="fa-solid fa-download"></i>&nbsp; Download</a>
-          </div>
-          <ol class="hm-steps">
-            <li><strong>Download</strong> the map</li>
-            <li><strong>Unzip</strong> it into your <code>.minecraft/saves</code> folder</li>
-            <li><strong>Launch</strong> Minecraft {{ page.java-version }} and pick the world</li>
+          <a class="hm-btn hm-btn-primary hm-download-btn hm-jm-download" href="{{ page.java }}" download><i class="fa-solid fa-download"></i>&nbsp; Download map</a>
+          <ol class="hm-jm-steps">
+            <li><span>1</span><p><strong>Download</strong> the map</p></li>
+            <li><span>2</span><p><strong>Unzip</strong> it into <code>.minecraft/<wbr>saves</code></p></li>
+            <li><span>3</span><p><strong>Open</strong> Minecraft {{ page.java-version }} and pick the world</p></li>
           </ol>
           {% if page.java-rp %}
           <a class="hm-btn hm-btn-outline hm-btn-block" href="{{ page.java-rp }}" download><i class="fa-solid fa-palette"></i>&nbsp; Resource pack</a>
