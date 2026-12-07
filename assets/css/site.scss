@@ -2324,6 +2324,16 @@ $hm-pop: transform 0.14s cubic-bezier(0.3, 1.5, 0.6, 1);
 @media (max-width: 991px) { #mainNav .hm-nav-bar { display: none; } }
 @media (prefers-reduced-motion: reduce) { #mainNav .hm-nav-bar { transition: opacity 0.15s ease; } }
 
+/* Short pages: the footer always sits at the bottom of the screen. The page
+   content grows to fill the space between the menu bar and the footer */
+body:has(> footer.hm-footer) {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: 100dvh;
+}
+.hm-page-wrap { flex: 1 0 auto; }
+
 /* Footer: the same card colour as the scrolled menu bar */
 footer.hm-footer {
 	position: relative;
