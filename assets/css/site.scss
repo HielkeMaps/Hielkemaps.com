@@ -2417,6 +2417,12 @@ footer.hm-footer {
 		white-space: nowrap;
 		@media (max-width: 359.98px) { gap: 0 0.6rem; font-size: 0.7rem; }
 	}
+	// pages without the footer buttons (contact): only the line of small print
+	footer.hm-footer-compact {
+		padding-top: 0;
+		.hm-footer-inner { display: none; }
+		.hm-footer-bottom { margin-top: 0; border-top: 0; }
+	}
 }
 
 /* Cards: a hard edge underneath (no blur), like a block, so they stand out
@@ -2826,3 +2832,90 @@ footer.hm-footer {
 	.hm-modal.hm-run-modal.fade.show .modal-dialog { transform: translateY(var(--hm-drag, 0px)) !important; }
 	.hm-modal.hm-run-modal.fade.show.hm-dragging .modal-dialog { transition: none !important; }
 }
+
+/* Community maps: the whole card is the download. The picture is always shown
+   whole (never cropped), two cards per row on phones */
+.hm-cm-note {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	width: fit-content;
+	max-width: 100%;
+	margin: 0 auto 2rem;
+	padding: 0.7rem 1rem;
+	border-radius: 4px;
+	background: var(--hm-tint-blue);
+	color: $ink;
+	font-size: 0.95rem;
+	line-height: 1.4;
+	i { color: $blue; flex: none; }
+}
+.hm-cm-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 0.75rem;
+	@media (min-width: 768px) { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+	@media (min-width: 1200px) { grid-template-columns: repeat(4, 1fr); }
+}
+.hm-cm-card {
+	display: flex;
+	flex-direction: column;
+	border-radius: 4px;
+	overflow: hidden;
+	background: $surface;
+	box-shadow: var(--hm-card-shadow);
+	color: $ink;
+	text-decoration: none;
+	transition: transform 0.14s cubic-bezier(0.3, 1.5, 0.6, 1);
+	img { display: block; width: 100%; height: auto; aspect-ratio: 1696 / 1001; object-fit: cover; } // the pictures are this shape, so nothing is cut off
+	&:hover, &:focus-visible {
+		color: $ink;
+		transform: scale(1.03);
+		position: relative;
+		z-index: 2;
+		.hm-cm-btn { background: #0a92cc; }
+	}
+	&:active .hm-cm-btn { transform: translateY(2px); box-shadow: 0 1px 0 $blue-dark; }
+}
+.hm-cm-body {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.4rem;
+	padding: 0.9rem 1rem 1rem;
+	strong { font-family: $display; font-weight: 700; font-size: 1.1rem; line-height: 1.2; }
+}
+.hm-cm-version {
+	padding: 0.1rem 0.45rem;
+	border-radius: 4px;
+	background: var(--hm-java-bg);
+	color: var(--hm-java-ink);
+	font-family: $display;
+	font-weight: 700;
+	font-size: 0.78rem;
+}
+.hm-cm-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.45rem;
+	align-self: stretch;
+	margin-top: auto;
+	padding: 0.55rem 0.75rem;
+	border-radius: 4px;
+	background: $blue;
+	box-shadow: 0 3px 0 $blue-dark;
+	color: #fff;
+	font-family: $display;
+	font-weight: 600;
+	font-size: 0.95rem;
+	transition: background-color 0.12s ease;
+}
+@media (max-width: 767.98px) {
+	.hm-cm-note { font-size: 0.85rem; margin-bottom: 1.25rem; }
+	.hm-cm-body { gap: 0.35rem; padding: 0.6rem 0.6rem 0.7rem; strong { font-size: 0.88rem; } }
+	.hm-cm-version { font-size: 0.7rem; }
+	.hm-cm-btn { padding: 0.45rem 0.5rem; font-size: 0.85rem; }
+}
+@media (prefers-reduced-motion: reduce) { .hm-cm-card:hover { transform: none; } }

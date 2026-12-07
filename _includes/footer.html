@@ -1,5 +1,5 @@
 <!-- Footer -->
-<footer class="hm-footer">
+<footer class="hm-footer{% if page.footer_social == false %} hm-footer-compact{% endif %}">
   <div class="hm-footer-inner">
     <div class="hm-footer-brand">
       <a class="hm-footer-logo" href="{{ site.baseurl }}/">
@@ -8,6 +8,7 @@
       </a>
       <p>Minecraft maps and Add-Ons.</p>
     </div>
+    {%- unless page.footer_social == false %}
     <div class="hm-footer-social">
       {% if site.discord %}
       <a class="hm-footer-discord" href="https://discord.gg/{{ site.discord }}"><i class="fab fa-discord" aria-hidden="true"></i> Join the Discord</a>
@@ -16,6 +17,7 @@
       <a class="hm-footer-mail" href="mailto:{{ site.email | encode_email }}" aria-label="Email"><i class="far fa-envelope" aria-hidden="true"></i></a>
       {% endif %}
     </div>
+    {%- endunless %}
   </div>
   <div class="hm-footer-bottom">
     <span>&copy; {{ site.author }} {{ 'now' | date: "%Y" }}</span>
