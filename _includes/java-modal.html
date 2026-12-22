@@ -6,7 +6,7 @@
     <div class="modal-content">
       <!-- header: the map's picture, name and version; on phones this is also the handle you drag down to close -->
       <div class="hm-modal-head hm-jm-head">
-        <img class="hm-jm-thumb" src="{{ site.baseurl }}/media{{ page.url }}/thumbnail.jpg" alt="">
+        <img class="hm-jm-thumb" src="{{ site.baseurl }}/media{{ page.url }}/thumbnail-compressed.jpg" alt="" loading="lazy">
         <div class="hm-jm-title">
           <h2 id="javaModalTitle">{{ page.title }}</h2>
           <p class="hm-jm-sub"><span class="hm-jm-java">Java {{ page.java-version }}</span> <span class="hm-jm-nowrap">Map v{{ page.version }}</span><span class="hm-filesize"></span></p>
@@ -36,7 +36,7 @@
         </div>
 
         <div class="hm-pane hm-thanks" data-hm-pane="thanks" hidden>
-          <img src="{{ site.baseurl }}/media/home/yay.gif" alt="" class="hm-thanks-gif">
+          <img src="{{ site.baseurl }}/media/home/yay.webp" alt="" loading="lazy" class="hm-thanks-gif">
           <h3>Your download has started!</h3>
           <p>Want to know when I release a new map? Join the newsletter. I promise I won't spam <span class="text-danger">&#10084;&#65039;</span></p>
           <form id="newsletter-form" class="hm-newsletter-form">
